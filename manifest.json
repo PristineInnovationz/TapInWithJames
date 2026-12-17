@@ -1,7 +1,7 @@
 {
   "name": "TapInWithJames \u2014 Real Estate God Mode",
   "short_name": "TIWJ God Mode",
-  "description": "Executive Real Estate Back Office & AI Ops Command Center for James Wilson (Dean & Co. Realty)",
+  "description": "Executive Real Estate Back Office, Call Scripts & Situational Guidance for James Wilson (Dean & Co. Realty)",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tiwj-godmode-v14';
+const CACHE_NAME = 'tiwj-godmode-v15';
 const ASSETS = [
   './',
   './index.html',

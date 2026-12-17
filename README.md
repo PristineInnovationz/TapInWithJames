@@ -1,20 +1,16 @@
-# TapInWithJames — Real Estate God Mode (Complete GitHub Pages Bundle)
+# TapInWithJames — Real Estate God Mode v6 (All-Complete GitHub Pages Bundle)
 
-All-in-one deployment package for **James Wilson (`@tapinwithjames`)**, sponsored by **Dean & Co. Realty** (Houston, TX).
+Complete deployment bundle for **James Wilson (`@tapinwithjames`)**, sponsored by **Dean & Co. Realty** (Houston, TX).
 
-## Files Included
-- `index.html` — Complete, self-contained, zero-CDN Progressive Web App.
-- `tiwj-icon.png` (512×512 PNG) — Emerald & gold **TIWJ** app icon.
-- `apple-touch-icon.png` (512×512 PNG) — iOS / iPadOS Add to Home Screen icon.
-- `icon-512.png` (512×512 PNG) & `icon-192.png` (192×192 PNG) — PWA icons.
-- `favicon-32x32.png` (32×32 PNG) — Browser tab favicon.
-- `icon.svg` — SVG icon wrapper.
+## Contents of This All-Complete v6 ZIP
+- `index.html` — Full v6 app with reliable desktop & mobile tab switching, Call Scripts Generator, Realtor Situational Guidance, AI Ops Command Center, Market Intel & Hyperlocal Zips, CRM & Speed-to-Lead, Pipeline & TREC Dates, Deal Math & 2-1 Buydown, Social Scripts Vault, and 2026 Mileage Log.
+- `tiwj-icon.png`, `apple-touch-icon.png`, `icon-512.png`, `icon-192.png`, `favicon-32x32.png`, `icon.svg` — Your emerald & gold **TIWJ** icon across every required PWA and browser size.
 - `manifest.json` — PWA Web App Manifest.
-- `sw.js` — Offline caching Service Worker (`tiwj-godmode-v14`).
-- `404.html` — Fallback redirect page.
-- `.nojekyll` — Disables Jekyll processing on GitHub Pages.
+- `sw.js` — Service Worker (`tiwj-godmode-v15`) caching all assets.
+- `404.html` — Fallback page redirecting back to `index.html`.
+- `.nojekyll` — Disables Jekyll on GitHub Pages.
 
 ## Deploy to GitHub Pages
-1. Extract all files from this ZIP into the **root** of your GitHub repository (`main` branch).
-2. Go to **Settings → Pages → Build and deployment**, set **Source** to **Deploy from a branch**, pick **`main`** / **`/ (root)`**, and click **Save**.
-3. Open your live GitHub Pages URL (`https://<username>.github.io/<repo-name>/`).
+1. Extract all files from this ZIP.
+2. Upload every file to the **root** of your GitHub repository (`main` branch).
+3. In GitHub, open **Settings → Pages → Build and deployment**, set **Source** to **Deploy from a branch**, select **`main`** / **`/ (root)`**, and click **Save**.
