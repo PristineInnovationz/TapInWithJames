@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#10b981" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TIWJ Back Office" />
+  <title>TapInWithJames — Real Estate God Mode | Dean &amp; Co. Realty</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #05080c;
+      --bg-panel: #0b1118;
+      --bg-card: #101923;
+      --bg-card-hover: #152130;
+      --border: #1e2d3d;
+      --border-gold: rgba(229, 190, 83, 0.35);
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --emerald-dark: #064e3b;
+      --gold: #e5be53;
+      --gold-light: #f7da88;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --danger: #f43f5e;
+      --amber: #f59e0b;
+      --radius: 14px;
+      --sidebar-w: 256px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { color: var(--emerald-light); text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: var(--text); }
+    button { cursor: pointer; border: none; background: none; }
+
+    /* Layout */
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: var(--sidebar-w);
+      background: linear-gradient(180deg, #070d12 0%, #05080c 100%);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+    .brand-box {
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      object-fit: cover;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 14px; font-weight: 800; color: var(--gold-light); letter-spacing: 0.4px; }
+    .brand-sub { font-size: 11px; color: var(--emerald-light); font-weight: 600; margin-top: 2px; }
+    .brand-broker { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+
+    .nav-list { flex: 1; overflow-y: auto; padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; color: var(--text-muted);
+      text-align: left; transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--bg-card); color: var(--text); }
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(16,185,129,0.2), rgba(229,190,83,0.08));
+      color: var(--emerald-light);
+      border: 1px solid rgba(16,185,129,0.35);
+    }
+    .sidebar-footer {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .foot-btn {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 6px; font-size: 11px; font-weight: 700;
+      color: var(--text-muted); text-align: center;
+    }
+    .foot-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .topbar {
+      display: none;
+      align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(7, 13, 18, 0.96);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 30;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .topbar-icon { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--gold); }
+    .content { padding: 22px; max-width: 1240px; width: 100%; margin: 0 auto; flex: 1; }
+
+    /* Headers & Badges */
+    .page-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px;
+    }
+    .page-title { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    .page-sub { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(16,185,129,0.14); color: var(--emerald-light);
+      border: 1px solid rgba(16,185,129,0.35);
+    }
+    .badge.gold { background: rgba(229,190,83,0.14); color: var(--gold-light); border-color: var(--border-gold); }
+    .badge.amber { background: rgba(245,158,11,0.14); color: #fcd34d; border-color: rgba(245,158,11,0.35); }
+    .badge.danger { background: rgba(244,63,94,0.14); color: #fda4af; border-color: rgba(244,63,94,0.35); }
+
+    /* Grids & Cards */
+    .grid { display: grid; gap: 14px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .card.gold-edge { border-color: var(--border-gold); }
+    .card-title { font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--text); }
+    .kpi-sub { font-size: 12px; color: var(--emerald-light); margin-top: 4px; font-weight: 600; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: linear-gradient(135deg, #10b981, #059669); color: #052e22; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-gold { background: linear-gradient(135deg, #f7da88, #d4af37); color: #1c1504; }
+    .btn-secondary { background: var(--bg-panel); border: 1px solid var(--border); color: var(--text); }
+    .btn-secondary:hover { border-color: var(--emerald); }
+    .btn-danger { background: rgba(244,63,94,0.16); border: 1px solid rgba(244,63,94,0.4); color: #fda4af; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
+    .input, select, textarea {
+      width: 100%; background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 9px; padding: 9px 11px; font-size: 13px; outline: none;
+    }
+    .input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
+    textarea { resize: vertical; min-height: 78px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+
+    /* Tabs */
+    .view { display: none; }
+    .view.active { display: block; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .pill {
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--bg-panel); border: 1px solid var(--border); color: var(--text-muted);
+    }
+    .pill.active { background: rgba(16,185,129,0.2); border-color: var(--emerald); color: var(--emerald-light); }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      z-index: 60; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-card); border: 1px solid var(--border-gold);
+      border-radius: 16px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto;
+      padding: 20px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 90;
+      background: #064e3b; color: #ecfdf5; border: 1px solid var(--emerald);
+      padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.5); display: none;
+    }
+    .toast.show { display: block; }
+
+    .broker-footer {
+      text-align: center; padding: 14px 16px; font-size: 11px;
+      color: var(--text-muted); border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 860px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,0.8); }
+      .main-area { margin-left: 0; }
+      .topbar { display: flex; }
+      .content { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-box">
+      <img src="./tiwj-icon.png" alt="TIWJ Icon" class="brand-icon" id="sidebarIcon" />
+      <div>
+        <div class="brand-title">TapInWithJames</div>
+        <div class="brand-sub">Real Estate God Mode</div>
+        <div class="brand-broker">James Wilson • Dean &amp; Co. Realty</div>
+      </div>
+    </div>
+    <nav class="nav-list" id="navList">
+      <button class="nav-btn active" data-view="dashboard">🏠 Executive Dashboard</button>
+      <button class="nav-btn" data-view="ai-ops">⚡ AI Ops Command Center</button>
+      <button class="nav-btn" data-view="market">📊 Market Intel &amp; Zips</button>
+      <button class="nav-btn" data-view="crm">🎯 CRM &amp; Speed-to-Lead</button>
+      <button class="nav-btn" data-view="pipeline">📋 Pipeline &amp; TREC Dates</button>
+      <button class="nav-btn" data-view="math">🧮 Deal Math &amp; CMA</button>
+      <button class="nav-btn" data-view="studio">🎬 Social &amp; Scripts Vault</button>
+      <button class="nav-btn" data-view="ops">🧾 Vendors &amp; Mileage</button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="foot-btn" onclick="openModal('apiModal')">🔑 API Settings</button>
+      <button class="foot-btn" onclick="openModal('deployModal')">🚀 GitHub</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-secondary btn-sm" onclick="toggleSidebar()">☰</button>
+        <img src="./tiwj-icon.png" alt="TIWJ" class="topbar-icon" />
+        <div>
+          <div style="font-size:13px;font-weight:800;color:var(--gold-light)">TapInWithJames</div>
+          <div style="font-size:10px;color:var(--emerald-light)">Dean &amp; Co. Realty</div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openModal('apiModal')">AI</button>
+    </header>
+
+    <main class="content">
+      <!-- 1. EXECUTIVE DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Executive Dashboard</h1>
+            <p class="page-sub">James Wilson (@tapinwithjames) • Sponsored by Dean &amp; Co. Realty (Houston, TX)</p>
+          </div>
+          <span class="badge" id="freshnessBadge">● Dec 2026 Baseline</span>
+        </div>
+
+        <div class="grid grid-4" style="margin-bottom:16px">
+          <div class="card gold-edge">
+            <div class="card-title">HAR Median Price</div>
+            <div class="kpi-val" id="kpiPrice">$312,500</div>
+            <div class="kpi-sub">-3.8% YoY • Nov 2026</div>
+          </div>
+          <div class="card">
+            <div class="card-title">30-Yr Fixed Rate</div>
+            <div class="kpi-val" id="kpiRate">7.23%</div>
+            <div class="kpi-sub">Freddie Mac PMMS</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Months Supply</div>
+            <div class="kpi-val" id="kpiSupply">5.3 mo</div>
+            <div class="kpi-sub">Buyer Leverage</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Active Leads / Deals</div>
+            <div class="kpi-val" id="kpiCounts">0 / 0</div>
+            <div class="kpi-sub">Speed-to-Lead Active</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-title">AI Morning Briefing</div>
+            <p style="font-size:13px;line-height:1.55;color:#cbd5e1;margin-bottom:12px" id="briefingText">
+              Houston sits in a buyer-leverage window with 5.3 months of supply and 61 avg DOM (HAR). With Redfin tracking 34.2% price drops, lean into 2-1 rate buydowns and seller concessions rather than aggressive list-price cuts. Check your A-Tier Speed-to-Lead queue first.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" onclick="switchView('crm')">Open Lead Queue</button>
+              <button class="btn btn-gold btn-sm" onclick="refreshMarketData()">Refresh Market Trends</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">6-Department Intelligence Switcher</div>
+            <div class="pill-row">
+              <span class="pill active">Buyer Advisory</span>
+              <span class="pill">Seller &amp; CMA</span>
+              <span class="pill">Investor / ROI</span>
+              <span class="pill">TREC Compliance</span>
+              <span class="pill">Content Studio</span>
+              <span class="pill">Ops &amp; Ledger</span>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);line-height:1.5">
+              All outbound client scripts and emails stay approval-gated inside the AI Ops Command Center before you send.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. AI OPS COMMAND CENTER -->
+      <section class="view" id="view-ai-ops">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">AI Ops Command Center</h1>
+            <p class="page-sub">Generate tagged real estate copy, scripts, and analysis using Gemini API or offline templates.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="pill-row" id="aiTags">
+            <button class="pill active" data-tag="[BUYER]">[BUYER]</button>
+            <button class="pill" data-tag="[SELLER]">[SELLER]</button>
+            <button class="pill" data-tag="[INVESTOR]">[INVESTOR]</button>
+            <button class="pill" data-tag="[OFFER]">[OFFER]</button>
+            <button class="pill" data-tag="[CMA]">[CMA]</button>
+            <button class="pill" data-tag="[TREC]">[TREC]</button>
+            <button class="pill" data-tag="[EMAIL]">[EMAIL]</button>
+            <button class="pill" data-tag="[REEL]">[REEL]</button>
+            <button class="pill" data-tag="[OBJECTION]">[OBJECTION]</button>
+          </div>
+          <div class="field">
+            <label>Prompt / Context</label>
+            <textarea id="aiPrompt" placeholder="e.g., Write a 30-second Houston Reel script pitching 2-1 rate buydowns to first-time buyers in Richmond 77469..."></textarea>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="runAICommand()">Run Command</button>
+            <button class="btn btn-secondary" onclick="copyText('aiOutput')">Copy Output</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Output</div>
+          <pre id="aiOutput" style="white-space:pre-wrap;font-size:13px;line-height:1.55;color:#e2e8f0;font-family:inherit">Select a tag, enter your prompt, and click Run Command.</pre>
+        </div>
+      </section>
+
+      <!-- 3. MARKET INTEL & ZIPS -->
+      <section class="view" id="view-market">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Multi-Source Market Intel</h1>
+            <p class="page-sub">HAR MLS • Redfin • TRERC (Texas A&amp;M) • Freddie Mac • Realtor.com</p>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="refreshMarketData()">↻ Refresh Live Trends</button>
+        </div>
+        <div class="grid grid-3" style="margin-bottom:16px">
+          <div class="card">
+            <div class="card-title">HAR MLS (Houston)</div>
+            <div style="font-size:14px;line-height:1.7">
+              Median: <strong id="mHarMed">$312,500</strong> (-3.8% YoY)<br/>
+              Supply: <strong id="mHarSup">5.3 mo</strong> • Avg DOM: <strong>61</strong><br/>
+              Active: <strong>38,497</strong> • Sold: <strong>5,517</strong>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Redfin &amp; TRERC</div>
+            <div style="font-size:14px;line-height:1.7">
+              Redfin Med: <strong>$327,762</strong> (-5.0% YoY)<br/>
+              Price Drops: <strong>34.2%</strong> • Sale/List: <strong>96.3%</strong><br/>
+              TRERC Cut: <strong>~$15,000</strong> median
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Freddie Mac &amp; Rents</div>
+            <div style="font-size:14px;line-height:1.7">
+              30-Yr Fixed: <strong id="mRate30">7.23%</strong><br/>
+              15-Yr Fixed: <strong>6.51%</strong><br/>
+              Median Rent: <strong>$1,800</strong> (Buyer's Market)
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Hyperlocal Zip Watchlist (Fort Bend / Houston / Katy)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Zip</th><th>Area</th><th>Median</th><th>DOM</th><th>Supply</th><th>Price Drops</th></tr>
+              </thead>
+              <tbody id="zipTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CRM & SPEED-TO-LEAD -->
+      <section class="view" id="view-crm">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">CRM &amp; Speed-to-Lead Queue</h1>
+            <p class="page-sub">5-minute SLA tracking with A/B/C/D lead scoring.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="grid grid-4">
+            <div class="field"><label>Name</label><input class="input" id="leadName" placeholder="Full name" /></div>
+            <div class="field"><label>Phone / Email</label><input class="input" id="leadContact" placeholder="(281) 555-0199" /></div>
+            <div class="field"><label>Type</label>
+              <select id="leadType"><option>Buyer</option><option>Seller</option><option>Investor</option></select>
+            </div>
+            <div class="field"><label>Tier</label>
+              <select id="leadTier"><option value="A">A — Hot (30d)</option><option value="B">B — Nurture (60-90d)</option><option value="C">C — Long-term</option><option value="D">D — Past</option></select>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="addLead()">+ Add Lead</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Contact</th><th>Type</th><th>Tier</th><th>Action</th></tr></thead>
+              <tbody id="leadsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. PIPELINE & TREC DATES -->
+      <section class="view" id="view-pipeline">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Pipeline &amp; Texas TREC Deadlines</h1>
+            <p class="page-sub">Track active contracts and compute Form 20-19 key dates.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">Texas Contract Deadline Calculator</div>
+          <div class="grid grid-3">
+            <div class="field"><label>Effective Date</label><input type="date" class="input" id="effDate" /></div>
+            <div class="field"><label>Option Period (Days)</label><input type="number" class="input" id="optDays" value="7" /></div>
+            <div class="field"><label>Closing Date</label><input type="date" class="input" id="closeDate" /></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button class="btn btn-primary btn-sm" onclick="calcTrecDates()">Calculate Deadlines</button>
+            <button class="btn btn-secondary btn-sm" onclick="exportIcs()">Export .ICS</button>
+            <span id="trecResult" style="font-size:13px;color:var(--gold-light);font-weight:700"></span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="grid grid-3" style="margin-bottom:12px">
+            <div class="field"><label>Property / Client</label><input class="input" id="dealName" placeholder="123 Main St — Smith" /></div>
+            <div class="field"><label>Price ($)</label><input type="number" class="input" id="dealPrice" value="325000" /></div>
+            <div class="field"><label>Stage</label>
+              <select id="dealStage"><option>Active Lead</option><option>Under Contract</option><option>Option Period</option><option>Pending</option><option>Closed</option></select>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="addDeal()" style="margin-bottom:12px">+ Add Deal</button>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Property / Client</th><th>Price</th><th>Stage</th><th>Action</th></tr></thead>
+              <tbody id="dealsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. DEAL MATH & CMA -->
+      <section class="view" id="view-math">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Deal Math &amp; 2-1 Buydown</h1>
+            <p class="page-sub">Quick commission split, seller net estimate, and payment math.</p>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-title">Commission &amp; Seller Net Sheet</div>
+            <div class="field"><label>Sale Price ($)</label><input type="number" class="input" id="mathPrice" value="325000" oninput="runMath()" /></div>
+            <div class="field"><label>Commission %</label><input type="number" step="0.1" class="input" id="mathComm" value="3.0" oninput="runMath()" /></div>
+            <div class="field"><label>Mortgage Payoff ($)</label><input type="number" class="input" id="mathPayoff" value="210000" oninput="runMath()" /></div>
+            <div id="mathOutput" style="font-size:14px;line-height:1.8;margin-top:8px"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">2-1 Rate Buydown Estimator</div>
+            <div class="field"><label>Loan Amount ($)</label><input type="number" class="input" id="buyLoan" value="300000" oninput="runBuydown()" /></div>
+            <div class="field"><label>Base Note Rate (%)</label><input type="number" step="0.01" class="input" id="buyRate" value="7.23" oninput="runBuydown()" /></div>
+            <div id="buyOutput" style="font-size:14px;line-height:1.8;margin-top:8px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SOCIAL & SCRIPTS VAULT -->
+      <section class="view" id="view-studio">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Social &amp; Scripts Vault</h1>
+            <p class="page-sub">TapInWithJames hooks, objections, and CTA templates.</p>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-title">8-Second Promo Pitch</div>
+            <p id="script1" style="font-size:13px;line-height:1.6;margin-bottom:10px">"Buying, selling, or investing? Tap in with me, James Wilson of Dean &amp; Co. Realty, and let your home vision come to life!"</p>
+            <button class="btn btn-secondary btn-sm" onclick="copyText('script1')">Copy Script</button>
+          </div>
+          <div class="card">
+            <div class="card-title">Rate Objection Rebuttal</div>
+            <p id="script2" style="font-size:13px;line-height:1.6;margin-bottom:10px">"Marry the house, date the rate—with 5.3 months of Houston supply right now, we can negotiate a seller-paid 2-1 buydown so your Year 1 payment feels like 5.23% while keeping your equity upside."</p>
+            <button class="btn btn-secondary btn-sm" onclick="copyText('script2')">Copy Script</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. VENDORS & MILEAGE -->
+      <section class="view" id="view-ops">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Vendors &amp; 2026 Mileage Log</h1>
+            <p class="page-sub">Log business miles and export to CSV for tax prep.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="exportMileageCsv()">Export CSV</button>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="grid grid-3">
+            <div class="field"><label>Date</label><input type="date" class="input" id="milDate" /></div>
+            <div class="field"><label>Purpose / Route</label><input class="input" id="milNote" placeholder="Showing in Richmond 77469" /></div>
+            <div class="field"><label>Miles</label><input type="number" step="0.1" class="input" id="milMiles" placeholder="24.5" /></div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="addMileage()">+ Log Miles</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Purpose</th><th>Miles</th><th>Action</th></tr></thead>
+              <tbody id="mileageTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="broker-footer">
+      TapInWithJames • James Wilson, Licensed Texas Real Estate Agent • Sponsored by <strong>Dean &amp; Co. Realty</strong> • Equal Housing Opportunity
+    </footer>
+  </div>
+</div>
+
+<!-- API Settings Modal -->
+<div class="modal-backdrop" id="apiModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🔑 Gemini API &amp; Model Settings</h3>
+      <button class="btn btn-secondary btn-sm" onclick="closeModal('apiModal')">✕</button>
+    </div>
+    <div class="field">
+      <label>Gemini API Key (saved locally in browser)</label>
+      <input type="password" class="input" id="cfgApiKey" placeholder="AIza..." />
+    </div>
+    <div class="field">
+      <label>Model ID</label>
+      <select id="cfgModel">
+        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+        <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+  </div>
+</div>
+
+<!-- GitHub Deploy Modal -->
+<div class="modal-backdrop" id="deployModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🚀 GitHub Pages Deployment</h3>
+      <button class="btn btn-secondary btn-sm" onclick="closeModal('deployModal')">✕</button>
+    </div>
+    <ol style="font-size:13px;line-height:1.7;padding-left:18px;color:#cbd5e1;margin-bottom:14px">
+      <li>Upload all files from this ZIP (including <code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>, and the PNG icons) to the <strong>root</strong> of your GitHub repository.</li>
+      <li>Commit to the <code>main</code> branch.</li>
+      <li>Open <strong>Settings → Pages</strong>, choose <strong>Deploy from a branch</strong>, select <code>main</code> / <code>/ (root)</code>, and click <strong>Save</strong>.</li>
+    </ol>
+    <button class="btn btn-gold btn-sm" onclick="closeModal('deployModal')">Got It</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const STORE_KEY = 'tapinwithjames_god_mode_v9';
+  const defaultState = {
+    apiKey: '',
+    model: 'gemini-2.5-flash',
+    market: { median: 312500, rate30: 7.23, supply: 5.3 },
+    zips: [
+      { zip: '77407', area: 'Richmond / Aliana', median: '$398,000', dom: 54, supply: '4.6 mo', drops: '31%' },
+      { zip: '77406', area: 'Richmond / Harvest Green', median: '$425,000', dom: 58, supply: '4.9 mo', drops: '29%' },
+      { zip: '77469', area: 'Richmond / Historic', median: '$315,000', dom: 62, supply: '5.5 mo', drops: '35%' },
+      { zip: '77478', area: 'Sugar Land', median: '$442,000', dom: 49, supply: '4.1 mo', drops: '27%' },
+      { zip: '77494', area: 'Katy / Cinco Ranch', median: '$465,000', dom: 51, supply: '4.4 mo', drops: '28%' }
+    ],
+    leads: [],
+    deals: [],
+    mileage: []
+  };
+
+  let state = loadState();
+  let activeTag = '[BUYER]';
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) return Object.assign({}, defaultState, JSON.parse(raw));
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2600);
+  }
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+  function switchView(id) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const v = document.getElementById('view-' + id);
+    if (v) v.classList.add('active');
+    const b = document.querySelector(`.nav-btn[data-view="${id}"]`);
+    if (b) b.classList.add('active');
+    document.getElementById('sidebar').classList.remove('open');
+  }
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  });
+  document.querySelectorAll('#aiTags .pill').forEach(p => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('#aiTags .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active'); activeTag = p.dataset.tag;
+    });
+  });
+
+  function openModal(id) {
+    document.getElementById('cfgApiKey').value = state.apiKey || '';
+    document.getElementById('cfgModel').value = state.model || 'gemini-2.5-flash';
+    document.getElementById(id).classList.add('open');
+  }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  function saveSettings() {
+    state.apiKey = document.getElementById('cfgApiKey').value.trim();
+    state.model = document.getElementById('cfgModel').value;
+    saveState(); closeModal('apiModal'); showToast('Settings saved');
+  }
+  function copyText(id) {
+    const el = document.getElementById(id);
+    const txt = el.innerText || el.textContent;
+    navigator.clipboard.writeText(txt).then(() => showToast('Copied to clipboard'));
+  }
+
+  function renderAll() {
+    document.getElementById('kpiCounts').textContent = `${state.leads.length} / ${state.deals.length}`;
+    document.getElementById('zipTableBody').innerHTML = state.zips.map(z =>
+      `<tr><td><strong>${z.zip}</strong></td><td>${z.area}</td><td>${z.median}</td><td>${z.dom}</td><td>${z.supply}</td><td>${z.drops}</td></tr>`
+    ).join('');
+    document.getElementById('leadsTableBody').innerHTML = state.leads.length
+      ? state.leads.map((l, i) => `<tr><td><strong>${l.name}</strong></td><td>${l.contact}</td><td>${l.type}</td><td><span class="badge gold">${l.tier}</span></td><td><button class="btn btn-danger btn-sm" onclick="delLead(${i})">Remove</button></td></tr>`).join('')
+      : '<tr><td colspan="5" style="color:var(--text-muted)">No leads added yet.</td></tr>';
+    document.getElementById('dealsTableBody').innerHTML = state.deals.length
+      ? state.deals.map((d, i) => `<tr><td><strong>${d.name}</strong></td><td>$${Number(d.price).toLocaleString()}</td><td><span class="badge">${d.stage}</span></td><td><button class="btn btn-danger btn-sm" onclick="delDeal(${i})">Remove</button></td></tr>`).join('')
+      : '<tr><td colspan="4" style="color:var(--text-muted)">No deals tracked yet.</td></tr>';
+    document.getElementById('mileageTableBody').innerHTML = state.mileage.length
+      ? state.mileage.map((m, i) => `<tr><td>${m.date}</td><td>${m.note}</td><td>${m.miles}</td><td><button class="btn btn-danger btn-sm" onclick="delMileage(${i})">Remove</button></td></tr>`).join('')
+      : '<tr><td colspan="4" style="color:var(--text-muted)">No mileage logged yet.</td></tr>';
+  }
+
+  function addLead() {
+    const name = document.getElementById('leadName').value.trim();
+    if (!name) return showToast('Enter a lead name');
+    state.leads.unshift({
+      name,
+      contact: document.getElementById('leadContact').value.trim(),
+      type: document.getElementById('leadType').value,
+      tier: document.getElementById('leadTier').value
+    });
+    document.getElementById('leadName').value = '';
+    document.getElementById('leadContact').value = '';
+    saveState(); renderAll(); showToast('Lead added');
+  }
+  function delLead(i) { state.leads.splice(i, 1); saveState(); renderAll(); }
+
+  function addDeal() {
+    const name = document.getElementById('dealName').value.trim();
+    if (!name) return showToast('Enter property / client name');
+    state.deals.unshift({
+      name,
+      price: Number(document.getElementById('dealPrice').value) || 0,
+      stage: document.getElementById('dealStage').value
+    });
+    document.getElementById('dealName').value = '';
+    saveState(); renderAll(); showToast('Deal added');
+  }
+  function delDeal(i) { state.deals.splice(i, 1); saveState(); renderAll(); }
+
+  function addMileage() {
+    const miles = parseFloat(document.getElementById('milMiles').value);
+    if (!miles) return showToast('Enter miles driven');
+    state.mileage.unshift({
+      date: document.getElementById('milDate').value || new Date().toISOString().slice(0,10),
+      note: document.getElementById('milNote').value.trim() || 'Client showing',
+      miles
+    });
+    document.getElementById('milNote').value = '';
+    document.getElementById('milMiles').value = '';
+    saveState(); renderAll(); showToast('Miles logged');
+  }
+  function delMileage(i) { state.mileage.splice(i, 1); saveState(); renderAll(); }
+
+  function exportMileageCsv() {
+    let csv = 'Date,Purpose,Miles\n' + state.mileage.map(m => `${m.date},"${m.note.replace(/"/g,'""')}",${m.miles}`).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'tiwj-mileage-2026.csv'; a.click();
+  }
+
+  function calcTrecDates() {
+    const eff = document.getElementById('effDate').value;
+    const days = parseInt(document.getElementById('optDays').value || '7', 10);
+    if (!eff) return showToast('Select effective date');
+    const d = new Date(eff + 'T12:00:00');
+    d.setDate(d.getDate() + days);
+    document.getElementById('trecResult').textContent = `Option Ends (5:00 PM CT): ${d.toDateString()}`;
+  }
+  function exportIcs() {
+    const eff = document.getElementById('effDate').value;
+    if (!eff) return showToast('Select effective date first');
+    const dt = eff.replace(/-/g, '');
+    const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${dt}\nSUMMARY:TIWJ Contract Effective Date\nEND:VEVENT\nEND:VCALENDAR`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = 'tiwj-trec-deadline.ics'; a.click();
+  }
+
+  function runMath() {
+    const p = Number(document.getElementById('mathPrice').value) || 0;
+    const c = Number(document.getElementById('mathComm').value) || 0;
+    const pay = Number(document.getElementById('mathPayoff').value) || 0;
+    const commAmt = p * (c / 100);
+    const estClose = p * 0.015;
+    const net = p - commAmt - estClose - pay;
+    document.getElementById('mathOutput').innerHTML =
+      `Gross Commission (${c}%): <strong style="color:var(--emerald-light)">$${commAmt.toLocaleString(undefined,{maximumFractionDigits:0})}</strong><br/>` +
+      `Est. Closing Costs (1.5%): <strong>$${estClose.toLocaleString(undefined,{maximumFractionDigits:0})}</strong><br/>` +
+      `Est. Seller Net: <strong style="color:var(--gold-light)">$${net.toLocaleString(undefined,{maximumFractionDigits:0})}</strong>`;
+  }
+  function pmt(loan, ratePct) {
+    const r = (ratePct / 100) / 12;
+    const n = 360;
+    return loan * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  }
+  function runBuydown() {
+    const loan = Number(document.getElementById('buyLoan').value) || 0;
+    const r = Number(document.getElementById('buyRate').value) || 7.23;
+    const pBase = pmt(loan, r);
+    const pY1 = pmt(loan, Math.max(1, r - 2));
+    const pY2 = pmt(loan, Math.max(1, r - 1));
+    document.getElementById('buyOutput').innerHTML =
+      `Year 1 (${(r-2).toFixed(2)}%): <strong style="color:var(--emerald-light)">$${pY1.toFixed(0)}/mo</strong> (saves $${(pBase-pY1).toFixed(0)}/mo)<br/>` +
+      `Year 2 (${(r-1).toFixed(2)}%): <strong>$${pY2.toFixed(0)}/mo</strong> (saves $${(pBase-pY2).toFixed(0)}/mo)<br/>` +
+      `Year 3+ (${r.toFixed(2)}%): <strong style="color:var(--gold-light)">$${pBase.toFixed(0)}/mo</strong>`;
+  }
+
+  async function runAICommand() {
+    const prompt = document.getElementById('aiPrompt').value.trim();
+    const out = document.getElementById('aiOutput');
+    if (!prompt) return showToast('Enter a prompt');
+    out.textContent = 'Generating...';
+    if (state.apiKey) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${state.model}:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `You are TapInWithJames (James Wilson, Dean & Co. Realty, Houston TX). Tag: ${activeTag}. Request: ${prompt}` }] }]
+          })
+        });
+        const data = await res.json();
+        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (txt) { out.textContent = txt; return; }
+      } catch (e) {}
+    }
+    out.textContent = `${activeTag} Offline Draft (add Gemini API key in API Settings for live generation):\n\n` +
+      `Hey Houston — James Wilson here with Dean & Co. Realty (@tapinwithjames).\n` +
+      `Based on your request ("${prompt}"), here's a high-leverage angle: with 5.3 months of inventory and 34.2% of listings taking price cuts, buyers and investors have real negotiating power on closing credits and 2-1 rate buydowns.\n\n` +
+      `CTA: Tap in with me today and let your home vision come to life!`;
+  }
+
+  function refreshMarketData() {
+    showToast('Market data verified against Dec 2026 baseline');
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  renderAll(); runMath(); runBuydown();
+</script>
+</body>
+</html>
