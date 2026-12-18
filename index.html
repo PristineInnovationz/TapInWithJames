@@ -3,34 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#38bdf8" />
+  <meta name="theme-color" content="#10b981" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="TIWJ Ops" />
-  <title>Tap In With James — Real Estate Back Office v8.4 (Full Suite)</title>
+  <meta name="apple-mobile-web-app-title" content="TIWJ Back Office" />
+  <title>TapInWithJames — Real Estate God Mode | Dean &amp; Co. Realty</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg: #07101c;
-      --bg-panel: #0c1829;
-      --bg-card: #112036;
-      --bg-card-hover: #182b47;
-      --border: #20344f;
+      --bg: #05080c;
+      --bg-panel: #0b1118;
+      --bg-card: #101923;
+      --bg-card-hover: #152130;
+      --border: #1e2d3d;
       --border-gold: rgba(229, 190, 83, 0.35);
-      --emerald: #38bdf8;
-      --emerald-light: #7dd3fc;
-      --emerald-dark: #0c4a6e;
-      --gold: #d4af37;
-      --gold-light: #f3dc8a;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --emerald-dark: #064e3b;
+      --gold: #e5be53;
+      --gold-light: #f7da88;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --danger: #f43f5e;
       --amber: #f59e0b;
       --radius: 14px;
-      --sidebar-w: 262px;
+      --sidebar-w: 256px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -48,7 +48,7 @@
     .app-shell { display: flex; min-height: 100vh; }
     .sidebar {
       width: var(--sidebar-w);
-      background: linear-gradient(180deg, #0a1626 0%, #07101c 100%);
+      background: linear-gradient(180deg, #070d12 0%, #05080c 100%);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -77,7 +77,7 @@
       border-radius: 12px;
       border: 1.5px solid var(--gold);
       object-fit: cover;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
       flex-shrink: 0;
     }
     .brand-title { font-size: 14px; font-weight: 800; color: var(--gold-light); letter-spacing: 0.4px; }
@@ -93,9 +93,9 @@
     }
     .nav-btn:hover { background: var(--bg-card); color: var(--text); }
     .nav-btn.active {
-      background: linear-gradient(90deg, rgba(56,189,248,0.2), rgba(229,190,83,0.08));
+      background: linear-gradient(90deg, rgba(16,185,129,0.2), rgba(229,190,83,0.08));
       color: var(--emerald-light);
-      border: 1px solid rgba(56,189,248,0.35);
+      border: 1px solid rgba(16,185,129,0.35);
     }
     .sidebar-footer {
       padding: 12px;
@@ -108,7 +108,6 @@
       color: var(--text-muted); text-align: center;
     }
     .foot-btn:hover { border-color: var(--gold); color: var(--gold-light); }
-    .foot-btn.full { grid-column: 1 / -1; border-color: rgba(56,189,248,0.4); color: var(--emerald-light); }
 
     .main-area {
       flex: 1;
@@ -145,7 +144,7 @@
       padding: 4px 8px; border-radius: 8px;
     }
     .qt-btn span.ico { font-size: 16px; }
-    .qt-btn.active { color: var(--emerald-light); background: rgba(56,189,248,0.12); }
+    .qt-btn.active { color: var(--emerald-light); background: rgba(16,185,129,0.12); }
 
     .content { padding: 22px; max-width: 1240px; width: 100%; margin: 0 auto; flex: 1; }
 
@@ -159,10 +158,12 @@
     .badge {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      background: rgba(56,189,248,0.14); color: var(--emerald-light);
-      border: 1px solid rgba(56,189,248,0.35);
+      background: rgba(16,185,129,0.14); color: var(--emerald-light);
+      border: 1px solid rgba(16,185,129,0.35);
     }
     .badge.gold { background: rgba(229,190,83,0.14); color: var(--gold-light); border-color: var(--border-gold); }
+    .badge.amber { background: rgba(245,158,11,0.14); color: #fcd34d; border-color: rgba(245,158,11,0.35); }
+    .badge.danger { background: rgba(244,63,94,0.14); color: #fda4af; border-color: rgba(244,63,94,0.35); }
 
     /* Grids & Cards */
     .grid { display: grid; gap: 14px; }
@@ -186,7 +187,7 @@
       padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
       transition: all 0.15s ease;
     }
-    .btn-primary { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #041524; }
+    .btn-primary { background: linear-gradient(135deg, #10b981, #059669); color: #052e22; }
     .btn-primary:hover { filter: brightness(1.08); }
     .btn-gold { background: linear-gradient(135deg, #f7da88, #d4af37); color: #1c1504; }
     .btn-secondary { background: var(--bg-panel); border: 1px solid var(--border); color: var(--text); }
@@ -243,7 +244,7 @@
       background: var(--bg-panel); border: 1px solid var(--border); color: var(--text-muted);
     }
     .pill:hover { border-color: var(--emerald); color: var(--text); }
-    .pill.active { background: rgba(56,189,248,0.2); border-color: var(--emerald); color: var(--emerald-light); }
+    .pill.active { background: rgba(16,185,129,0.2); border-color: var(--emerald); color: var(--emerald-light); }
 
     /* Modal */
     .modal-backdrop {
@@ -253,7 +254,7 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--bg-card); border: 1px solid var(--border-gold);
-      border-radius: 16px; max-width: 540px; width: 100%; max-height: 90vh; overflow-y: auto;
+      border-radius: 16px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto;
       padding: 20px;
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
@@ -261,7 +262,7 @@
     /* Toast */
     .toast {
       position: fixed; bottom: 72px; right: 20px; z-index: 90;
-      background: #0c4a6e; color: #f0f9ff; border: 1px solid var(--emerald);
+      background: #064e3b; color: #ecfdf5; border: 1px solid var(--emerald);
       padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
       box-shadow: 0 10px 28px rgba(0,0,0,0.5); display: none;
     }
@@ -289,38 +290,26 @@
   <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="brand-box">
-      <img src="./deanco-icon.png" alt="Tap In With James Icon" class="brand-icon" id="sidebarIcon" />
+      <img src="./tiwj-icon.png" alt="TIWJ Icon" class="brand-icon" id="sidebarIcon" />
       <div>
-        <div class="brand-title" id="sbBrandTitle">Tap In With James</div>
-        <div class="brand-sub" id="sbRoleTag">Real Estate Back Office v8.4</div>
-        <div class="brand-broker" id="sbAgentLine">James Wilson • Dean &amp; Co. Realty</div>
+        <div class="brand-title">TapInWithJames</div>
+        <div class="brand-sub">Real Estate God Mode</div>
+        <div class="brand-broker">James Wilson • Dean &amp; Co. Realty</div>
       </div>
     </div>
     <nav class="nav-list" id="navList">
-      <div style="font-size:10px;font-weight:800;letter-spacing:0.6px;color:var(--gold-light);padding:4px 10px 2px;text-transform:uppercase">Command Hub</div>
       <button type="button" class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">🏠 Executive Dashboard</button>
-
-      <div style="font-size:10px;font-weight:800;letter-spacing:0.6px;color:var(--gold-light);padding:10px 10px 2px;text-transform:uppercase">1. Lead Gen &amp; Discovery</div>
-      <button type="button" class="nav-btn" data-view="crm" onclick="switchView('crm')">🎯 CRM &amp; Speed-to-Lead</button>
       <button type="button" class="nav-btn" data-view="scripts" onclick="switchView('scripts')">📞 Call Scripts Generator</button>
-      <button type="button" class="nav-btn" data-view="studio" onclick="switchView('studio')">🎬 Social &amp; Scripts Vault</button>
-
-      <div style="font-size:10px;font-weight:800;letter-spacing:0.6px;color:var(--gold-light);padding:10px 10px 2px;text-transform:uppercase">2. Market &amp; Deal Math</div>
-      <button type="button" class="nav-btn" data-view="market" onclick="switchView('market')">📊 Market Intel &amp; Zips</button>
-      <button type="button" class="nav-btn" data-view="math" onclick="switchView('math')">🧮 Deal Math &amp; CMA</button>
-
-      <div style="font-size:10px;font-weight:800;letter-spacing:0.6px;color:var(--gold-light);padding:10px 10px 2px;text-transform:uppercase">3. Negotiation &amp; Contract</div>
       <button type="button" class="nav-btn" data-view="guidance" onclick="switchView('guidance')">🧭 Realtor Guidance</button>
-      <button type="button" class="nav-btn" data-view="pipeline" onclick="switchView('pipeline')">📋 Pipeline &amp; TREC Dates</button>
-
-      <div style="font-size:10px;font-weight:800;letter-spacing:0.6px;color:var(--gold-light);padding:10px 10px 2px;text-transform:uppercase">4. Support &amp; Post-Close</div>
       <button type="button" class="nav-btn" data-view="ai-ops" onclick="switchView('ai-ops')">⚡ AI Ops Command Center</button>
+      <button type="button" class="nav-btn" data-view="market" onclick="switchView('market')">📊 Market Intel &amp; Zips</button>
+      <button type="button" class="nav-btn" data-view="crm" onclick="switchView('crm')">🎯 CRM &amp; Speed-to-Lead</button>
+      <button type="button" class="nav-btn" data-view="pipeline" onclick="switchView('pipeline')">📋 Pipeline &amp; TREC Dates</button>
+      <button type="button" class="nav-btn" data-view="math" onclick="switchView('math')">🧮 Deal Math &amp; CMA</button>
+      <button type="button" class="nav-btn" data-view="studio" onclick="switchView('studio')">🎬 Social &amp; Scripts Vault</button>
       <button type="button" class="nav-btn" data-view="ops" onclick="switchView('ops')">🧾 Vendors &amp; Mileage</button>
     </nav>
     <div class="sidebar-footer">
-      <button type="button" class="foot-btn full" onclick="openProfileModal()">👤 Agent Profile / Switch User</button>
-      <button type="button" class="foot-btn" onclick="exportBackupJson()">💾 Export Backup</button>
-      <label class="foot-btn" style="cursor:pointer;margin:0;display:flex;align-items:center;justify-content:center;">📂 Import Backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackupJson(this.files[0])" /></label>
       <button type="button" class="foot-btn" onclick="openModal('apiModal')">🔑 API Settings</button>
       <button type="button" class="foot-btn" onclick="openModal('deployModal')">🚀 GitHub</button>
     </div>
@@ -331,13 +320,13 @@
     <header class="topbar">
       <div class="topbar-left">
         <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSidebar()">☰</button>
-        <img src="./deanco-icon.png" alt="TIWJ" class="topbar-icon" />
+        <img src="./tiwj-icon.png" alt="TIWJ" class="topbar-icon" />
         <div>
-          <div style="font-size:13px;font-weight:800;color:var(--gold-light)" id="tbBrandTitle">Tap In With James</div>
-          <div style="font-size:10px;color:var(--emerald-light)" id="tbBroker">Dean &amp; Co. Realty</div>
+          <div style="font-size:13px;font-weight:800;color:var(--gold-light)">TapInWithJames</div>
+          <div style="font-size:10px;color:var(--emerald-light)">Dean &amp; Co. Realty</div>
         </div>
       </div>
-      <button type="button" class="btn btn-secondary btn-sm" onclick="openProfileModal()">👤</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="openModal('apiModal')">AI</button>
     </header>
 
     <main class="content">
@@ -346,27 +335,9 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">Executive Dashboard</h1>
-            <p class="page-sub" id="dashSubLine">James Wilson (@tapinwithjames) • Sponsored by Dean &amp; Co. Realty</p>
+            <p class="page-sub">James Wilson (@tapinwithjames) • Sponsored by Dean &amp; Co. Realty (Houston, TX)</p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="openProfileModal()">👤 Switch Agent</button>
-            <span class="badge" id="freshnessBadge">● Dec 2026 Baseline</span>
-          </div>
-        </div>
-
-        <div class="card gold-edge" style="margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(135deg,#0d1b2e 0%,#12233b 100%);">
-          <div style="display:flex;align-items:center;gap:14px;min-width:240px;flex:1;">
-            <img src="./deanco-icon.png" alt="Dean & Co. Realty — We Build Legacies" style="width:74px;height:74px;border-radius:14px;border:1.5px solid var(--gold);object-fit:cover;box-shadow:0 6px 20px rgba(0,0,0,0.45);" />
-            <div>
-              <div style="font-size:16px;font-weight:800;color:var(--gold-light);letter-spacing:0.3px;">TAP IN WITH JAMES</div>
-              <div style="font-size:12px;font-style:italic;color:var(--emerald-light);margin-top:2px;">Real People. Real Property. Real Moves. • Back Office v8.4 (Full Suite)</div>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Active Operator: <strong id="bannerAgentName" style="color:#f8fafc;">James Wilson</strong></div>
-            </div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-gold btn-sm" onclick="openProfileModal()">👤 Set Agent / Broker Name</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="switchView('scripts')">📞 Call Scripts</button>
-          </div>
+          <span class="badge" id="freshnessBadge">● Dec 2026 Baseline</span>
         </div>
 
         <div class="grid grid-4" style="margin-bottom:16px">
@@ -401,23 +372,23 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button type="button" class="btn btn-primary btn-sm" onclick="switchView('scripts')">📞 Call Scripts</button>
               <button type="button" class="btn btn-gold btn-sm" onclick="switchView('guidance')">🧭 Guidance</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openProfileModal()">👤 Customize Name</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="switchView('crm')">Lead Queue</button>
             </div>
           </div>
           <div class="card">
-            <div class="card-title">Share With Dean &amp; Co. Realty Colleagues</div>
-            <p style="font-size:12.5px;color:var(--text-muted);line-height:1.55;margin-bottom:12px">
-              Every agent or broker at <strong style="color:var(--gold-light)">Dean &amp; Co. Realty</strong> can use this exact link with their own name, handle, phone, email, and license #. Leads and deals stay 100% private on each user's device.
-            </p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openProfileModal()">🔗 Build Invite Link</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="switchView('crm')">Open CRM</button>
+            <div class="card-title">Quick Launch Tabs</div>
+            <div class="pill-row">
+              <button type="button" class="pill active" onclick="switchView('scripts')">Call Scripts</button>
+              <button type="button" class="pill" onclick="switchView('guidance')">Realtor Guidance</button>
+              <button type="button" class="pill" onclick="switchView('ai-ops')">AI Ops</button>
+              <button type="button" class="pill" onclick="switchView('market')">Market Intel</button>
+              <button type="button" class="pill" onclick="switchView('pipeline')">TREC Dates</button>
+              <button type="button" class="pill" onclick="switchView('math')">Deal Math</button>
             </div>
+            <p style="font-size:12px;color:var(--text-muted);line-height:1.5">
+              Switch tabs anytime from the left sidebar (desktop), menu button, or bottom quick bar (mobile).
+            </p>
           </div>
-        </div>
-        <div class="card gold-edge" style="margin-top:16px">
-          <div class="card-title" style="color:var(--gold-light)">📈 Lead Source &amp; Pipeline ROI Tracker</div>
-          <div id="roiTrackerOutput" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;font-size:12.5px"></div>
         </div>
       </section>
 
@@ -426,9 +397,9 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">📞 Call Scripts Generator</h1>
-            <p class="page-sub">Auto-branded to your active Agent Profile — ready for buyers, sellers, FSBOs, expireds, and investors.</p>
+            <p class="page-sub">Lead-gen phone scripts for Houston buyers, sellers, FSBOs, expireds, and investors — with objection handlers.</p>
           </div>
-          <span class="badge gold" id="scriptsAgentBadge">James Wilson</span>
+          <span class="badge gold">Instant + Gemini AI</span>
         </div>
 
         <div class="card" style="margin-bottom:16px">
@@ -448,7 +419,7 @@
             </div>
             <div class="field">
               <label>Target Area / Zip (optional)</label>
-              <input class="input" id="callArea" oninput="renderCallScript()" />
+              <input class="input" id="callArea" value="Richmond / Fort Bend (77469)" oninput="renderCallScript()" />
             </div>
             <div class="field">
               <label>Prospect First Name (optional)</label>
@@ -475,25 +446,6 @@
           <div class="card">
             <div class="card-title">Common Objections &amp; Rebuttals</div>
             <div class="script-box" id="callObjectionsOutput" style="border-left-color:var(--gold)"></div>
-          </div>
-        </div>
-        <div class="card gold-edge" style="margin-top:16px">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-            <div>
-              <div class="card-title" style="margin:0;color:var(--gold-light)">📝 Client Discovery Interview Checklist</div>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:2px">Check off goals during your call so every Buyer, Seller, or Investor gets tailored follow-up.</div>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <button type="button" class="pill active" id="ivTabBuyer" onclick="setInterviewTab('buyer')">Buyer</button>
-              <button type="button" class="pill" id="ivTabSeller" onclick="setInterviewTab('seller')">Seller</button>
-              <button type="button" class="pill" id="ivTabInvestor" onclick="setInterviewTab('investor')">Investor</button>
-            </div>
-          </div>
-          <div id="interviewList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-bottom:12px"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <button type="button" class="btn btn-primary btn-sm" onclick="copyInterviewNotes()">Copy Interview Summary</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="resetInterviewChecks()">Reset Checks</button>
-            <span id="interviewProgress" style="font-size:12px;color:var(--emerald-light);font-weight:700"></span>
           </div>
         </div>
       </section>
@@ -551,7 +503,7 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">AI Ops Command Center</h1>
-            <p class="page-sub">Generate tagged real estate copy, scripts, and analysis branded to your active Agent Profile.</p>
+            <p class="page-sub">Generate tagged real estate copy, scripts, and analysis using Gemini API or offline templates.</p>
           </div>
         </div>
         <div class="card" style="margin-bottom:16px">
@@ -568,7 +520,7 @@
           </div>
           <div class="field">
             <label>Prompt / Context</label>
-            <textarea id="aiPrompt" placeholder="e.g., Write a 30-second Houston Reel script pitching 2-1 rate buydowns to first-time buyers..."></textarea>
+            <textarea id="aiPrompt" placeholder="e.g., Write a 30-second Houston Reel script pitching 2-1 rate buydowns to first-time buyers in Richmond 77469..."></textarea>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" class="btn btn-primary" onclick="runAICommand()">Run Command</button>
@@ -627,96 +579,6 @@
             </table>
           </div>
         </div>
-        <div class="card gold-edge" style="margin-top:16px" id="matrixDropZone">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-            <div>
-              <div class="card-title" style="margin:0;color:var(--gold-light)">📥 HAR Matrix CSV Importer (Drag &amp; Drop)</div>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:2px" id="matrixMeta">Export from Matrix (Action → Export → .csv) and drop here to auto-calculate New, Pending, Closed, DOM &amp; Price Reductions.</div>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <label class="btn btn-primary btn-sm" style="margin:0;cursor:pointer">
-                Choose Matrix .CSV
-                <input type="file" id="matrixFileInput" accept=".csv,text/csv" style="display:none" onchange="handleMatrixFile(this.files[0])" />
-              </label>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="clearMatrixData()">Reset Matrix Data</button>
-            </div>
-          </div>
-          <div id="matrixStatsRow" class="grid grid-4" style="margin-bottom:12px">
-            <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:10px">
-              <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase">New / Active</div>
-              <div style="font-size:20px;font-weight:800;color:var(--emerald-light)" id="mxNew">—</div>
-            </div>
-            <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:10px">
-              <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase">Pending Sales</div>
-              <div style="font-size:20px;font-weight:800;color:var(--gold-light)" id="mxPending">—</div>
-            </div>
-            <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:10px">
-              <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase">Closed Sales</div>
-              <div style="font-size:20px;font-weight:800;color:#f8fafc" id="mxClosed">—</div>
-            </div>
-            <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:10px">
-              <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase">Avg DOM / Price Cuts</div>
-              <div style="font-size:18px;font-weight:800;color:#fda4af" id="mxDomDrops">—</div>
-            </div>
-          </div>
-          <div class="grid grid-2">
-            <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:12px">
-              <div style="font-size:11px;font-weight:700;color:var(--gold-light);margin-bottom:6px;text-transform:uppercase">Buyer Concerns &amp; Talking Point</div>
-              <select id="buyerConcernSel" onchange="renderSentiment()" style="margin-bottom:8px">
-                <option value="rates">Monthly Payment &amp; Interest Rates</option>
-                <option value="taxes">Property Taxes / MUD / HOA Costs</option>
-                <option value="timing">Waiting for Prices to Drop Further</option>
-                <option value="repairs">Inspection &amp; Older Home Maintenance</option>
-              </select>
-              <div id="buyerConcernOut" style="font-size:12px;color:#cbd5e1;line-height:1.5"></div>
-            </div>
-            <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:12px">
-              <div style="font-size:11px;font-weight:700;color:var(--emerald-light);margin-bottom:6px;text-transform:uppercase">Seller Expectations &amp; Script</div>
-              <select id="sellerExpectSel" onchange="renderSentiment()" style="margin-bottom:8px">
-                <option value="pricing">Testing the Market High ("Room to Negotiate")</option>
-                <option value="dom">Why Hasn't It Sold Yet? (DOM Anxiety)</option>
-                <option value="concessions">Reluctance to Offer Closing Credits / Buydown</option>
-                <option value="repairs">Refusing Reasonable Inspection Credits</option>
-              </select>
-              <div id="sellerExpectOut" style="font-size:12px;color:#cbd5e1;line-height:1.5"></div>
-            </div>
-          </div>
-        </div>
-        <div class="card gold-edge" style="margin-top:16px">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-            <div>
-              <div class="card-title" style="margin:0;color:var(--gold-light)">📰 HAR.com Realtor Topics &amp; Market Pulse (Nov–Dec 2026)</div>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:2px">Live-synced baseline from HAR MLS, Blog &amp; Research • Last checked: Dec 17, 2026</div>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <button type="button" class="btn btn-primary btn-sm" onclick="refreshMarketData()">↻ Check Updates</button>
-              <a class="btn btn-secondary btn-sm" href="https://www.har.com/content/department/mls" target="_blank" rel="noopener">Open HAR MLS ↗</a>
-              <a class="btn btn-secondary btn-sm" href="https://cms.har.com/realtor-pros-tools/" target="_blank" rel="noopener">HAR Tools ↗</a>
-            </div>
-          </div>
-          <div id="harTopicsFeed" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px"></div>
-        </div>
-        <div class="card gold-edge" style="margin-top:16px">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-            <div>
-              <div class="card-title" style="margin:0;color:var(--gold-light)">🔗 Always-Updated HAR.com Realtor Resource Shortcuts</div>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:2px" id="harShortcutMeta">Auto-synced to current month &amp; verified canonical HAR URLs</div>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <button type="button" class="btn btn-primary btn-sm" onclick="toggleShortcutEditor()">+ Add / Edit Link</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="resetHarShortcuts()">Reset Defaults</button>
-            </div>
-          </div>
-          <div class="pill-row" id="harShortcutsContainer" style="margin-bottom:8px"></div>
-          <div id="shortcutEditor" style="display:none;background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:8px">
-            <div class="grid grid-3" style="margin-bottom:8px">
-              <div class="field" style="margin:0"><label>Shortcut Label</label><input class="input" id="scLabel" placeholder="e.g., TREC Forms" /></div>
-              <div class="field" style="margin:0"><label>URL (https://...)</label><input class="input" id="scUrl" placeholder="https://www.har.com/..." /></div>
-              <div class="field" style="margin:0"><label>Category</label><input class="input" id="scCat" placeholder="MLS / Tools / News" /></div>
-            </div>
-            <button type="button" class="btn btn-gold btn-sm" onclick="addHarShortcut()">Save Shortcut</button>
-          </div>
-        </div>
       </section>
 
       <!-- 6. CRM & SPEED-TO-LEAD -->
@@ -724,7 +586,7 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">CRM &amp; Speed-to-Lead Queue</h1>
-            <p class="page-sub">5-minute SLA tracking with A/B/C/D lead scoring (private to your device).</p>
+            <p class="page-sub">5-minute SLA tracking with A/B/C/D lead scoring.</p>
           </div>
         </div>
         <div class="card" style="margin-bottom:16px">
@@ -737,54 +599,14 @@
             <div class="field"><label>Tier</label>
               <select id="leadTier"><option value="A">A — Hot (30d)</option><option value="B">B — Nurture (60-90d)</option><option value="C">C — Long-term</option><option value="D">D — Past</option></select>
             </div>
-            <div class="field"><label>Lead Source</label>
-              <select id="leadSource">
-                <option>HAR / MLS</option>
-                <option>Instagram / Reels</option>
-                <option>Open House</option>
-                <option>Referral / SOI</option>
-                <option>Cold Call</option>
-                <option>Website / Tap In</option>
-              </select>
-            </div>
           </div>
           <button type="button" class="btn btn-primary btn-sm" onclick="addLead()">+ Add Lead</button>
         </div>
         <div class="card">
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Name</th><th>Contact</th><th>Type</th><th>Source</th><th>Tier</th><th>Action</th></tr></thead>
+              <thead><tr><th>Name</th><th>Contact</th><th>Type</th><th>Tier</th><th>Action</th></tr></thead>
               <tbody id="leadsTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-        <div class="card gold-edge" style="margin-top:16px">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-            <div>
-              <div class="card-title" style="margin:0;color:var(--gold-light)">⏰ Follow-Up Schedule &amp; Timeline Alerts</div>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:2px">Never miss a callback. Track overdue, due today, and upcoming touchpoints.</div>
-            </div>
-            <span class="badge" id="alertSummaryBadge">0 Overdue • 0 Due Today</span>
-          </div>
-          <div class="grid grid-4" style="margin-bottom:10px">
-            <div class="field"><label>Lead / Client</label><input class="input" id="fuLead" placeholder="Client name" /></div>
-            <div class="field"><label>Channel</label>
-              <select id="fuChannel"><option>Phone Call</option><option>SMS Text</option><option>Email</option><option>In-Person / Tour</option></select>
-            </div>
-            <div class="field"><label>Follow-Up Date</label><input type="date" class="input" id="fuDate" /></div>
-            <div class="field"><label>Action / Note</label><input class="input" id="fuNote" placeholder="Send HAR comps or 2-1 math" /></div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-            <button type="button" class="btn btn-primary btn-sm" onclick="addFollowUp()">+ Schedule Follow-Up</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="filterFollowUps('all')">All</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="filterFollowUps('overdue')">Overdue</button>
-            <button type="button" class="btn btn-gold btn-sm" onclick="filterFollowUps('today')">Due Today</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="filterFollowUps('upcoming')">Upcoming</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Status</th><th>Due Date</th><th>Client</th><th>Channel</th><th>Action / Note</th><th>Actions</th></tr></thead>
-              <tbody id="followUpTableBody"></tbody>
             </table>
           </div>
         </div>
@@ -827,17 +649,6 @@
             </table>
           </div>
         </div>
-        <div class="card gold-edge" style="margin-top:16px">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-            <div>
-              <div class="card-title" style="margin:0;color:var(--gold-light)">✅ Texas / TREC Compliance &amp; Document Checklist</div>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:2px">Verify every required form before closing to keep Dean &amp; Co. Realty audit-ready.</div>
-            </div>
-            <span class="badge" id="compProgress">0 / 7 complete</span>
-          </div>
-          <div id="complianceList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-bottom:10px"></div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="resetComplianceChecks()">Reset Checklist</button>
-        </div>
       </section>
 
       <!-- 8. DEAL MATH & CMA -->
@@ -851,9 +662,9 @@
         <div class="grid grid-2">
           <div class="card">
             <div class="card-title">Commission &amp; Seller Net Sheet</div>
-            <div class="field"><label>Sale Price ($)</label><input type="number" class="input" id="mathPrice" value="325000" oninput="runMath();runCommSplit()" /></div>
-            <div class="field"><label>Commission %</label><input type="number" step="0.1" class="input" id="mathComm" value="3.0" oninput="runMath();runCommSplit()" /></div>
-            <div class="field"><label>Mortgage Payoff ($)</label><input type="number" class="input" id="mathPayoff" value="210000" oninput="runMath();runCommSplit()" /></div>
+            <div class="field"><label>Sale Price ($)</label><input type="number" class="input" id="mathPrice" value="325000" oninput="runMath()" /></div>
+            <div class="field"><label>Commission %</label><input type="number" step="0.1" class="input" id="mathComm" value="3.0" oninput="runMath()" /></div>
+            <div class="field"><label>Mortgage Payoff ($)</label><input type="number" class="input" id="mathPayoff" value="210000" oninput="runMath()" /></div>
             <div id="mathOutput" style="font-size:14px;line-height:1.8;margin-top:8px"></div>
           </div>
           <div class="card">
@@ -863,33 +674,6 @@
             <div id="buyOutput" style="font-size:14px;line-height:1.8;margin-top:8px"></div>
           </div>
         </div>
-        <div class="card gold-edge" style="margin-top:16px">
-          <div class="card-title" style="color:var(--gold-light)">🏡 Total Client Decision Cost (Houston PITI + MUD + HOA + Closing)</div>
-          <div class="grid grid-4" style="margin-bottom:10px">
-            <div class="field"><label>Home Price ($)</label><input type="number" class="input" id="ccPrice" value="325000" oninput="runClientCosts()" /></div>
-            <div class="field"><label>Down Payment (%)</label><input type="number" step="0.5" class="input" id="ccDown" value="5" oninput="runClientCosts()" /></div>
-            <div class="field"><label>Rate (%)</label><input type="number" step="0.05" class="input" id="ccRate" value="7.23" oninput="runClientCosts()" /></div>
-            <div class="field"><label>Tax + MUD Rate (%/yr)</label><input type="number" step="0.1" class="input" id="ccTax" value="2.6" oninput="runClientCosts()" /></div>
-            <div class="field"><label>Insurance ($/yr)</label><input type="number" class="input" id="ccIns" value="2800" oninput="runClientCosts()" /></div>
-            <div class="field"><label>HOA Dues ($/mo)</label><input type="number" class="input" id="ccHoa" value="75" oninput="runClientCosts()" /></div>
-            <div class="field"><label>Buyer Closing (%)</label><input type="number" step="0.25" class="input" id="ccClose" value="3.0" oninput="runClientCosts()" /></div>
-            <div class="field"><label>Seller Credit ($)</label><input type="number" class="input" id="ccCredit" value="5000" oninput="runClientCosts()" /></div>
-          </div>
-          <div id="ccOutput" style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:13.5px;line-height:1.7"></div>
-        </div>
-        <div class="card gold-edge" style="margin-top:16px">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-            <div class="card-title" style="margin:0;color:var(--gold-light)">💰 Commission Split, Net Payout &amp; Tax Set-Aside</div>
-            <button type="button" class="btn btn-gold btn-sm" onclick="printClientSummary()">🖨️ Print / Save Client Summary PDF</button>
-          </div>
-          <div class="grid grid-4" style="margin-bottom:10px">
-            <div class="field"><label>Brokerage Split (Your %)</label><input type="number" step="1" class="input" id="csSplit" value="80" oninput="runCommSplit()" /></div>
-            <div class="field"><label>Transaction / Desk Fee ($)</label><input type="number" class="input" id="csFee" value="395" oninput="runCommSplit()" /></div>
-            <div class="field"><label>Referral Fee (%)</label><input type="number" step="1" class="input" id="csRef" value="0" oninput="runCommSplit()" /></div>
-            <div class="field"><label>Tax Set-Aside (%)</label><input type="number" step="1" class="input" id="csTax" value="25" oninput="runCommSplit()" /></div>
-          </div>
-          <div id="csOutput" style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:13.5px;line-height:1.7"></div>
-        </div>
       </section>
 
       <!-- 9. SOCIAL & SCRIPTS VAULT -->
@@ -897,13 +681,13 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">Social &amp; Scripts Vault</h1>
-            <p class="page-sub">Auto-branded hooks, objections, and CTA templates.</p>
+            <p class="page-sub">TapInWithJames hooks, objections, and CTA templates.</p>
           </div>
         </div>
         <div class="grid grid-2">
           <div class="card">
             <div class="card-title">8-Second Promo Pitch</div>
-            <p id="script1" style="font-size:13px;line-height:1.6;margin-bottom:10px"></p>
+            <p id="script1" style="font-size:13px;line-height:1.6;margin-bottom:10px">"Buying, selling, or investing? Tap in with me, James Wilson of Dean &amp; Co. Realty, and let your home vision come to life!"</p>
             <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('script1')">Copy Script</button>
           </div>
           <div class="card">
@@ -942,8 +726,8 @@
       </section>
     </main>
 
-    <footer class="broker-footer" id="brokerFooter">
-      Tap In With James • James Wilson • Sponsored by Dean &amp; Co. Realty • Equal Housing Opportunity
+    <footer class="broker-footer">
+      TapInWithJames • James Wilson, Licensed Texas Real Estate Agent • Sponsored by <strong>Dean &amp; Co. Realty</strong> • Equal Housing Opportunity
     </footer>
   </div>
 </div>
@@ -951,48 +735,11 @@
 <!-- Mobile Bottom Quick Tab Bar -->
 <nav class="quick-tabs" id="quickTabs">
   <button type="button" class="qt-btn active" data-view="dashboard" onclick="switchView('dashboard')"><span class="ico">🏠</span>Home</button>
-  <button type="button" class="qt-btn" data-view="crm" onclick="switchView('crm')"><span class="ico">🎯</span>CRM</button>
   <button type="button" class="qt-btn" data-view="scripts" onclick="switchView('scripts')"><span class="ico">📞</span>Scripts</button>
+  <button type="button" class="qt-btn" data-view="guidance" onclick="switchView('guidance')"><span class="ico">🧭</span>Guide</button>
+  <button type="button" class="qt-btn" data-view="crm" onclick="switchView('crm')"><span class="ico">🎯</span>CRM</button>
   <button type="button" class="qt-btn" data-view="math" onclick="switchView('math')"><span class="ico">🧮</span>Math</button>
-  <button type="button" class="qt-btn" data-view="pipeline" onclick="switchView('pipeline')"><span class="ico">📋</span>Deals</button>
 </nav>
-
-<!-- Agent Profile / Multi-User Branding Modal -->
-<div class="modal-backdrop" id="profileModal">
-  <div class="modal">
-    <div class="modal-head">
-      <h3>👤 Agent Profile &amp; Branding</h3>
-      <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('profileModal')">✕</button>
-    </div>
-    <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;line-height:1.5">
-      Any colleague or broker at <strong>Dean &amp; Co. Realty</strong> can enter their details below. All scripts, AI prompts, and footers update instantly on this device.
-    </p>
-    <div class="grid grid-2">
-      <div class="field"><label>Agent / Broker Full Name</label><input class="input" id="profName" placeholder="e.g., Agent Full Name" /></div>
-      <div class="field"><label>Personal Brand / App Title</label><input class="input" id="profBrand" placeholder="e.g., Dean &amp; Co. Realty" /></div>
-      <div class="field"><label>Role / Title</label>
-        <select id="profRole">
-          <option value="Licensed Texas Real Estate Agent">Licensed Texas Real Estate Agent</option>
-          <option value="Managing Broker">Managing Broker</option>
-          <option value="Sponsoring Broker">Sponsoring Broker</option>
-          <option value="Team Lead">Team Lead</option>
-          <option value="Office Manager">Office Manager</option>
-        </select>
-      </div>
-      <div class="field"><label>Social Handle</label><input class="input" id="profHandle" placeholder="@yourhandle" /></div>
-      <div class="field"><label>Phone Number</label><input class="input" id="profPhone" placeholder="(281) 555-0100" /></div>
-      <div class="field"><label>Email</label><input class="input" id="profEmail" placeholder="agent@deanandcorealty.com" /></div>
-      <div class="field"><label>TREC License # (optional)</label><input class="input" id="profLicense" placeholder="e.g., 812345" /></div>
-      <div class="field"><label>Default Market / Zip</label><input class="input" id="profArea" placeholder="Richmond / Fort Bend (77469)" /></div>
-    </div>
-    <div class="field"><label>Sponsoring Brokerage</label><input class="input" id="profBrokerage" value="Dean &amp; Co. Realty" /></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-      <button type="button" class="btn btn-primary" onclick="saveProfile()">Save Profile</button>
-      <button type="button" class="btn btn-gold btn-sm" onclick="copyInviteLink()">🔗 Copy Personalized Invite Link</button>
-      <button type="button" class="btn btn-secondary btn-sm" onclick="resetProfile()">Reset to Default</button>
-    </div>
-  </div>
-</div>
 
 <!-- API Settings Modal -->
 <div class="modal-backdrop" id="apiModal">
@@ -1002,7 +749,7 @@
       <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('apiModal')">✕</button>
     </div>
     <div class="field">
-      <label>Gemini API Key (saved locally in your browser)</label>
+      <label>Gemini API Key (saved locally in browser)</label>
       <input type="password" class="input" id="cfgApiKey" placeholder="AIza..." />
     </div>
     <div class="field">
@@ -1026,7 +773,7 @@
       <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('deployModal')">✕</button>
     </div>
     <ol style="font-size:13px;line-height:1.7;padding-left:18px;color:#cbd5e1;margin-bottom:14px">
-      <li>Upload all 12 files from this v7 ZIP (including <code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>, and the PNG icons) to the <strong>root</strong> of your GitHub repository.</li>
+      <li>Upload all files from this ZIP (including <code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>, and the PNG icons) to the <strong>root</strong> of your GitHub repository.</li>
       <li>Commit to the <code>main</code> branch.</li>
       <li>Open <strong>Settings → Pages</strong>, choose <strong>Deploy from a branch</strong>, select <code>main</code> / <code>/ (root)</code>, and click <strong>Save</strong>.</li>
     </ol>
@@ -1037,23 +784,10 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const STORE_KEY = 'tiwj_backoffice_v8_4';
-  const defaultProfile = {
-    name: 'James Wilson',
-    brand: 'Tap In With James',
-    role: 'Licensed Texas Real Estate Agent',
-    handle: '@tapinwithjames',
-    phone: '',
-    email: '',
-    license: '',
-    area: 'Richmond / Houston, TX',
-    brokerage: 'Dean & Co. Realty'
-  };
-
+  const STORE_KEY = 'tapinwithjames_god_mode_v9';
   const defaultState = {
     apiKey: '',
     model: 'gemini-2.5-flash',
-    profile: Object.assign({}, defaultProfile),
     market: { median: 312500, rate30: 7.23, supply: 5.3 },
     zips: [
       { zip: '77407', area: 'Richmond / Aliana', median: '$398,000', dom: 54, supply: '4.6 mo', drops: '31%' },
@@ -1071,44 +805,19 @@
   let activeTag = '[BUYER]';
 
   function loadState() {
-    let s = JSON.parse(JSON.stringify(defaultState));
     try {
-      const raw = localStorage.getItem(STORE_KEY) ;
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        s = Object.assign({}, defaultState, parsed);
-        s.profile = Object.assign({}, defaultProfile, parsed.profile || {});
-      }
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) return Object.assign({}, defaultState, JSON.parse(raw));
     } catch (e) {}
-
-    // Support URL invite links (e.g., ?name=Jasmin+Wilson&handle=@askrealestatejas&area=Houston&role=Managing+Broker)
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const keys = ['name', 'brand', 'role', 'handle', 'phone', 'email', 'license', 'area', 'brokerage'];
-      let updated = false;
-      keys.forEach(k => {
-        if (params.has(k) && params.get(k).trim()) {
-          s.profile[k] = params.get(k).trim();
-          updated = true;
-        }
-      });
-      if (updated) {
-        localStorage.setItem(STORE_KEY, JSON.stringify(s));
-      }
-    } catch (e) {}
-    return s;
+    return JSON.parse(JSON.stringify(defaultState));
   }
-
   function saveState() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
-  }
-  function getProfile() {
-    return Object.assign({}, defaultProfile, state.profile || {});
   }
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg; t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2800);
+    setTimeout(() => t.classList.remove('show'), 2600);
   }
   function toggleSidebar(force) {
     const sb = document.getElementById('sidebar');
@@ -1135,726 +844,10 @@
   });
 
   function openModal(id) {
-    if (id === 'apiModal') {
-      document.getElementById('cfgApiKey').value = state.apiKey || '';
-      document.getElementById('cfgModel').value = state.model || 'gemini-2.5-flash';
-    }
+    document.getElementById('cfgApiKey').value = state.apiKey || '';
+    document.getElementById('cfgModel').value = state.model || 'gemini-2.5-flash';
     document.getElementById(id).classList.add('open');
   }
-  function openProfileModal() {
-    const p = getProfile();
-    document.getElementById('profName').value = p.name;
-    document.getElementById('profBrand').value = p.brand;
-    document.getElementById('profRole').value = p.role;
-    document.getElementById('profHandle').value = p.handle;
-    document.getElementById('profPhone').value = p.phone;
-    document.getElementById('profEmail').value = p.email;
-    document.getElementById('profLicense').value = p.license;
-    document.getElementById('profArea').value = p.area;
-    document.getElementById('profBrokerage').value = p.brokerage;
-    document.getElementById('profileModal').classList.add('open');
-  }
-  function saveProfile() {
-    state.profile = {
-      name: document.getElementById('profName').value.trim() || defaultProfile.name,
-      brand: document.getElementById('profBrand').value.trim() || defaultProfile.brand,
-      role: document.getElementById('profRole').value || defaultProfile.role,
-      handle: document.getElementById('profHandle').value.trim() || '',
-      phone: document.getElementById('profPhone').value.trim() || '',
-      email: document.getElementById('profEmail').value.trim() || '',
-      license: document.getElementById('profLicense').value.trim() || '',
-      area: document.getElementById('profArea').value.trim() || defaultProfile.area,
-      brokerage: document.getElementById('profBrokerage').value.trim() || defaultProfile.brokerage
-    };
-    saveState();
-  
-  // ===== v8: HAR.COM TOPICS & MARKET PULSE =====
-  const harTopics = [
-    {
-      tag: 'HAR MLS',
-      title: 'Single-Family Median Eases to $312,500',
-      summary: 'Down 3.8% YoY in Nov 2026 (lowest since Jan 2022). 5,517 homes sold (-12.3%), avg price $401,865 (-4.6%).',
-      date: 'Nov 2026'
-    },
-    {
-      tag: 'INVENTORY',
-      title: 'Supply Climbs to 5.3 Months',
-      summary: 'Active single-family listings rose 6.5% to 38,497 (60,223 total properties). Avg DOM edged up to 61 days.',
-      date: 'Nov 2026'
-    },
-    {
-      tag: 'PRICE TIERS',
-      title: 'Entry-Level Up, Luxury Cooling',
-      summary: 'Homes under $150K grew (+22.5% under $100K), while $500K–$1M fell 21.0% and $1M+ dropped 22.6%.',
-      date: 'Nov 2026'
-    },
-    {
-      tag: 'BUYER LEVERAGE',
-      title: 'December Year-End Negotiating Window',
-      summary: 'Holiday slowdown gives active buyers less competition and room to negotiate closing credits and 2-1 buydowns.',
-      date: 'Dec 2026'
-    },
-    {
-      tag: 'SELLERS',
-      title: 'Day-One Pricing & Staging Matter',
-      summary: 'Overpriced listings sit longer with 61 avg DOM; sellers should pair comp-backed pricing with pro media.',
-      date: 'Dec 2026'
-    },
-    {
-      tag: 'NEW BUILDS',
-      title: 'Builder Incentives in Katy, Fulshear & Rosenberg',
-      summary: 'Builders continue offering rate buydowns and upgrades, keeping new construction competitive against resale.',
-      date: 'Dec 2026'
-    }
-  ];
-
-  function renderHarTopics() {
-    const box = document.getElementById('harTopicsFeed');
-    if (!box) return;
-    box.innerHTML = harTopics.map(t => `
-      <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:12px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-          <span class="badge gold" style="font-size:10px;padding:2px 7px">${t.tag}</span>
-          <span style="font-size:10px;color:var(--text-muted)">${t.date}</span>
-        </div>
-        <div style="font-size:13px;font-weight:700;color:#f8fafc;margin-bottom:4px">${t.title}</div>
-        <div style="font-size:12px;color:var(--text-muted);line-height:1.45">${t.summary}</div>
-      </div>
-    `).join('');
-  }
-
-  // ===== v8: CLIENT DISCOVERY INTERVIEW CHECKLIST =====
-  const interviewQuestions = {
-    buyer: [
-      'Target timeline (30, 60, 90+ days)?',
-      'Pre-approval status & lender name?',
-      'Max comfortable monthly payment (PITI + HOA)?',
-      'Down payment & closing cost cash ready?',
-      'Must-have beds, baths, sqft, lot size?',
-      'Top 3 target neighborhoods / zip codes?',
-      'School district or commute requirements?',
-      'Open to new construction & builder incentives?',
-      'Current lease end date / home to sell first?',
-      'Signed Buyer Representation Agreement reviewed?'
-    ],
-    seller: [
-      'Ideal closing & move-out timeline?',
-      'Next destination (buying locally or relocating)?',
-      'Estimated mortgage payoff / equity goal?',
-      'Major updates done (roof, HVAC, water heater, kitchen)?',
-      'Known repairs or Seller’s Disclosure items?',
-      'HOA name, annual dues & pending assessments?',
-      'Current showing flexibility & pet considerations?',
-      'Open to offering buyer closing credits / 2-1 buydown?',
-      'Preferred communication channel & update cadence?',
-      'Listing Agreement & IABS / Intermediary reviewed?'
-    ],
-    investor: [
-      'Primary strategy (BRRRR, LTR, STR, flip, wholesale)?',
-      'Target buy-box (price cap & max rehab budget)?',
-      'Minimum cash-on-cash / cap rate / monthly cash flow?',
-      'Financing type (cash, DSCR, hard money, conventional)?',
-      'Target Houston / Fort Bend submarkets & zip codes?',
-      'Property type (SFH, duplex/fourplex, townhome, land)?',
-      'Tolerance for foundation, roof, or major rehab?',
-      'Property management plan (self-manage vs. PM)?',
-      'Exit timeline & 1031 exchange constraints?',
-      'Proof of funds / pre-approval ready for quick offers?'
-    ]
-  };
-  let activeIvTab = 'buyer';
-  if (!state.interviewChecks) state.interviewChecks = { buyer: [], seller: [], investor: [] };
-
-  function setInterviewTab(tab) {
-    activeIvTab = tab;
-    ['buyer', 'seller', 'investor'].forEach(t => {
-      const btn = document.getElementById('ivTab' + t.charAt(0).toUpperCase() + t.slice(1));
-      if (btn) btn.classList.toggle('active', t === tab);
-    });
-    renderInterview();
-  }
-
-  function toggleInterviewCheck(idx) {
-    if (!state.interviewChecks[activeIvTab]) state.interviewChecks[activeIvTab] = [];
-    const arr = state.interviewChecks[activeIvTab];
-    const pos = arr.indexOf(idx);
-    if (pos >= 0) arr.splice(pos, 1);
-    else arr.push(idx);
-    saveState();
-    renderInterview();
-  }
-
-  function resetInterviewChecks() {
-    state.interviewChecks[activeIvTab] = [];
-    saveState();
-    renderInterview();
-    showToast('Interview checklist reset');
-  }
-
-  function renderInterview() {
-    const box = document.getElementById('interviewList');
-    if (!box) return;
-    const list = interviewQuestions[activeIvTab] || [];
-    const checked = state.interviewChecks[activeIvTab] || [];
-    box.innerHTML = list.map((q, i) => {
-      const isDone = checked.includes(i);
-      return `<label style="display:flex;align-items:flex-start;gap:8px;padding:9px 10px;background:var(--bg-panel);border:1px solid ${isDone ? 'var(--emerald)' : 'var(--border)'};border-radius:9px;font-size:12.5px;cursor:pointer;margin:0;color:${isDone ? '#f8fafc' : '#cbd5e1'}">
-        <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleInterviewCheck(${i})" style="width:auto;margin-top:2px;accent-color:var(--emerald)" />
-        <span style="${isDone ? 'text-decoration:line-through;opacity:0.75' : ''}">${q}</span>
-      </label>`;
-    }).join('');
-    const prog = document.getElementById('interviewProgress');
-    if (prog) prog.textContent = `${checked.length} / ${list.length} covered (${activeIvTab.toUpperCase()})`;
-  }
-
-  function copyInterviewNotes() {
-    const prof = getProfile();
-    const list = interviewQuestions[activeIvTab] || [];
-    const checked = state.interviewChecks[activeIvTab] || [];
-    const lines = list.map((q, i) => `[${checked.includes(i) ? 'x' : ' '}] ${q}`).join('\n');
-    const txt = `${activeIvTab.toUpperCase()} DISCOVERY INTERVIEW (${prof.name} — ${prof.brokerage})\n${lines}`;
-    navigator.clipboard?.writeText(txt).then(() => showToast('Interview checklist copied!'));
-  }
-
-  // ===== v8: CRM FOLLOW-UP SCHEDULE & TIMELINE ALERTS =====
-  if (!Array.isArray(state.followUps)) state.followUps = [];
-  let fuFilter = 'all';
-
-  function getFollowUpStatus(dateStr) {
-    const today = new Date().toISOString().slice(0, 10);
-    if (dateStr < today) return 'overdue';
-    if (dateStr === today) return 'today';
-    return 'upcoming';
-  }
-
-  function addFollowUp() {
-    const lead = (document.getElementById('fuLead').value || '').trim();
-    const date = document.getElementById('fuDate').value;
-    if (!lead || !date) return showToast('Enter client name and follow-up date');
-    state.followUps.push({
-      id: Date.now(),
-      lead,
-      channel: document.getElementById('fuChannel').value,
-      date,
-      note: (document.getElementById('fuNote').value || '').trim() || 'Check-in call',
-      done: false
-    });
-    document.getElementById('fuLead').value = '';
-    document.getElementById('fuNote').value = '';
-    saveState();
-    renderFollowUps();
-    showToast('Follow-up scheduled');
-  }
-
-  function toggleFollowUpDone(id) {
-    const item = state.followUps.find(f => f.id === id);
-    if (item) { item.done = !item.done; saveState(); renderFollowUps(); }
-  }
-
-  function deleteFollowUp(id) {
-    state.followUps = state.followUps.filter(f => f.id !== id);
-    saveState(); renderFollowUps();
-  }
-
-  function filterFollowUps(mode) {
-    fuFilter = mode;
-    renderFollowUps();
-  }
-
-  function renderFollowUps() {
-    const body = document.getElementById('followUpTableBody');
-    const badge = document.getElementById('alertSummaryBadge');
-    if (!body) return;
-    let overdue = 0, dueToday = 0;
-    const sorted = [...state.followUps].sort((a, b) => a.date.localeCompare(b.date));
-    sorted.forEach(f => {
-      if (f.done) return;
-      const st = getFollowUpStatus(f.date);
-      if (st === 'overdue') overdue++;
-      if (st === 'today') dueToday++;
-    });
-    if (badge) {
-      badge.textContent = `${overdue} Overdue • ${dueToday} Due Today`;
-      badge.className = overdue > 0 ? 'badge danger' : (dueToday > 0 ? 'badge gold' : 'badge');
-    }
-    const filtered = sorted.filter(f => {
-      if (fuFilter === 'all') return true;
-      return !f.done && getFollowUpStatus(f.date) === fuFilter;
-    });
-    if (!filtered.length) {
-      body.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted)">No follow-ups in this view. Schedule one above.</td></tr>';
-      return;
-    }
-    body.innerHTML = filtered.map(f => {
-      const st = f.done ? 'done' : getFollowUpStatus(f.date);
-      const pill = st === 'done'
-        ? '<span class="badge">Done</span>'
-        : st === 'overdue'
-          ? '<span class="badge danger">Overdue</span>'
-          : st === 'today'
-            ? '<span class="badge gold">Due Today</span>'
-            : '<span class="badge">Upcoming</span>';
-      return `<tr style="${f.done ? 'opacity:0.55' : ''}">
-        <td>${pill}</td>
-        <td><strong>${f.date}</strong></td>
-        <td>${f.lead}</td>
-        <td>${f.channel}</td>
-        <td>${f.note}</td>
-        <td style="display:flex;gap:6px">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleFollowUpDone(${f.id})">${f.done ? 'Undo' : 'Done'}</button>
-          <button type="button" class="btn btn-danger btn-sm" onclick="deleteFollowUp(${f.id})">✕</button>
-        </td>
-      </tr>`;
-    }).join('');
-  }
-
-  applyProfileBranding();
-
-  // ===== v8.1: ALWAYS-UPDATED HAR.COM REALTOR RESOURCE SHORTCUTS =====
-  function getDefaultHarShortcuts() {
-    const now = new Date();
-    const yr = now.getFullYear();
-    const mo = String(now.getMonth() + 1).padStart(2, '0');
-    const prevDate = new Date(yr, now.getMonth() - 1, 1);
-    const prevLabel = prevDate.toLocaleString('en-US', { month: 'short', year: 'numeric' });
-    const currLabel = now.toLocaleString('en-US', { month: 'short', year: 'numeric' });
-
-    return [
-      { id: 'har-mls-latest', label: `Latest MLS Report (${currLabel})`, url: `https://www.har.com/content/department/mls?y=${yr}&m=${mo}`, cat: 'MLS' },
-      { id: 'har-mls-main', label: 'Monthly MLS Snapshot Hub', url: 'https://www.har.com/content/department/mls', cat: 'MLS' },
-      { id: 'har-mls-prev', label: `${prevLabel} MLS Archive`, url: `https://www.har.com/content/department/mls?y=${prevDate.getFullYear()}&m=${String(prevDate.getMonth()+1).padStart(2,'0')}`, cat: 'MLS' },
-      { id: 'har-tools', label: 'REALTOR® Tools (80+ Tools)', url: 'https://cms.har.com/realtor-pros-tools/', cat: 'Tools' },
-      { id: 'har-news', label: 'HAR Newsroom (Live Data)', url: 'https://www.har.com/content/department/newsroom', cat: 'News' },
-      { id: 'har-consumer-tools', label: 'HAR Tools Directory', url: 'https://www.har.com/tools', cat: 'Tools' },
-      { id: 'har-nov-report', label: 'Nov 2026 Market Report', url: 'https://www.har.com/blog_152415_as-home-prices-ease-in-november-houston-homebuyers-weigh-their-options', cat: 'Report' },
-      { id: 'har-dec-update', label: 'Dec 2026 Market Update', url: 'https://www.har.com/blog_152550_houston-housing-market-update-december-2026', cat: 'Report' }
-    ];
-  }
-
-  function renderHarShortcuts() {
-    const box = document.getElementById('harShortcutsContainer');
-    const meta = document.getElementById('harShortcutMeta');
-    if (!box) return;
-    const custom = Array.isArray(state.customHarShortcuts) ? state.customHarShortcuts : [];
-    const all = [...getDefaultHarShortcuts(), ...custom];
-    const nowStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    if (meta) meta.textContent = `Auto-dated for ${nowStr} • ${all.length} verified & custom shortcuts`;
-    box.innerHTML = all.map(sc => {
-      const isCustom = custom.some(c => c.id === sc.id);
-      return `<div style="display:inline-flex;align-items:center;gap:4px">
-        <a class="pill" href="${sc.url}" target="_blank" rel="noopener" title="${sc.cat || 'HAR'}">${sc.label} ↗</a>
-        ${isCustom ? `<button type="button" onclick="deleteHarShortcut('${sc.id}')" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:12px" title="Remove">✕</button>` : ''}
-      </div>`;
-    }).join('');
-  }
-
-  function toggleShortcutEditor() {
-    const ed = document.getElementById('shortcutEditor');
-    if (!ed) return;
-    ed.style.display = ed.style.display === 'none' ? 'block' : 'none';
-  }
-
-  function addHarShortcut() {
-    const label = (document.getElementById('scLabel').value || '').trim();
-    const url = (document.getElementById('scUrl').value || '').trim();
-    const cat = (document.getElementById('scCat').value || '').trim() || 'Custom';
-    if (!label || !url.startsWith('http')) return showToast('Enter a valid label and https:// URL');
-    if (!Array.isArray(state.customHarShortcuts)) state.customHarShortcuts = [];
-    state.customHarShortcuts.push({ id: 'custom-' + Date.now(), label, url, cat });
-    document.getElementById('scLabel').value = '';
-    document.getElementById('scUrl').value = '';
-    document.getElementById('scCat').value = '';
-    saveState();
-    renderHarShortcuts();
-    showToast('Shortcut added & saved');
-  }
-
-  function deleteHarShortcut(id) {
-    if (!Array.isArray(state.customHarShortcuts)) return;
-    state.customHarShortcuts = state.customHarShortcuts.filter(c => c.id !== id);
-    saveState();
-    renderHarShortcuts();
-  }
-
-  function resetHarShortcuts() {
-    state.customHarShortcuts = [];
-    saveState();
-    renderHarShortcuts();
-    showToast('Reset to verified HAR.com defaults');
-  }
-
-  renderHarTopics();
-  renderHarShortcuts();
-  renderInterview();
-  renderFollowUps();
-    renderCallScript();
-    renderGuidance();
-    closeModal('profileModal');
-    showToast(`Profile active: ${state.profile.name}`);
-  }
-  function resetProfile() {
-    state.profile = Object.assign({}, defaultProfile);
-    saveState();
-  
-  // ===== v8: HAR.COM TOPICS & MARKET PULSE =====
-  const harTopics = [
-    {
-      tag: 'HAR MLS',
-      title: 'Single-Family Median Eases to $312,500',
-      summary: 'Down 3.8% YoY in Nov 2026 (lowest since Jan 2022). 5,517 homes sold (-12.3%), avg price $401,865 (-4.6%).',
-      date: 'Nov 2026'
-    },
-    {
-      tag: 'INVENTORY',
-      title: 'Supply Climbs to 5.3 Months',
-      summary: 'Active single-family listings rose 6.5% to 38,497 (60,223 total properties). Avg DOM edged up to 61 days.',
-      date: 'Nov 2026'
-    },
-    {
-      tag: 'PRICE TIERS',
-      title: 'Entry-Level Up, Luxury Cooling',
-      summary: 'Homes under $150K grew (+22.5% under $100K), while $500K–$1M fell 21.0% and $1M+ dropped 22.6%.',
-      date: 'Nov 2026'
-    },
-    {
-      tag: 'BUYER LEVERAGE',
-      title: 'December Year-End Negotiating Window',
-      summary: 'Holiday slowdown gives active buyers less competition and room to negotiate closing credits and 2-1 buydowns.',
-      date: 'Dec 2026'
-    },
-    {
-      tag: 'SELLERS',
-      title: 'Day-One Pricing & Staging Matter',
-      summary: 'Overpriced listings sit longer with 61 avg DOM; sellers should pair comp-backed pricing with pro media.',
-      date: 'Dec 2026'
-    },
-    {
-      tag: 'NEW BUILDS',
-      title: 'Builder Incentives in Katy, Fulshear & Rosenberg',
-      summary: 'Builders continue offering rate buydowns and upgrades, keeping new construction competitive against resale.',
-      date: 'Dec 2026'
-    }
-  ];
-
-  function renderHarTopics() {
-    const box = document.getElementById('harTopicsFeed');
-    if (!box) return;
-    box.innerHTML = harTopics.map(t => `
-      <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:12px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-          <span class="badge gold" style="font-size:10px;padding:2px 7px">${t.tag}</span>
-          <span style="font-size:10px;color:var(--text-muted)">${t.date}</span>
-        </div>
-        <div style="font-size:13px;font-weight:700;color:#f8fafc;margin-bottom:4px">${t.title}</div>
-        <div style="font-size:12px;color:var(--text-muted);line-height:1.45">${t.summary}</div>
-      </div>
-    `).join('');
-  }
-
-  // ===== v8: CLIENT DISCOVERY INTERVIEW CHECKLIST =====
-  const interviewQuestions = {
-    buyer: [
-      'Target timeline (30, 60, 90+ days)?',
-      'Pre-approval status & lender name?',
-      'Max comfortable monthly payment (PITI + HOA)?',
-      'Down payment & closing cost cash ready?',
-      'Must-have beds, baths, sqft, lot size?',
-      'Top 3 target neighborhoods / zip codes?',
-      'School district or commute requirements?',
-      'Open to new construction & builder incentives?',
-      'Current lease end date / home to sell first?',
-      'Signed Buyer Representation Agreement reviewed?'
-    ],
-    seller: [
-      'Ideal closing & move-out timeline?',
-      'Next destination (buying locally or relocating)?',
-      'Estimated mortgage payoff / equity goal?',
-      'Major updates done (roof, HVAC, water heater, kitchen)?',
-      'Known repairs or Seller’s Disclosure items?',
-      'HOA name, annual dues & pending assessments?',
-      'Current showing flexibility & pet considerations?',
-      'Open to offering buyer closing credits / 2-1 buydown?',
-      'Preferred communication channel & update cadence?',
-      'Listing Agreement & IABS / Intermediary reviewed?'
-    ],
-    investor: [
-      'Primary strategy (BRRRR, LTR, STR, flip, wholesale)?',
-      'Target buy-box (price cap & max rehab budget)?',
-      'Minimum cash-on-cash / cap rate / monthly cash flow?',
-      'Financing type (cash, DSCR, hard money, conventional)?',
-      'Target Houston / Fort Bend submarkets & zip codes?',
-      'Property type (SFH, duplex/fourplex, townhome, land)?',
-      'Tolerance for foundation, roof, or major rehab?',
-      'Property management plan (self-manage vs. PM)?',
-      'Exit timeline & 1031 exchange constraints?',
-      'Proof of funds / pre-approval ready for quick offers?'
-    ]
-  };
-  let activeIvTab = 'buyer';
-  if (!state.interviewChecks) state.interviewChecks = { buyer: [], seller: [], investor: [] };
-
-  function setInterviewTab(tab) {
-    activeIvTab = tab;
-    ['buyer', 'seller', 'investor'].forEach(t => {
-      const btn = document.getElementById('ivTab' + t.charAt(0).toUpperCase() + t.slice(1));
-      if (btn) btn.classList.toggle('active', t === tab);
-    });
-    renderInterview();
-  }
-
-  function toggleInterviewCheck(idx) {
-    if (!state.interviewChecks[activeIvTab]) state.interviewChecks[activeIvTab] = [];
-    const arr = state.interviewChecks[activeIvTab];
-    const pos = arr.indexOf(idx);
-    if (pos >= 0) arr.splice(pos, 1);
-    else arr.push(idx);
-    saveState();
-    renderInterview();
-  }
-
-  function resetInterviewChecks() {
-    state.interviewChecks[activeIvTab] = [];
-    saveState();
-    renderInterview();
-    showToast('Interview checklist reset');
-  }
-
-  function renderInterview() {
-    const box = document.getElementById('interviewList');
-    if (!box) return;
-    const list = interviewQuestions[activeIvTab] || [];
-    const checked = state.interviewChecks[activeIvTab] || [];
-    box.innerHTML = list.map((q, i) => {
-      const isDone = checked.includes(i);
-      return `<label style="display:flex;align-items:flex-start;gap:8px;padding:9px 10px;background:var(--bg-panel);border:1px solid ${isDone ? 'var(--emerald)' : 'var(--border)'};border-radius:9px;font-size:12.5px;cursor:pointer;margin:0;color:${isDone ? '#f8fafc' : '#cbd5e1'}">
-        <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleInterviewCheck(${i})" style="width:auto;margin-top:2px;accent-color:var(--emerald)" />
-        <span style="${isDone ? 'text-decoration:line-through;opacity:0.75' : ''}">${q}</span>
-      </label>`;
-    }).join('');
-    const prog = document.getElementById('interviewProgress');
-    if (prog) prog.textContent = `${checked.length} / ${list.length} covered (${activeIvTab.toUpperCase()})`;
-  }
-
-  function copyInterviewNotes() {
-    const prof = getProfile();
-    const list = interviewQuestions[activeIvTab] || [];
-    const checked = state.interviewChecks[activeIvTab] || [];
-    const lines = list.map((q, i) => `[${checked.includes(i) ? 'x' : ' '}] ${q}`).join('\n');
-    const txt = `${activeIvTab.toUpperCase()} DISCOVERY INTERVIEW (${prof.name} — ${prof.brokerage})\n${lines}`;
-    navigator.clipboard?.writeText(txt).then(() => showToast('Interview checklist copied!'));
-  }
-
-  // ===== v8: CRM FOLLOW-UP SCHEDULE & TIMELINE ALERTS =====
-  if (!Array.isArray(state.followUps)) state.followUps = [];
-  let fuFilter = 'all';
-
-  function getFollowUpStatus(dateStr) {
-    const today = new Date().toISOString().slice(0, 10);
-    if (dateStr < today) return 'overdue';
-    if (dateStr === today) return 'today';
-    return 'upcoming';
-  }
-
-  function addFollowUp() {
-    const lead = (document.getElementById('fuLead').value || '').trim();
-    const date = document.getElementById('fuDate').value;
-    if (!lead || !date) return showToast('Enter client name and follow-up date');
-    state.followUps.push({
-      id: Date.now(),
-      lead,
-      channel: document.getElementById('fuChannel').value,
-      date,
-      note: (document.getElementById('fuNote').value || '').trim() || 'Check-in call',
-      done: false
-    });
-    document.getElementById('fuLead').value = '';
-    document.getElementById('fuNote').value = '';
-    saveState();
-    renderFollowUps();
-    showToast('Follow-up scheduled');
-  }
-
-  function toggleFollowUpDone(id) {
-    const item = state.followUps.find(f => f.id === id);
-    if (item) { item.done = !item.done; saveState(); renderFollowUps(); }
-  }
-
-  function deleteFollowUp(id) {
-    state.followUps = state.followUps.filter(f => f.id !== id);
-    saveState(); renderFollowUps();
-  }
-
-  function filterFollowUps(mode) {
-    fuFilter = mode;
-    renderFollowUps();
-  }
-
-  function renderFollowUps() {
-    const body = document.getElementById('followUpTableBody');
-    const badge = document.getElementById('alertSummaryBadge');
-    if (!body) return;
-    let overdue = 0, dueToday = 0;
-    const sorted = [...state.followUps].sort((a, b) => a.date.localeCompare(b.date));
-    sorted.forEach(f => {
-      if (f.done) return;
-      const st = getFollowUpStatus(f.date);
-      if (st === 'overdue') overdue++;
-      if (st === 'today') dueToday++;
-    });
-    if (badge) {
-      badge.textContent = `${overdue} Overdue • ${dueToday} Due Today`;
-      badge.className = overdue > 0 ? 'badge danger' : (dueToday > 0 ? 'badge gold' : 'badge');
-    }
-    const filtered = sorted.filter(f => {
-      if (fuFilter === 'all') return true;
-      return !f.done && getFollowUpStatus(f.date) === fuFilter;
-    });
-    if (!filtered.length) {
-      body.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted)">No follow-ups in this view. Schedule one above.</td></tr>';
-      return;
-    }
-    body.innerHTML = filtered.map(f => {
-      const st = f.done ? 'done' : getFollowUpStatus(f.date);
-      const pill = st === 'done'
-        ? '<span class="badge">Done</span>'
-        : st === 'overdue'
-          ? '<span class="badge danger">Overdue</span>'
-          : st === 'today'
-            ? '<span class="badge gold">Due Today</span>'
-            : '<span class="badge">Upcoming</span>';
-      return `<tr style="${f.done ? 'opacity:0.55' : ''}">
-        <td>${pill}</td>
-        <td><strong>${f.date}</strong></td>
-        <td>${f.lead}</td>
-        <td>${f.channel}</td>
-        <td>${f.note}</td>
-        <td style="display:flex;gap:6px">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleFollowUpDone(${f.id})">${f.done ? 'Undo' : 'Done'}</button>
-          <button type="button" class="btn btn-danger btn-sm" onclick="deleteFollowUp(${f.id})">✕</button>
-        </td>
-      </tr>`;
-    }).join('');
-  }
-
-  applyProfileBranding();
-
-  // ===== v8.1: ALWAYS-UPDATED HAR.COM REALTOR RESOURCE SHORTCUTS =====
-  function getDefaultHarShortcuts() {
-    const now = new Date();
-    const yr = now.getFullYear();
-    const mo = String(now.getMonth() + 1).padStart(2, '0');
-    const prevDate = new Date(yr, now.getMonth() - 1, 1);
-    const prevLabel = prevDate.toLocaleString('en-US', { month: 'short', year: 'numeric' });
-    const currLabel = now.toLocaleString('en-US', { month: 'short', year: 'numeric' });
-
-    return [
-      { id: 'har-mls-latest', label: `Latest MLS Report (${currLabel})`, url: `https://www.har.com/content/department/mls?y=${yr}&m=${mo}`, cat: 'MLS' },
-      { id: 'har-mls-main', label: 'Monthly MLS Snapshot Hub', url: 'https://www.har.com/content/department/mls', cat: 'MLS' },
-      { id: 'har-mls-prev', label: `${prevLabel} MLS Archive`, url: `https://www.har.com/content/department/mls?y=${prevDate.getFullYear()}&m=${String(prevDate.getMonth()+1).padStart(2,'0')}`, cat: 'MLS' },
-      { id: 'har-tools', label: 'REALTOR® Tools (80+ Tools)', url: 'https://cms.har.com/realtor-pros-tools/', cat: 'Tools' },
-      { id: 'har-news', label: 'HAR Newsroom (Live Data)', url: 'https://www.har.com/content/department/newsroom', cat: 'News' },
-      { id: 'har-consumer-tools', label: 'HAR Tools Directory', url: 'https://www.har.com/tools', cat: 'Tools' },
-      { id: 'har-nov-report', label: 'Nov 2026 Market Report', url: 'https://www.har.com/blog_152415_as-home-prices-ease-in-november-houston-homebuyers-weigh-their-options', cat: 'Report' },
-      { id: 'har-dec-update', label: 'Dec 2026 Market Update', url: 'https://www.har.com/blog_152550_houston-housing-market-update-december-2026', cat: 'Report' }
-    ];
-  }
-
-  function renderHarShortcuts() {
-    const box = document.getElementById('harShortcutsContainer');
-    const meta = document.getElementById('harShortcutMeta');
-    if (!box) return;
-    const custom = Array.isArray(state.customHarShortcuts) ? state.customHarShortcuts : [];
-    const all = [...getDefaultHarShortcuts(), ...custom];
-    const nowStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    if (meta) meta.textContent = `Auto-dated for ${nowStr} • ${all.length} verified & custom shortcuts`;
-    box.innerHTML = all.map(sc => {
-      const isCustom = custom.some(c => c.id === sc.id);
-      return `<div style="display:inline-flex;align-items:center;gap:4px">
-        <a class="pill" href="${sc.url}" target="_blank" rel="noopener" title="${sc.cat || 'HAR'}">${sc.label} ↗</a>
-        ${isCustom ? `<button type="button" onclick="deleteHarShortcut('${sc.id}')" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:12px" title="Remove">✕</button>` : ''}
-      </div>`;
-    }).join('');
-  }
-
-  function toggleShortcutEditor() {
-    const ed = document.getElementById('shortcutEditor');
-    if (!ed) return;
-    ed.style.display = ed.style.display === 'none' ? 'block' : 'none';
-  }
-
-  function addHarShortcut() {
-    const label = (document.getElementById('scLabel').value || '').trim();
-    const url = (document.getElementById('scUrl').value || '').trim();
-    const cat = (document.getElementById('scCat').value || '').trim() || 'Custom';
-    if (!label || !url.startsWith('http')) return showToast('Enter a valid label and https:// URL');
-    if (!Array.isArray(state.customHarShortcuts)) state.customHarShortcuts = [];
-    state.customHarShortcuts.push({ id: 'custom-' + Date.now(), label, url, cat });
-    document.getElementById('scLabel').value = '';
-    document.getElementById('scUrl').value = '';
-    document.getElementById('scCat').value = '';
-    saveState();
-    renderHarShortcuts();
-    showToast('Shortcut added & saved');
-  }
-
-  function deleteHarShortcut(id) {
-    if (!Array.isArray(state.customHarShortcuts)) return;
-    state.customHarShortcuts = state.customHarShortcuts.filter(c => c.id !== id);
-    saveState();
-    renderHarShortcuts();
-  }
-
-  function resetHarShortcuts() {
-    state.customHarShortcuts = [];
-    saveState();
-    renderHarShortcuts();
-    showToast('Reset to verified HAR.com defaults');
-  }
-
-  renderHarTopics();
-  renderHarShortcuts();
-  renderInterview();
-  renderFollowUps();
-    renderCallScript();
-    renderGuidance();
-    closeModal('profileModal');
-    showToast('Reset to Default Wilson (@tapinwithjames)');
-  }
-  function copyInviteLink() {
-    const p = {
-      name: document.getElementById('profName').value.trim(),
-      brand: document.getElementById('profBrand').value.trim(),
-      role: document.getElementById('profRole').value,
-      handle: document.getElementById('profHandle').value.trim(),
-      area: document.getElementById('profArea').value.trim()
-    };
-    const base = window.location.href.split('?')[0];
-    const params = new URLSearchParams();
-    Object.keys(p).forEach(k => { if (p[k]) params.set(k, p[k]); });
-    const url = `${base}?${params.toString()}`;
-    navigator.clipboard.writeText(url).then(() => showToast('Personalized invite link copied!')).catch(() => prompt('Copy this link:', url));
-  }
-
-  function applyProfileBranding() {
-    const p = getProfile();
-    document.title = `${p.brand} — ${p.brokerage} Back Office v7`;
-    document.getElementById('sbBrandTitle').textContent = p.brand;
-    document.getElementById('sbAgentLine').textContent = `${p.name} • ${p.brokerage}`;
-    document.getElementById('tbBrandTitle').textContent = p.brand;
-    document.getElementById('tbBroker').textContent = p.brokerage;
-    document.getElementById('dashSubLine').textContent = `${p.name}${p.handle ? ' (' + p.handle + ')' : ''} • ${p.role} • Sponsored by ${p.brokerage}`;
-    document.getElementById('scriptsAgentBadge').textContent = p.name;
-    const bannerEl = document.getElementById('bannerAgentName');
-    if (bannerEl) bannerEl.textContent = `${p.name} (${p.role})`;
-    document.getElementById('callArea').value = p.area;
-    const licPart = p.license ? ` • TREC #${p.license}` : '';
-    const contactPart = [p.phone, p.email].filter(Boolean).join(' • ');
-    document.getElementById('brokerFooter').innerHTML =
-      `${p.brand} • ${p.name}, ${p.role}${licPart}${contactPart ? ' • ' + contactPart : ''} • Sponsored by <strong>${p.brokerage}</strong> • Equal Housing Opportunity`;
-    document.getElementById('script1').textContent =
-      `"Buying, selling, or investing? Tap in with me, ${p.name} of ${p.brokerage}, and let your home vision come to life!"`;
-  }
-
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
   function saveSettings() {
     state.apiKey = document.getElementById('cfgApiKey').value.trim();
@@ -1874,44 +867,41 @@
     }
   }
 
-  // ===== DYNAMIC CALL SCRIPTS LIBRARY =====
+  // ===== CALL SCRIPTS LIBRARY =====
   function getCallScriptData(key, area, prospect) {
-    const prof = getProfile();
     const p = prospect || 'there';
-    const a = area || prof.area || 'Greater Houston';
-    const me = prof.name;
-    const bro = prof.brokerage;
+    const a = area || 'Greater Houston';
     const map = {
       'speed-to-lead': {
-        script: `“Hi ${p}, this is ${me} with ${bro} — you just tapped in about a property in ${a}. I’m pulling it up right now! Quick question so I send you the exact info you need: are you looking to make a move in the next 30–60 days, or just starting to browse?”\n\n[Pause & listen]\n\n“Got it. With ${a} sitting around 5.3 months of supply, buyers actually have strong negotiating leverage on closing credits and 2-1 rate buydowns right now. Want me to text you the clean list of active homes plus seller-credit opportunities, or hop on a quick 10-minute tour this week?”`,
+        script: `“Hi ${p}, this is James Wilson with Dean & Co. Realty — you just tapped in about a property in ${a}. I’m pulling it up right now! Quick question so I send you the exact info you need: are you looking to make a move in the next 30–60 days, or just starting to browse?”\n\n[Pause & listen]\n\n“Got it. With ${a} sitting around 5.3 months of supply, buyers actually have strong negotiating leverage on closing credits and 2-1 rate buydowns right now. Want me to text you the clean list of active homes plus seller-credit opportunities, or hop on a quick 10-minute tour this week?”`,
         obj: `• "I'm just looking."\n→ "Totally respect that — most smart buyers start browsing 3–6 months out. Let me set you up with a private MLS feed (zero spam) so you see price drops before Zillow updates. What's the best email?"\n\n• "I already have an agent."\n→ "Love that, I never step on toes. Just confirm: have you signed a written buyer representation agreement yet? If not and you ever want a second opinion on numbers, keep my number handy."`
       },
       'cold-buyer': {
-        script: `“Hey ${p}, this is ${me} with ${bro} here in ${a}. I know I'm catching you out of the blue — I’m reaching out to folks renting or thinking about upgrading in ${a} because sellers are paying closing costs and rate buydowns again. If you could lock in a payment close to your current rent and build equity, would that be worth a 2-minute look?”`,
+        script: `“Hey ${p}, this is James Wilson with Dean & Co. Realty here in ${a}. I know I'm catching you out of the blue — I’m reaching out to folks renting or thinking about upgrading in ${a} because sellers are paying closing costs and rate buydowns again. If you could lock in a payment close to your current rent and build equity, would that be worth a 2-minute look?”`,
         obj: `• "Rates are too high."\n→ "I hear you. Right now we're negotiating seller-paid 2-1 buydowns so Year 1 drops 2 full points below market while you wait to refi — want me to run the exact monthly math for a home in ${a}?"\n\n• "Not interested right now."\n→ "Fair enough! Mind if I text you my quick contact card? When your lease is 90 days out, tap in with me."`
       },
       'fsbo': {
-        script: `“Hi ${p}, this is ${me} with ${bro}. I saw your home for sale by owner in ${a} — sharp property! I'm not calling to pressure you to list; I work actively with qualified buyers in ${a}. Quick question: if I brought you a pre-approved buyer who netted you what you're looking for, would you be open to cooperating with a buyer’s agent?”\n\n[Listen]\n\n“Also, when I preview homes for buyers, I bring a clean Texas Net Sheet so owners can compare their FSBO net vs. full MLS exposure. Would it hurt to drop by for 10 minutes Thursday at 4 PM or Friday morning?”`,
+        script: `“Hi ${p}, this is James Wilson with Dean & Co. Realty. I saw your home for sale by owner in ${a} — sharp property! I'm not calling to pressure you to list; I work actively with qualified buyers in ${a}. Quick question: if I brought you a pre-approved buyer who netted you what you're looking for, would you be open to cooperating with a buyer’s agent?”\n\n[Listen]\n\n“Also, when I preview homes for buyers, I bring a clean Texas Net Sheet so owners can compare their FSBO net vs. full MLS exposure. Would it hurt to drop by for 10 minutes Thursday at 4 PM or Friday morning?”`,
         obj: `• "I don't want to pay commission."\n→ "Totally understand — you want to protect your equity. That's why my goal is showing you the bottom-line net. If full MLS exposure doesn't net you more after fees, you shouldn't list with me."\n\n• "I can sell it myself."\n→ "You very well might! Just make sure your TREC disclosures and Option Period paperwork are airtight. Can I email you a free Texas FSBO deadline checklist so nothing slips?"`
       },
       'expired': {
-        script: `“Hi ${p}, this is ${me} with ${bro}. I noticed your home in ${a} came off the market recently — and I'm guessing your phone has been buzzing. I'll be quick: are you still planning to move if the right buyer and terms show up, or have you decided to stay put for good?”\n\n[Listen]\n\n“Right now in Houston, Redfin is showing over a third of listings taking price cuts — so getting a home sold takes positioning, concession strategy, and strong video marketing, not just throwing it back on the MLS. Give me 15 minutes to show you what actually moves homes in ${a} right now.”`,
+        script: `“Hi ${p}, this is James Wilson with Dean & Co. Realty. I noticed your home in ${a} came off the market recently — and I'm guessing your phone has been buzzing. I'll be quick: are you still planning to move if the right buyer and terms show up, or have you decided to stay put for good?”\n\n[Listen]\n\n“Right now in Houston, Redfin is showing over a third of listings taking price cuts — so getting a home sold takes positioning, concession strategy, and strong video marketing, not just throwing it back on the MLS. Give me 15 minutes to show you what actually moves homes in ${a} right now.”`,
         obj: `• "The last agent couldn't sell it."\n→ "That's frustrating, and you're right to be picky. Let's look at why it stalled — was it showings, feedback, pricing, or marketing? I'll bring real comp data with zero fluff."\n\n• "We're waiting until spring."\n→ "Smart to think ahead. The sellers who win in spring actually prep their positioning and media 45 days early. Let's meet briefly now so you have a clear plan."`
       },
       'circle': {
-        script: `“Hey ${p}, this is ${me} with ${bro}. I'm calling neighbors around ${a} with a quick local market update — we’re seeing homes move when priced sharply, with buyers leaning on closing credits. Just out of curiosity, do you know anyone in the neighborhood thinking about making a move in the next 6 months, or have you wondered what your place would fetch today?”`,
+        script: `“Hey ${p}, this is James Wilson with Dean & Co. Realty. I'm calling neighbors around ${a} with a quick local market update — we’re seeing homes move when priced sharply, with buyers leaning on closing credits. Just out of curiosity, do you know anyone in the neighborhood thinking about making a move in the next 6 months, or have you wondered what your place would fetch today?”`,
         obj: `• "We're never moving."\n→ "Sounds like you love the neighborhood! I still put together a quick neighborhood equity snapshot once a quarter — want me to shoot you a copy?"`
       },
       'soi': {
-        script: `“Hey ${p}! ${me} here — just checking in, no sales pitch. How’s everything going with the house and the family? … Awesome. By the way, I’m growing my business under ${bro} this season. If anyone at work or in the family mentions buying, selling, or investing in ${a}, send 'em my way and I'll take great care of them!”`,
+        script: `“Hey ${p}! James Wilson here — just checking in, no sales pitch. How’s everything going with the house and the family? … Awesome. By the way, I’m expanding my TapInWithJames business under Dean & Co. Realty this season. If anyone at work or in the family mentions buying, selling, or investing in ${a}, send 'em my way and I'll take great care of them!”`,
         obj: `• "Don't know anyone right now."\n→ "Appreciate you thinking of me! If anything pops up around insurance, property taxes, or vendor referrals for the house, hit me up anytime."`
       },
       'open-house': {
-        script: `“Hey ${p}, this is ${me} with ${bro} — thanks again for swinging by the open house in ${a}! What stood out most to you about the home, and was there anything it was missing? … I can pull 3 similar off-market or just-listed options in ${a} with seller concessions. Want me to text those over?”`,
+        script: `“Hey ${p}, this is James Wilson with Dean & Co. Realty — thanks again for swinging by the open house in ${a}! What stood out most to you about the home, and was there anything it was missing? … I can pull 3 similar off-market or just-listed options in ${a} with seller concessions. Want me to text those over?”`,
         obj: `• "It was a little over budget."\n→ "Got it. With a seller-paid 2-1 buydown we can often lower the Year 1–2 payment substantially without sacrificing the neighborhood. Let me run those numbers for you."`
       },
       'investor': {
-        script: `“Hey ${p}, this is ${me} with ${bro}. I work with investors targeting cash-flow and equity plays in ${a}. With 34%+ of Houston listings taking price drops and longer days on market, we're seeing room for discounted buys and seller-paid credits. What buy-box are you hunting right now — price cap, target rent, or BRRRR/flip?”`,
+        script: `“Hey ${p}, this is James Wilson with Dean & Co. Realty. I work with investors targeting cash-flow and equity plays in ${a}. With 34%+ of Houston listings taking price drops and longer days on market, we're seeing room for discounted buys and seller-paid credits. What buy-box are you hunting right now — price cap, target rent, or BRRRR/flip?”`,
         obj: `• "Only send me off-market deals."\n→ "Deal. Tell me your exact cap rate, zip codes, and max rehab, and I'll only ping you when the math hits your criteria."`
       }
     };
@@ -1928,10 +918,9 @@
   }
 
   async function generateAICallScript() {
-    const prof = getProfile();
     const scenario = document.getElementById('callScenario');
     const label = scenario.options[scenario.selectedIndex].text;
-    const area = document.getElementById('callArea').value.trim() || prof.area;
+    const area = document.getElementById('callArea').value.trim() || 'Houston, TX';
     const prospect = document.getElementById('callProspect').value.trim() || 'Prospect';
     const notes = document.getElementById('callNotes').value.trim();
     const out = document.getElementById('callScriptOutput');
@@ -1942,7 +931,7 @@
     }
     out.textContent = 'Generating custom call script with Gemini...';
     try {
-      const prompt = `Write a natural, high-converting real estate phone call script for ${prof.name}${prof.handle ? ' ('+prof.handle+')' : ''} with ${prof.brokerage} in Texas.
+      const prompt = `Write a natural, high-converting real estate phone call script for James Wilson (@tapinwithjames) with Dean & Co. Realty in Houston, TX.
 Scenario: ${label}
 Target Area: ${area}
 Prospect Name: ${prospect}
@@ -1962,10 +951,8 @@ Keep it concise, spoken-word friendly, and end with a clear booking CTA.`;
     }
   }
 
-  // ===== REALTOR SITUATIONAL GUIDANCE =====
+  // ===== REALTOR SITUATIONAL GUIDANCE LIBRARY =====
   function getGuidanceData(key) {
-    const prof = getProfile();
-    const bro = prof.brokerage;
     const map = {
       'multiple-offers': {
         steps: [
@@ -1973,7 +960,7 @@ Keep it concise, spoken-word friendly, and end with a clear booking CTA.`;
           ['2. Strengthen Non-Price Terms', 'Shorten the Option Period, increase Earnest Money / Option Fee, and include a crisp lender pre-approval letter + proof of funds.'],
           ['3. Escalate Cleanly', 'For sellers, compare Net Proceeds, financing strength, option length, and close date side-by-side — highest price isn’t always strongest.']
         ],
-        script: `“We have strong interest on the property, so we're inviting everyone to submit their highest and best offer by [Day/Time]. Focus on clean terms, a confident lender letter, and a timeline that fits the seller’s move. Let me know once it's in my inbox and I'll confirm receipt immediately.”\n— ${prof.name}, ${bro}`
+        script: `“We have strong interest on the property, so we're inviting everyone to submit their highest and best offer by [Day/Time]. Focus on clean terms, a confident lender letter, and a timeline that fits the seller’s move. Let me know once it's in my inbox and I'll confirm receipt immediately.”`
       },
       'low-appraisal': {
         steps: [
@@ -2005,7 +992,7 @@ Keep it concise, spoken-word friendly, and end with a clear booking CTA.`;
           ['2. Use the 9-Word Check-In', 'Short, low-pressure texts get far higher replies than long paragraphs.'],
           ['3. Move to Value Nurture', 'Send one local price-drop or rate update every 2–3 weeks and stop chasing daily.']
         ],
-        script: `“Hey [Name], quick check-in — are you still looking to buy/sell in ${prof.area} this year, or did your timeline shift? Either way is totally cool, just want to make sure I’m sending you the right info.”`
+        script: `“Hey [Name], quick check-in — are you still looking to buy/sell in [Area] this year, or did your timeline shift? Either way is totally cool, just want to make sure I’m sending you the right info.”`
       },
       'buyer-comp': {
         steps: [
@@ -2027,14 +1014,14 @@ Keep it concise, spoken-word friendly, and end with a clear booking CTA.`;
         steps: [
           ['1. Written Consent Required', 'In Texas, Intermediary status (same brokerage representing both buyer and seller) requires written consent from both parties via the Listing Agreement and Buyer Rep Agreement.'],
           ['2. Remain Neutral', 'An intermediary broker may not disclose confidential information (such as what price the other party will accept) without written permission.'],
-          ['3. Confirm With Broker', `Always loop in ${bro} leadership immediately to confirm whether separate appointed associates will be assigned.`]
+          ['3. Confirm With Broker', 'Always loop in Dean & Co. Realty leadership immediately to confirm whether separate appointed associates will be assigned.']
         ],
-        script: `“Because both the buyer and seller are represented under ${bro}, we’ll handle this strictly under Texas Intermediary guidelines with written consent from both sides—keeping confidential info protected and both parties treated fairly.”`
+        script: `“Because both the buyer and seller are represented under Dean & Co. Realty, we’ll handle this strictly under Texas Intermediary guidelines with written consent from both sides—keeping confidential info protected and both parties treated fairly.”`
       },
       'custom-situation': {
         steps: [
           ['1. Describe Your Scenario', 'Type your exact scenario in the box above and click "✨ Get AI Guidance".'],
-          ['2. Loop in Brokerage When Needed', `For complex legal, contract, or commission disputes, always verify directly with your ${bro} broker.`]
+          ['2. Loop in Brokerage When Needed', 'For complex legal, contract, or commission disputes, always verify directly with your Dean & Co. Realty broker.']
         ],
         script: `Enter your situation above and click "✨ Get AI Guidance" (requires a Gemini API key in API Settings).`
       }
@@ -2052,7 +1039,6 @@ Keep it concise, spoken-word friendly, and end with a clear booking CTA.`;
   }
 
   async function generateAIGuidance() {
-    const prof = getProfile();
     const custom = document.getElementById('guideCustomPrompt').value.trim();
     const sel = document.getElementById('guideSelect');
     const topic = sel.options[sel.selectedIndex].text;
@@ -2064,11 +1050,11 @@ Keep it concise, spoken-word friendly, and end with a clear booking CTA.`;
     }
     document.getElementById('guideScriptOutput').textContent = 'Generating tactical guidance with Gemini...';
     try {
-      const prompt = `You are a veteran Texas real estate broker coaching ${prof.name} (${prof.role}, ${prof.brokerage}, Texas).
+      const prompt = `You are a veteran Texas real estate broker coaching James Wilson (@tapinwithjames, Dean & Co. Realty, Houston TX).
 Situation: ${q}
 Respond with:
 1. Three clear action steps & any Texas/TREC compliance reminders.
-2. One short word-for-word script or text message to send right now.`;
+2. One short word-for-word script or text message he can send right now.`;
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${state.model}:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -2090,9 +1076,8 @@ Respond with:
       `<tr><td><strong>${z.zip}</strong></td><td>${z.area}</td><td>${z.median}</td><td>${z.dom}</td><td>${z.supply}</td><td>${z.drops}</td></tr>`
     ).join('');
     document.getElementById('leadsTableBody').innerHTML = state.leads.length
-      ? state.leads.map((l, i) => `<tr><td><strong>${l.name}</strong></td><td>${l.contact}</td><td>${l.type}</td><td><span class="badge">${l.source || 'HAR / MLS'}</span></td><td><span class="badge gold">${l.tier}</span></td><td style="display:flex;gap:5px;flex-wrap:wrap"><button type="button" class="btn btn-primary btn-sm" onclick="promoteLeadToDeal(${i})">→ Deal</button><button type="button" class="btn btn-gold btn-sm" onclick="quickScheduleFollowUp(${i})">⏰</button><button type="button" class="btn btn-danger btn-sm" onclick="delLead(${i})">✕</button></td></tr>`).join('')
-      : '<tr><td colspan="6" style="color:var(--text-muted)">No leads added yet.</td></tr>';
-    renderRoiTracker();
+      ? state.leads.map((l, i) => `<tr><td><strong>${l.name}</strong></td><td>${l.contact}</td><td>${l.type}</td><td><span class="badge gold">${l.tier}</span></td><td><button type="button" class="btn btn-danger btn-sm" onclick="delLead(${i})">Remove</button></td></tr>`).join('')
+      : '<tr><td colspan="5" style="color:var(--text-muted)">No leads added yet.</td></tr>';
     document.getElementById('dealsTableBody').innerHTML = state.deals.length
       ? state.deals.map((d, i) => `<tr><td><strong>${d.name}</strong></td><td>$${Number(d.price).toLocaleString()}</td><td><span class="badge">${d.stage}</span></td><td><button type="button" class="btn btn-danger btn-sm" onclick="delDeal(${i})">Remove</button></td></tr>`).join('')
       : '<tr><td colspan="4" style="color:var(--text-muted)">No deals tracked yet.</td></tr>';
@@ -2108,7 +1093,6 @@ Respond with:
       name,
       contact: document.getElementById('leadContact').value.trim(),
       type: document.getElementById('leadType').value,
-      source: document.getElementById('leadSource')?.value || 'HAR / MLS',
       tier: document.getElementById('leadTier').value
     });
     document.getElementById('leadName').value = '';
@@ -2163,10 +1147,10 @@ Respond with:
     const eff = document.getElementById('effDate').value;
     if (!eff) return showToast('Select effective date first');
     const dt = eff.replace(/-/g, '');
-    const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${dt}\nSUMMARY:Contract Effective Date\nEND:VEVENT\nEND:VCALENDAR`;
+    const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${dt}\nSUMMARY:TIWJ Contract Effective Date\nEND:VEVENT\nEND:VCALENDAR`;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-    a.download = 'trec-deadline.ics'; a.click();
+    a.download = 'tiwj-trec-deadline.ics'; a.click();
   }
 
   function runMath() {
@@ -2199,7 +1183,6 @@ Respond with:
   }
 
   async function runAICommand() {
-    const prof = getProfile();
     const prompt = document.getElementById('aiPrompt').value.trim();
     const out = document.getElementById('aiOutput');
     if (!prompt) return showToast('Enter a prompt');
@@ -2210,7 +1193,7 @@ Respond with:
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: `You are ${prof.name} (${prof.brand}, ${prof.brokerage}, Houston TX). Tag: ${activeTag}. Request: ${prompt}` }] }]
+            contents: [{ parts: [{ text: `You are TapInWithJames (James Wilson, Dean & Co. Realty, Houston TX). Tag: ${activeTag}. Request: ${prompt}` }] }]
           })
         });
         const data = await res.json();
@@ -2219,9 +1202,9 @@ Respond with:
       } catch (e) {}
     }
     out.textContent = `${activeTag} Offline Draft (add Gemini API key in API Settings for live generation):\n\n` +
-      `Hey Houston — ${prof.name} here with ${prof.brokerage}${prof.handle ? ' (' + prof.handle + ')' : ''}.\n` +
+      `Hey Houston — James Wilson here with Dean & Co. Realty (@tapinwithjames).\n` +
       `Based on your request ("${prompt}"), here's a high-leverage angle: with 5.3 months of inventory and 34.2% of listings taking price cuts, buyers and investors have real negotiating power on closing credits and 2-1 rate buydowns.\n\n` +
-      `CTA: Reach out to ${prof.name} today and let your home vision come to life!`;
+      `CTA: Tap in with me today and let your home vision come to life!`;
   }
 
   function refreshMarketData() {
@@ -2234,681 +1217,11 @@ Respond with:
     });
   }
 
-
-  // ===== v8: HAR.COM TOPICS & MARKET PULSE =====
-  const harTopics = [
-    {
-      tag: 'HAR MLS',
-      title: 'Single-Family Median Eases to $312,500',
-      summary: 'Down 3.8% YoY in Nov 2026 (lowest since Jan 2022). 5,517 homes sold (-12.3%), avg price $401,865 (-4.6%).',
-      date: 'Nov 2026'
-    },
-    {
-      tag: 'INVENTORY',
-      title: 'Supply Climbs to 5.3 Months',
-      summary: 'Active single-family listings rose 6.5% to 38,497 (60,223 total properties). Avg DOM edged up to 61 days.',
-      date: 'Nov 2026'
-    },
-    {
-      tag: 'PRICE TIERS',
-      title: 'Entry-Level Up, Luxury Cooling',
-      summary: 'Homes under $150K grew (+22.5% under $100K), while $500K–$1M fell 21.0% and $1M+ dropped 22.6%.',
-      date: 'Nov 2026'
-    },
-    {
-      tag: 'BUYER LEVERAGE',
-      title: 'December Year-End Negotiating Window',
-      summary: 'Holiday slowdown gives active buyers less competition and room to negotiate closing credits and 2-1 buydowns.',
-      date: 'Dec 2026'
-    },
-    {
-      tag: 'SELLERS',
-      title: 'Day-One Pricing & Staging Matter',
-      summary: 'Overpriced listings sit longer with 61 avg DOM; sellers should pair comp-backed pricing with pro media.',
-      date: 'Dec 2026'
-    },
-    {
-      tag: 'NEW BUILDS',
-      title: 'Builder Incentives in Katy, Fulshear & Rosenberg',
-      summary: 'Builders continue offering rate buydowns and upgrades, keeping new construction competitive against resale.',
-      date: 'Dec 2026'
-    }
-  ];
-
-  function renderHarTopics() {
-    const box = document.getElementById('harTopicsFeed');
-    if (!box) return;
-    box.innerHTML = harTopics.map(t => `
-      <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:12px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-          <span class="badge gold" style="font-size:10px;padding:2px 7px">${t.tag}</span>
-          <span style="font-size:10px;color:var(--text-muted)">${t.date}</span>
-        </div>
-        <div style="font-size:13px;font-weight:700;color:#f8fafc;margin-bottom:4px">${t.title}</div>
-        <div style="font-size:12px;color:var(--text-muted);line-height:1.45">${t.summary}</div>
-      </div>
-    `).join('');
-  }
-
-  // ===== v8: CLIENT DISCOVERY INTERVIEW CHECKLIST =====
-  const interviewQuestions = {
-    buyer: [
-      'Target timeline (30, 60, 90+ days)?',
-      'Pre-approval status & lender name?',
-      'Max comfortable monthly payment (PITI + HOA)?',
-      'Down payment & closing cost cash ready?',
-      'Must-have beds, baths, sqft, lot size?',
-      'Top 3 target neighborhoods / zip codes?',
-      'School district or commute requirements?',
-      'Open to new construction & builder incentives?',
-      'Current lease end date / home to sell first?',
-      'Signed Buyer Representation Agreement reviewed?'
-    ],
-    seller: [
-      'Ideal closing & move-out timeline?',
-      'Next destination (buying locally or relocating)?',
-      'Estimated mortgage payoff / equity goal?',
-      'Major updates done (roof, HVAC, water heater, kitchen)?',
-      'Known repairs or Seller’s Disclosure items?',
-      'HOA name, annual dues & pending assessments?',
-      'Current showing flexibility & pet considerations?',
-      'Open to offering buyer closing credits / 2-1 buydown?',
-      'Preferred communication channel & update cadence?',
-      'Listing Agreement & IABS / Intermediary reviewed?'
-    ],
-    investor: [
-      'Primary strategy (BRRRR, LTR, STR, flip, wholesale)?',
-      'Target buy-box (price cap & max rehab budget)?',
-      'Minimum cash-on-cash / cap rate / monthly cash flow?',
-      'Financing type (cash, DSCR, hard money, conventional)?',
-      'Target Houston / Fort Bend submarkets & zip codes?',
-      'Property type (SFH, duplex/fourplex, townhome, land)?',
-      'Tolerance for foundation, roof, or major rehab?',
-      'Property management plan (self-manage vs. PM)?',
-      'Exit timeline & 1031 exchange constraints?',
-      'Proof of funds / pre-approval ready for quick offers?'
-    ]
-  };
-  let activeIvTab = 'buyer';
-  if (!state.interviewChecks) state.interviewChecks = { buyer: [], seller: [], investor: [] };
-
-  function setInterviewTab(tab) {
-    activeIvTab = tab;
-    ['buyer', 'seller', 'investor'].forEach(t => {
-      const btn = document.getElementById('ivTab' + t.charAt(0).toUpperCase() + t.slice(1));
-      if (btn) btn.classList.toggle('active', t === tab);
-    });
-    renderInterview();
-  }
-
-  function toggleInterviewCheck(idx) {
-    if (!state.interviewChecks[activeIvTab]) state.interviewChecks[activeIvTab] = [];
-    const arr = state.interviewChecks[activeIvTab];
-    const pos = arr.indexOf(idx);
-    if (pos >= 0) arr.splice(pos, 1);
-    else arr.push(idx);
-    saveState();
-    renderInterview();
-  }
-
-  function resetInterviewChecks() {
-    state.interviewChecks[activeIvTab] = [];
-    saveState();
-    renderInterview();
-    showToast('Interview checklist reset');
-  }
-
-  function renderInterview() {
-    const box = document.getElementById('interviewList');
-    if (!box) return;
-    const list = interviewQuestions[activeIvTab] || [];
-    const checked = state.interviewChecks[activeIvTab] || [];
-    box.innerHTML = list.map((q, i) => {
-      const isDone = checked.includes(i);
-      return `<label style="display:flex;align-items:flex-start;gap:8px;padding:9px 10px;background:var(--bg-panel);border:1px solid ${isDone ? 'var(--emerald)' : 'var(--border)'};border-radius:9px;font-size:12.5px;cursor:pointer;margin:0;color:${isDone ? '#f8fafc' : '#cbd5e1'}">
-        <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleInterviewCheck(${i})" style="width:auto;margin-top:2px;accent-color:var(--emerald)" />
-        <span style="${isDone ? 'text-decoration:line-through;opacity:0.75' : ''}">${q}</span>
-      </label>`;
-    }).join('');
-    const prog = document.getElementById('interviewProgress');
-    if (prog) prog.textContent = `${checked.length} / ${list.length} covered (${activeIvTab.toUpperCase()})`;
-  }
-
-  function copyInterviewNotes() {
-    const prof = getProfile();
-    const list = interviewQuestions[activeIvTab] || [];
-    const checked = state.interviewChecks[activeIvTab] || [];
-    const lines = list.map((q, i) => `[${checked.includes(i) ? 'x' : ' '}] ${q}`).join('\n');
-    const txt = `${activeIvTab.toUpperCase()} DISCOVERY INTERVIEW (${prof.name} — ${prof.brokerage})\n${lines}`;
-    navigator.clipboard?.writeText(txt).then(() => showToast('Interview checklist copied!'));
-  }
-
-  // ===== v8: CRM FOLLOW-UP SCHEDULE & TIMELINE ALERTS =====
-  if (!Array.isArray(state.followUps)) state.followUps = [];
-  let fuFilter = 'all';
-
-  function getFollowUpStatus(dateStr) {
-    const today = new Date().toISOString().slice(0, 10);
-    if (dateStr < today) return 'overdue';
-    if (dateStr === today) return 'today';
-    return 'upcoming';
-  }
-
-  function addFollowUp() {
-    const lead = (document.getElementById('fuLead').value || '').trim();
-    const date = document.getElementById('fuDate').value;
-    if (!lead || !date) return showToast('Enter client name and follow-up date');
-    state.followUps.push({
-      id: Date.now(),
-      lead,
-      channel: document.getElementById('fuChannel').value,
-      date,
-      note: (document.getElementById('fuNote').value || '').trim() || 'Check-in call',
-      done: false
-    });
-    document.getElementById('fuLead').value = '';
-    document.getElementById('fuNote').value = '';
-    saveState();
-    renderFollowUps();
-    showToast('Follow-up scheduled');
-  }
-
-  function toggleFollowUpDone(id) {
-    const item = state.followUps.find(f => f.id === id);
-    if (item) { item.done = !item.done; saveState(); renderFollowUps(); }
-  }
-
-  function deleteFollowUp(id) {
-    state.followUps = state.followUps.filter(f => f.id !== id);
-    saveState(); renderFollowUps();
-  }
-
-  function filterFollowUps(mode) {
-    fuFilter = mode;
-    renderFollowUps();
-  }
-
-  function renderFollowUps() {
-    const body = document.getElementById('followUpTableBody');
-    const badge = document.getElementById('alertSummaryBadge');
-    if (!body) return;
-    let overdue = 0, dueToday = 0;
-    const sorted = [...state.followUps].sort((a, b) => a.date.localeCompare(b.date));
-    sorted.forEach(f => {
-      if (f.done) return;
-      const st = getFollowUpStatus(f.date);
-      if (st === 'overdue') overdue++;
-      if (st === 'today') dueToday++;
-    });
-    if (badge) {
-      badge.textContent = `${overdue} Overdue • ${dueToday} Due Today`;
-      badge.className = overdue > 0 ? 'badge danger' : (dueToday > 0 ? 'badge gold' : 'badge');
-    }
-    const filtered = sorted.filter(f => {
-      if (fuFilter === 'all') return true;
-      return !f.done && getFollowUpStatus(f.date) === fuFilter;
-    });
-    if (!filtered.length) {
-      body.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted)">No follow-ups in this view. Schedule one above.</td></tr>';
-      return;
-    }
-    body.innerHTML = filtered.map(f => {
-      const st = f.done ? 'done' : getFollowUpStatus(f.date);
-      const pill = st === 'done'
-        ? '<span class="badge">Done</span>'
-        : st === 'overdue'
-          ? '<span class="badge danger">Overdue</span>'
-          : st === 'today'
-            ? '<span class="badge gold">Due Today</span>'
-            : '<span class="badge">Upcoming</span>';
-      return `<tr style="${f.done ? 'opacity:0.55' : ''}">
-        <td>${pill}</td>
-        <td><strong>${f.date}</strong></td>
-        <td>${f.lead}</td>
-        <td>${f.channel}</td>
-        <td>${f.note}</td>
-        <td style="display:flex;gap:6px">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleFollowUpDone(${f.id})">${f.done ? 'Undo' : 'Done'}</button>
-          <button type="button" class="btn btn-danger btn-sm" onclick="deleteFollowUp(${f.id})">✕</button>
-        </td>
-      </tr>`;
-    }).join('');
-  }
-
-  applyProfileBranding();
-
-  // ===== v8.1: ALWAYS-UPDATED HAR.COM REALTOR RESOURCE SHORTCUTS =====
-  function getDefaultHarShortcuts() {
-    const now = new Date();
-    const yr = now.getFullYear();
-    const mo = String(now.getMonth() + 1).padStart(2, '0');
-    const prevDate = new Date(yr, now.getMonth() - 1, 1);
-    const prevLabel = prevDate.toLocaleString('en-US', { month: 'short', year: 'numeric' });
-    const currLabel = now.toLocaleString('en-US', { month: 'short', year: 'numeric' });
-
-    return [
-      { id: 'har-mls-latest', label: `Latest MLS Report (${currLabel})`, url: `https://www.har.com/content/department/mls?y=${yr}&m=${mo}`, cat: 'MLS' },
-      { id: 'har-mls-main', label: 'Monthly MLS Snapshot Hub', url: 'https://www.har.com/content/department/mls', cat: 'MLS' },
-      { id: 'har-mls-prev', label: `${prevLabel} MLS Archive`, url: `https://www.har.com/content/department/mls?y=${prevDate.getFullYear()}&m=${String(prevDate.getMonth()+1).padStart(2,'0')}`, cat: 'MLS' },
-      { id: 'har-tools', label: 'REALTOR® Tools (80+ Tools)', url: 'https://cms.har.com/realtor-pros-tools/', cat: 'Tools' },
-      { id: 'har-news', label: 'HAR Newsroom (Live Data)', url: 'https://www.har.com/content/department/newsroom', cat: 'News' },
-      { id: 'har-consumer-tools', label: 'HAR Tools Directory', url: 'https://www.har.com/tools', cat: 'Tools' },
-      { id: 'har-nov-report', label: 'Nov 2026 Market Report', url: 'https://www.har.com/blog_152415_as-home-prices-ease-in-november-houston-homebuyers-weigh-their-options', cat: 'Report' },
-      { id: 'har-dec-update', label: 'Dec 2026 Market Update', url: 'https://www.har.com/blog_152550_houston-housing-market-update-december-2026', cat: 'Report' }
-    ];
-  }
-
-  function renderHarShortcuts() {
-    const box = document.getElementById('harShortcutsContainer');
-    const meta = document.getElementById('harShortcutMeta');
-    if (!box) return;
-    const custom = Array.isArray(state.customHarShortcuts) ? state.customHarShortcuts : [];
-    const all = [...getDefaultHarShortcuts(), ...custom];
-    const nowStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    if (meta) meta.textContent = `Auto-dated for ${nowStr} • ${all.length} verified & custom shortcuts`;
-    box.innerHTML = all.map(sc => {
-      const isCustom = custom.some(c => c.id === sc.id);
-      return `<div style="display:inline-flex;align-items:center;gap:4px">
-        <a class="pill" href="${sc.url}" target="_blank" rel="noopener" title="${sc.cat || 'HAR'}">${sc.label} ↗</a>
-        ${isCustom ? `<button type="button" onclick="deleteHarShortcut('${sc.id}')" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:12px" title="Remove">✕</button>` : ''}
-      </div>`;
-    }).join('');
-  }
-
-  function toggleShortcutEditor() {
-    const ed = document.getElementById('shortcutEditor');
-    if (!ed) return;
-    ed.style.display = ed.style.display === 'none' ? 'block' : 'none';
-  }
-
-  function addHarShortcut() {
-    const label = (document.getElementById('scLabel').value || '').trim();
-    const url = (document.getElementById('scUrl').value || '').trim();
-    const cat = (document.getElementById('scCat').value || '').trim() || 'Custom';
-    if (!label || !url.startsWith('http')) return showToast('Enter a valid label and https:// URL');
-    if (!Array.isArray(state.customHarShortcuts)) state.customHarShortcuts = [];
-    state.customHarShortcuts.push({ id: 'custom-' + Date.now(), label, url, cat });
-    document.getElementById('scLabel').value = '';
-    document.getElementById('scUrl').value = '';
-    document.getElementById('scCat').value = '';
-    saveState();
-    renderHarShortcuts();
-    showToast('Shortcut added & saved');
-  }
-
-  function deleteHarShortcut(id) {
-    if (!Array.isArray(state.customHarShortcuts)) return;
-    state.customHarShortcuts = state.customHarShortcuts.filter(c => c.id !== id);
-    saveState();
-    renderHarShortcuts();
-  }
-
-  function resetHarShortcuts() {
-    state.customHarShortcuts = [];
-    saveState();
-    renderHarShortcuts();
-    showToast('Reset to verified HAR.com defaults');
-  }
-
-  renderHarTopics();
-  renderHarShortcuts();
-  renderInterview();
-  renderFollowUps();
   renderAll();
   renderCallScript();
   renderGuidance();
   runMath();
-
-  // ===== v8.2: MATRIX CSV PARSER & CLIENT DECISION COSTS =====
-  function parseCsvLine(line) {
-    const out = []; let cur = ''; let inQ = false;
-    for (let i = 0; i < line.length; i++) {
-      const ch = line[i];
-      if (ch === '"') { if (inQ && line[i+1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
-      else if (ch === ',' && !inQ) { out.push(cur.trim()); cur = ''; }
-      else cur += ch;
-    }
-    out.push(cur.trim());
-    return out;
-  }
-
-  function cleanNum(val) {
-    const n = parseFloat(String(val || '').replace(/[^0-9.-]/g, ''));
-    return isNaN(n) ? 0 : n;
-  }
-
-  function handleMatrixFile(file) {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      try {
-        const lines = String(e.target.result || '').split(/\r?\n/).filter(l => l.trim());
-        if (lines.length < 2) return showToast('CSV appears empty');
-        const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase());
-        const findCol = (keys) => headers.findIndex(h => keys.some(k => h.includes(k)));
-        const idxStatus = findCol(['status']);
-        const idxDom = findCol(['cdom', 'dom', 'days on market']);
-        const idxPrice = findCol(['close price', 'current price', 'list price', 'price']);
-        const idxOrig = findCol(['original list', 'orig price', 'orig list']);
-        const idxZip = findCol(['zip', 'postal']);
-
-        let newCnt = 0, pendCnt = 0, closedCnt = 0, domSum = 0, domN = 0, dropCnt = 0, dropBase = 0;
-        const zipMap = {};
-        for (let i = 1; i < lines.length; i++) {
-          const cols = parseCsvLine(lines[i]);
-          if (cols.length < 2) continue;
-          const st = (idxStatus >= 0 ? cols[idxStatus] : '').toLowerCase();
-          if (st.includes('clos') || st.includes('sold')) closedCnt++;
-          else if (st.includes('pend') || st.includes('option')) pendCnt++;
-          else newCnt++;
-
-          const dom = idxDom >= 0 ? cleanNum(cols[idxDom]) : 0;
-          if (dom > 0) { domSum += dom; domN++; }
-
-          const curP = idxPrice >= 0 ? cleanNum(cols[idxPrice]) : 0;
-          const origP = idxOrig >= 0 ? cleanNum(cols[idxOrig]) : 0;
-          if (origP > 0 && curP > 0) { dropBase++; if (curP < origP) dropCnt++; }
-
-          const z = idxZip >= 0 ? (cols[idxZip] || '').slice(0, 5) : '';
-          if (z && /^\d{5}$/.test(z)) {
-            if (!zipMap[z]) zipMap[z] = { zip: z, prices: [], doms: [], drops: 0, base: 0, count: 0 };
-            zipMap[z].count++;
-            if (curP > 0) zipMap[z].prices.push(curP);
-            if (dom > 0) zipMap[z].doms.push(dom);
-            if (origP > 0 && curP > 0) { zipMap[z].base++; if (curP < origP) zipMap[z].drops++; }
-          }
-        }
-
-        const avgDom = domN ? Math.round(domSum / domN) : 0;
-        const dropPct = dropBase ? ((dropCnt / dropBase) * 100).toFixed(1) + '%' : '—';
-        state.matrixSummary = {
-          fileName: file.name,
-          updated: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-          newCnt, pendCnt, closedCnt, avgDom, dropPct
-        };
-        const zKeys = Object.keys(zipMap);
-        if (zKeys.length) {
-          state.zips = zKeys.slice(0, 12).map(z => {
-            const o = zipMap[z];
-            const avgP = o.prices.length ? o.prices.reduce((a, b) => a + b, 0) / o.prices.length : 0;
-            const dAvg = o.doms.length ? Math.round(o.doms.reduce((a, b) => a + b, 0) / o.doms.length) : 0;
-            const dp = o.base ? Math.round((o.drops / o.base) * 100) + '%' : '—';
-            return { zip: z, area: `${o.count} listings (Matrix)`, median: avgP ? '$' + Math.round(avgP).toLocaleString() : '—', dom: dAvg || '—', supply: 'CSV', drops: dp };
-          });
-        }
-        saveState();
-        renderMatrixSummary();
-        renderAll();
-        showToast(`Imported ${lines.length - 1} Matrix rows`);
-      } catch (err) {
-        showToast('Could not parse CSV — check Matrix export format');
-      }
-    };
-    reader.readAsText(file);
-  }
-
-  function renderMatrixSummary() {
-    const m = state.matrixSummary;
-    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    if (!m) {
-      set('mxNew', '—'); set('mxPending', '—'); set('mxClosed', '—'); set('mxDomDrops', '—');
-      return;
-    }
-    set('mxNew', m.newCnt);
-    set('mxPending', m.pendCnt);
-    set('mxClosed', m.closedCnt);
-    set('mxDomDrops', `${m.avgDom}d / ${m.dropPct}`);
-    set('matrixMeta', `Loaded "${m.fileName}" on ${m.updated} • Synced to Zip Watchlist`);
-  }
-
-  function clearMatrixData() {
-    state.matrixSummary = null;
-    saveState();
-    renderMatrixSummary();
-    showToast('Matrix CSV summary cleared');
-  }
-
-  function renderSentiment() {
-    const bSel = document.getElementById('buyerConcernSel')?.value || 'rates';
-    const sSel = document.getElementById('sellerExpectSel')?.value || 'pricing';
-    const bMap = {
-      rates: 'Point to seller-paid 2-1 rate buydowns in your Deal Math tab: lowering Year 1 by 2% often saves $350–$450/mo while waiting to refinance.',
-      taxes: 'Walk through the Total Client Decision Cost card (Tax + MUD + HOA + Insurance) upfront so there are zero monthly payment surprises.',
-      timing: 'Share Matrix DOM & price-drop %: with longer market times, buyers already have negotiating power today without trying to time the bottom.',
-      repairs: 'Remind buyers that Texas Option Period protects earnest money while we negotiate licensed repairs or seller closing credits.'
-    };
-    const sMap = {
-      pricing: 'Show Matrix price-reduction % and active comps: overpriced homes feed the competition and end up netting less after chasing the market down.',
-      dom: 'Diagnose with data: low showings = price gap (~5%+); showings with no offers = condition/value mismatch (~2–4%).',
-      concessions: 'Compare a $10k seller-paid rate buydown against a $20k price cut — the buydown often lowers the buyer’s monthly payment more for half the net hit.',
-      repairs: 'Focus sellers on net proceeds: a reasonable closing credit for major system/safety items beats relisting after 60+ DOM.'
-    };
-    const bEl = document.getElementById('buyerConcernOut');
-    const sEl = document.getElementById('sellerExpectOut');
-    if (bEl) bEl.textContent = bMap[bSel];
-    if (sEl) sEl.textContent = sMap[sSel];
-  }
-
-  function runClientCosts() {
-    const price = Number(document.getElementById('ccPrice')?.value) || 0;
-    const downPct = Number(document.getElementById('ccDown')?.value) || 0;
-    const rate = Number(document.getElementById('ccRate')?.value) || 0;
-    const taxPct = Number(document.getElementById('ccTax')?.value) || 0;
-    const insYr = Number(document.getElementById('ccIns')?.value) || 0;
-    const hoaMo = Number(document.getElementById('ccHoa')?.value) || 0;
-    const closePct = Number(document.getElementById('ccClose')?.value) || 0;
-    const credit = Number(document.getElementById('ccCredit')?.value) || 0;
-
-    const downAmt = price * (downPct / 100);
-    const loan = Math.max(0, price - downAmt);
-    const pi = pmt(loan, rate);
-    const taxMo = (price * (taxPct / 100)) / 12;
-    const insMo = insYr / 12;
-    const totalMo = pi + taxMo + insMo + hoaMo;
-    const closeAmt = price * (closePct / 100);
-    const cashToClose = Math.max(0, downAmt + closeAmt - credit);
-
-    const out = document.getElementById('ccOutput');
-    if (out) {
-      out.innerHTML =
-        `Est. Monthly P&amp;I: <strong>$${Math.round(pi).toLocaleString()}</strong> • Tax/MUD: <strong>$${Math.round(taxMo).toLocaleString()}</strong> • Ins: <strong>$${Math.round(insMo).toLocaleString()}</strong> • HOA: <strong>$${Math.round(hoaMo).toLocaleString()}</strong><br/>` +
-        `Total Est. Monthly Cost: <strong style="color:var(--emerald-light)">$${Math.round(totalMo).toLocaleString()}/mo</strong> &nbsp;|&nbsp; ` +
-        `Est. Cash-to-Close (after $${credit.toLocaleString()} credit): <strong style="color:var(--gold-light)">$${Math.round(cashToClose).toLocaleString()}</strong>`;
-    }
-  }
-
-  // Wire drag-and-drop on #matrixDropZone
-  const dz = document.getElementById('matrixDropZone');
-  if (dz) {
-    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.style.borderColor = 'var(--emerald)'; });
-    dz.addEventListener('dragleave', () => { dz.style.borderColor = 'var(--border-gold)'; });
-    dz.addEventListener('drop', (e) => {
-      e.preventDefault(); dz.style.borderColor = 'var(--border-gold)';
-      if (e.dataTransfer?.files?.[0]) handleMatrixFile(e.dataTransfer.files[0]);
-    });
-  }
-
   runBuydown();
-  renderMatrixSummary();
-  renderSentiment();
-
-  // ===== v8.4: BACKUP / RESTORE, COMMISSION SPLIT, PROMOTE TO DEAL, COMPLIANCE, PRINT & ROI =====
-  function exportBackupJson() {
-    try {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      const dt = new Date().toISOString().slice(0, 10);
-      a.download = `tiwj-backoffice-backup-${dt}.json`;
-      a.click();
-      showToast('Full backup exported (.json)');
-    } catch (e) { showToast('Backup export failed'); }
-  }
-
-  function importBackupJson(file) {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      try {
-        const parsed = JSON.parse(e.target.result);
-        if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
-        state = Object.assign({}, defaultState, parsed);
-        state.profile = Object.assign({}, defaultProfile, parsed.profile || {});
-        saveState();
-        applyProfileBranding();
-        renderAll();
-        renderHarTopics();
-        renderHarShortcuts();
-        renderInterview();
-        renderFollowUps();
-        renderMatrixSummary();
-        renderSentiment();
-        runClientCosts();
-        runCommSplit();
-        renderCompliance();
-        showToast('Backup restored successfully!');
-      } catch (err) {
-        showToast('Invalid backup file — select a Dean & Co. .json backup');
-      }
-    };
-    reader.readAsText(file);
-  }
-
-  function promoteLeadToDeal(idx) {
-    const l = state.leads[idx];
-    if (!l) return;
-    state.deals.unshift({
-      name: `${l.name} (${l.type})`,
-      price: Number(document.getElementById('mathPrice')?.value) || 325000,
-      stage: 'Active Lead'
-    });
-    saveState();
-    renderAll();
-    switchView('pipeline');
-    showToast(`Promoted "${l.name}" to Pipeline!`);
-  }
-
-  function quickScheduleFollowUp(idx) {
-    const l = state.leads[idx];
-    if (!l) return;
-    const fuLead = document.getElementById('fuLead');
-    const fuDate = document.getElementById('fuDate');
-    if (fuLead) fuLead.value = l.name;
-    if (fuDate) fuDate.value = new Date().toISOString().slice(0, 10);
-    fuLead?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    fuLead?.focus();
-    showToast(`Ready to schedule follow-up for ${l.name}`);
-  }
-
-  function runCommSplit() {
-    const price = Number(document.getElementById('mathPrice')?.value) || 0;
-    const commPct = Number(document.getElementById('mathComm')?.value) || 0;
-    const splitPct = Number(document.getElementById('csSplit')?.value) || 0;
-    const fee = Number(document.getElementById('csFee')?.value) || 0;
-    const refPct = Number(document.getElementById('csRef')?.value) || 0;
-    const taxPct = Number(document.getElementById('csTax')?.value) || 0;
-
-    const gross = price * (commPct / 100);
-    const refAmt = gross * (refPct / 100);
-    const afterRef = Math.max(0, gross - refAmt);
-    const agentShare = afterRef * (splitPct / 100);
-    const beforeTax = Math.max(0, agentShare - fee);
-    const taxReserve = beforeTax * (taxPct / 100);
-    const takeHome = Math.max(0, beforeTax - taxReserve);
-
-    const out = document.getElementById('csOutput');
-    if (out) {
-      out.innerHTML =
-        `Gross Comm (${commPct}%): <strong>$${Math.round(gross).toLocaleString()}</strong> • Referral (${refPct}%): <strong>-$${Math.round(refAmt).toLocaleString()}</strong> • Agent Split (${splitPct}%): <strong>$${Math.round(agentShare).toLocaleString()}</strong> • Fee: <strong>-$${Math.round(fee).toLocaleString()}</strong><br/>` +
-        `Est. Tax Set-Aside (${taxPct}%): <strong style="color:#fda4af">-$${Math.round(taxReserve).toLocaleString()}</strong> &nbsp;|&nbsp; ` +
-        `Est. Net Take-Home: <strong style="color:var(--gold-light);font-size:15px">$${Math.round(takeHome).toLocaleString()}</strong>`;
-    }
-  }
-
-  const trecDocs = [
-    'IABS & Buyer/Listing Rep Agreement Signed',
-    'Earnest Money Receipt Delivered to Title',
-    'Option Fee Receipt Delivered',
-    'Seller’s Disclosure Notice Signed',
-    'HOA Addendum & Documents Ordered',
-    'Amendment (Form 39-8) Signed Before Option Ends',
-    'Closing Disclosure (CD) Reviewed (3 Days Prior)'
-  ];
-  if (!Array.isArray(state.complianceChecks)) state.complianceChecks = [];
-
-  function toggleCompliance(idx) {
-    const pos = state.complianceChecks.indexOf(idx);
-    if (pos >= 0) state.complianceChecks.splice(pos, 1);
-    else state.complianceChecks.push(idx);
-    saveState();
-    renderCompliance();
-  }
-
-  function resetComplianceChecks() {
-    state.complianceChecks = [];
-    saveState();
-    renderCompliance();
-    showToast('Compliance checklist reset');
-  }
-
-  function renderCompliance() {
-    const box = document.getElementById('complianceList');
-    const prog = document.getElementById('compProgress');
-    if (!box) return;
-    box.innerHTML = trecDocs.map((doc, i) => {
-      const done = state.complianceChecks.includes(i);
-      return `<label style="display:flex;align-items:flex-start;gap:8px;padding:9px 10px;background:var(--bg-panel);border:1px solid ${done ? 'var(--emerald)' : 'var(--border)'};border-radius:9px;font-size:12.5px;cursor:pointer;margin:0;color:${done ? '#f8fafc' : '#cbd5e1'}">
-        <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCompliance(${i})" style="width:auto;margin-top:2px;accent-color:var(--emerald)" />
-        <span style="${done ? 'text-decoration:line-through;opacity:0.75' : ''}">${doc}</span>
-      </label>`;
-    }).join('');
-    if (prog) prog.textContent = `${state.complianceChecks.length} / ${trecDocs.length} complete`;
-  }
-
-  function renderRoiTracker() {
-    const box = document.getElementById('roiTrackerOutput');
-    if (!box) return;
-    const sources = ['HAR / MLS', 'Instagram / Reels', 'Open House', 'Referral / SOI', 'Cold Call', 'Website / Tap In'];
-    const counts = {};
-    sources.forEach(s => counts[s] = 0);
-    state.leads.forEach(l => {
-      const s = l.source || 'HAR / MLS';
-      counts[s] = (counts[s] || 0) + 1;
-    });
-    box.innerHTML = Object.keys(counts).map(s => `
-      <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:9px;padding:9px 10px;display:flex;justify-content:space-between;align-items:center">
-        <span style="color:var(--text-muted)">${s}</span>
-        <strong style="color:var(--emerald-light)">${counts[s]}</strong>
-      </div>
-    `).join('');
-  }
-
-  function printClientSummary() {
-    const p = getProfile();
-    const mathOut = document.getElementById('mathOutput')?.innerHTML || '';
-    const buyOut = document.getElementById('buyOutput')?.innerHTML || '';
-    const ccOut = document.getElementById('ccOutput')?.innerHTML || '';
-    const win = window.open('', '_blank', 'width=760,height=840');
-    if (!win) return showToast('Allow pop-ups to print client summary');
-    win.document.write(`<!DOCTYPE html><html><head><title>Client Summary — ${p.brand}</title>
-      <style>body{font-family:-apple-system,Segoe UI,Arial,sans-serif;padding:36px;color:#0f172a;line-height:1.6}
-      h1{margin:0;color:#0c4a6e;font-size:22px} .sub{color:#64748b;font-size:13px;margin-bottom:20px;border-bottom:2px solid #d4af37;padding-bottom:10px}
-      .box{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #d4af37;padding:14px;border-radius:8px;margin-bottom:14px}
-      .foot{margin-top:28px;font-size:12px;color:#475569;border-top:1px solid #cbd5e1;padding-top:10px}</style></head><body>
-      <h1>${p.brand} — Client Estimate Summary</h1>
-      <div class="sub">Prepared by <strong>${p.name}</strong> • ${p.role}${p.license ? ' • TREC #' + p.license : ''}<br/>${[p.phone, p.email, p.brokerage].filter(Boolean).join(' • ')}</div>
-      <div class="box"><strong>Commission &amp; Seller Net Estimate</strong><br/>${mathOut}</div>
-      <div class="box"><strong>2-1 Rate Buydown Comparison</strong><br/>${buyOut}</div>
-      <div class="box"><strong>Total Client Decision Cost (PITI + MUD + HOA + Closing)</strong><br/>${ccOut}</div>
-      <div class="foot">Estimates are for planning purposes only and not a loan commitment or legal/tax advice. Equal Housing Opportunity.</div>
-      <script>window.onload=function(){window.print();}</script></body></html>`);
-    win.document.close();
-  }
-
-  runClientCosts();
-  runCommSplit();
-  renderCompliance();
-  renderRoiTracker();
 </script>
 </body>
 </html>

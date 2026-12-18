@@ -1,40 +1,40 @@
 {
-  "name": "Tap In With James \u2014 Real Estate Back Office v8.4",
-  "short_name": "TIWJ v8.4",
-  "description": "Personal Real Estate Back Office for James Wilson (@tapinwithjames), sponsored by Dean & Co. Realty \u2014 Real People. Real Property. Real Moves.",
+  "name": "TapInWithJames \u2014 Real Estate God Mode",
+  "short_name": "TIWJ God Mode",
+  "description": "Executive Real Estate Back Office, Call Scripts & Situational Guidance for James Wilson (Dean & Co. Realty)",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#07101c",
-  "theme_color": "#d4af37",
+  "background_color": "#05080c",
+  "theme_color": "#10b981",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "./deanco-icon.png",
+      "src": "tiwj-icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "./apple-touch-icon.png",
+      "src": "apple-touch-icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon.svg",
+      "src": "icon.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any"
