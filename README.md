@@ -1,16 +1,16 @@
-# TapInWithJames — Real Estate God Mode v6 (All-Complete GitHub Pages Bundle)
+# Tap In With James — Real Estate Back Office v8.4 (GitHub Pages Bundle)
 
-Complete deployment bundle for **James Wilson (`@tapinwithjames`)**, sponsored by **Dean & Co. Realty** (Houston, TX).
+Complete, zero-CDN, GitHub Pages-ready Progressive Web App for **Tap In With James** (`@tapinwithjames`, James Wilson, sponsored by **Dean & Co. Realty** — *Real People. Real Property. Real Moves.*).
 
-## Contents of This All-Complete v6 ZIP
-- `index.html` — Full v6 app with reliable desktop & mobile tab switching, Call Scripts Generator, Realtor Situational Guidance, AI Ops Command Center, Market Intel & Hyperlocal Zips, CRM & Speed-to-Lead, Pipeline & TREC Dates, Deal Math & 2-1 Buydown, Social Scripts Vault, and 2026 Mileage Log.
-- `tiwj-icon.png`, `apple-touch-icon.png`, `icon-512.png`, `icon-192.png`, `favicon-32x32.png`, `icon.svg` — Your emerald & gold **TIWJ** icon across every required PWA and browser size.
-- `manifest.json` — PWA Web App Manifest.
-- `sw.js` — Service Worker (`tiwj-godmode-v15`) caching all assets.
-- `404.html` — Fallback page redirecting back to `index.html`.
-- `.nojekyll` — Disables Jekyll on GitHub Pages.
+Matches the full **Dean & Co. Realty v8.4** feature suite and transaction-flow sidebar order, with its own isolated `localStorage` (`tiwj_backoffice_v8_4`).
 
-## Deploy to GitHub Pages
-1. Extract all files from this ZIP.
-2. Upload every file to the **root** of your GitHub repository (`main` branch).
-3. In GitHub, open **Settings → Pages → Build and deployment**, set **Source** to **Deploy from a branch**, select **`main`** / **`/ (root)`**, and click **Save**.
+## Included v8.4 Features
+- **Stage-Ordered Sidebar & Mobile Quick Tabs:** Command Hub → 1. Lead Gen & Discovery → 2. Market & Deal Math → 3. Negotiation & Contract → 4. Support & Post-Close.
+- **HAR Live Hub & Always-Updated Shortcuts:** Nov–Dec 2026 HAR MLS pulse, auto-dated monthly MLS links, and editable `localStorage` shortcut pins.
+- **HAR Matrix CSV Drag-and-Drop Importer:** Auto-calculates New/Active, Pending, Closed, Avg DOM, and Price Reductions % directly in the browser.
+- **Client Discovery Interview Checklists:** 10-point Buyer, Seller, and Investor tabs inside Call Scripts with 1-click summary copy.
+- **CRM Follow-Up Schedule & Timeline Alerts:** Overdue, Due Today, Upcoming, and Done status badges with `→ Deal` promotion and `⏰` quick scheduling.
+- **Lead Source & Pipeline ROI Tracker:** Tracks HAR/MLS, Instagram/Reels, Open House, Referral/SOI, Cold Call, and Website/Tap In.
+- **Deal Math & Print Client Summary PDF:** Total Client Decision Cost (PITI + MUD + HOA + Closing), 2-1 Rate Buydown, Seller Net Sheet, and Agent Commission Split / Net Take-Home / Tax Set-Aside.
+- **Texas / TREC Compliance Checklist:** 7-item audit checklist inside Pipeline & TREC Dates.
+- **Full JSON Backup & Restore:** `Export Backup` and `Import Backup` in the sidebar footer.

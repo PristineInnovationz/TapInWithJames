@@ -1,14 +1,15 @@
-const CACHE_NAME = 'tiwj-godmode-v15';
+const CACHE_NAME = 'tiwj-backoffice-v8-4-pro';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './tiwj-icon.png',
+  './deanco-icon.png',
   './apple-touch-icon.png',
   './icon-512.png',
   './icon-192.png',
   './favicon-32x32.png',
-  './icon.svg'
+  './icon.svg',
+  './404.html'
 ];
 
 self.addEventListener('install', (e) => {
