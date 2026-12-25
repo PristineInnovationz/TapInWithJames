@@ -3024,14 +3024,37 @@ ${tagMap[plat]}`
       if (cfg.url && cfg.pin) r2UpdateBadge('Configured', true);
     }
     function r2SaveConfig() {
-      const url = (document.getElementById('r2Url').value || '').trim().replace(/\/+$/, '');
-      const pin = (document.getElementById('r2Pin').value || '').trim();
-      if (!url || !pin) return toast('Enter both Worker URL and PIN');
-      const cfg = getR2Cfg();
-      localStorage.setItem(R2_CFG_KEY, JSON.stringify({ ...cfg, url, pin }));
-      r2UpdateBadge('Configured', true);
-      toast('R2 connection saved locally');
+      try {
+        const urlEl = document.getElementById('r2Url');
+        const pinEl = document.getElementById('r2Pin');
+        const url = (urlEl && urlEl.value ? urlEl.value : '').trim().replace(/\/+$/, '');
+        const pin = (pinEl && pinEl.value ? pinEl.value : '').trim();
+        if (!url || !pin) {
+          alert('Please enter both the Cloudflare Worker URL and Sync PIN.');
+          if (typeof toast === 'function') toast('Enter both Worker URL and PIN');
+          return;
+        }
+        const cfg = getR2Cfg();
+        localStorage.setItem(R2_CFG_KEY, JSON.stringify({ ...cfg, url, pin }));
+        // Verify it actually saved (Safari Private Browsing blocks/wipes localStorage)
+        const check = localStorage.getItem(R2_CFG_KEY);
+        if (!check || !check.includes(url)) {
+          alert('Storage is blocked on this browser tab (e.g., Safari Private Browsing). Open this site in a regular non-private tab to save.');
+          r2UpdateBadge('Storage Blocked', false);
+          return;
+        }
+        r2UpdateBadge('Configured', true);
+        if (typeof toast === 'function') toast('R2 connection saved locally!');
+      } catch (err) {
+        alert('Could not save (likely Safari Private Browsing blocking localStorage): ' + (err && err.message ? err.message : err));
+        r2UpdateBadge('Save Error', false);
+      }
     }
+    window.r2SaveConfig = r2SaveConfig;
+    window.r2TestConnection = r2TestConnection;
+    window.r2PushState = r2PushState;
+    window.r2PullState = r2PullState;
+    window.r2UploadFile = r2UploadFile;
     async function r2TestConnection() {
       const cfg = getR2Cfg();
       if (!cfg.url || !cfg.pin) return toast('Save Worker URL & PIN first');
@@ -3145,36 +3168,14 @@ ${tagMap[plat]}`
   </script>
 
 <script id="DEANCO_DELEGATED_V109">
-(function() {
-  function runHandler(expr, el) {
-    try {
-      const fn = new Function('event', 'el', 'return (' + expr + ');');
-      // For statements like go('crm'); save();
-      const stmt = new Function('event', 'el', expr);
-      stmt.call(el, window.event, el);
-    } catch (err) {
-      console.warn('DeanCo action error:', expr, err);
-    }
+// Safe navigation listener only (never blocks native onclick buttons like Save Connection)
+document.addEventListener('click', function(e) {
+  const nav = e.target.closest('[data-view]');
+  if (nav && typeof window.go === 'function') {
+    const dv = nav.getAttribute('data-view');
+    if (dv) { e.preventDefault(); window.go(dv); }
   }
-  document.addEventListener('click', function(e) {
-    const target = e.target.closest('[data-view], button, a.btn, .nav-btn, .dock-btn');
-    if (!target) return;
-    const dv = target.getAttribute('data-view');
-    if (dv && typeof window.go === 'function') {
-      e.preventDefault();
-      window.go(dv);
-      return;
-    }
-    const oc = target.getAttribute('onclick');
-    if (oc) {
-      // Let native onclick run if defined, otherwise fallback
-      if (typeof window.go !== 'function') {
-        e.preventDefault();
-        runHandler(oc, target);
-      }
-    }
-  }, true);
-})();
+}, false);
 </script>
 
 
@@ -3308,9 +3309,7 @@ ${tagMap[plat]}`
     const topic = (document.getElementById('aiTopic')?.value || '').trim() || 'Greater Houston real estate';
     if (out) out.value = 'Thinking with Gemini...';
     try {
-      const txt = await askGemini('Draft Type: ' + type + '
-Topic / Context: ' + topic + '
-Write a crisp, original, ready-to-send response.', SYS_REALTOR);
+      const txt = await askGemini('Draft Type: ' + type + '\nTopic / Context: ' + topic + '\nWrite a crisp, original, ready-to-send response.', SYS_REALTOR);
       if (out) out.value = txt;
       if (typeof toast === 'function') toast('Live Gemini draft ready!');
     } catch (e) {
@@ -3327,12 +3326,7 @@ Write a crisp, original, ready-to-send response.', SYS_REALTOR);
     const tone = document.getElementById('csTone')?.value || 'consultative';
     if (out) out.value = 'Writing custom call script with Gemini...';
     try {
-      const prompt = 'Write a natural, spoken-word real estate phone script for James Wilson (Tap In With James, Dean & Co. Realty).
-Situation: ' + sit + '
-Lead Name: ' + name + '
-Area: ' + area + '
-Tone: ' + tone + '
-Keep it under 150 words with a clear booking CTA.';
+      const prompt = 'Write a natural, spoken-word real estate phone script for James Wilson (Tap In With James, Dean & Co. Realty).\nSituation: ' + sit + '\nLead Name: ' + name + '\nArea: ' + area + '\nTone: ' + tone + '\nKeep it under 150 words with a clear booking CTA.';
       const txt = await askGemini(prompt, SYS_REALTOR);
       if (out) out.value = txt;
       if (typeof toast === 'function') toast('Custom Gemini call script ready!');
@@ -3368,17 +3362,10 @@ Keep it under 150 words with a clear booking CTA.';
     const scriptEl = document.getElementById('smScript');
     if (scriptEl) scriptEl.value = 'Generating original Reel pack with Gemini...';
     try {
-      const prompt = 'Create an original ' + len + ' ' + plat + ' content pack for pillar "' + pillar + '", hook style "' + hookStyle + '", area "' + area + '", details "' + detail + '".
-Format strictly with these exact headers on their own lines:
-HOOK:
-ALT_HOOK:
-VISUALS:
-AI_PROMPT:
-SCRIPT:
-CAPTION:';
+      const prompt = 'Create an original ' + len + ' ' + plat + ' content pack for pillar "' + pillar + '", hook style "' + hookStyle + '", area "' + area + '", details "' + detail + '".\nFormat strictly with these exact headers on their own lines:\nHOOK:\nALT_HOOK:\nVISUALS:\nAI_PROMPT:\nSCRIPT:\nCAPTION:';
       const txt = await askGemini(prompt, SYS_SOCIAL);
       const grab = (label, nextLabels) => {
-        const re = new RegExp(label + ':\s*([\s\S]*?)(?=(?:' + nextLabels.join('|') + '):|$)', 'i');
+        const re = new RegExp(label + ':\\s*([\\s\\S]*?)(?=(?:' + nextLabels.join('|') + '):|$)', 'i');
         const m = txt.match(re);
         return m ? m[1].trim() : '';
       };
