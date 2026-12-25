@@ -780,6 +780,7 @@
           <span>James Wilson &bull; TX</span>
           <span class="dot-ok" title="Saved locally"></span>
         </div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="openGeminiModal()">✨ Gemini AI</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="go('exportHub')">Backup &amp; Share</button>
       </div>
     </aside>
@@ -1043,7 +1044,8 @@
             <textarea class="input" id="csOutput" rows="7" style="font-size:13px;line-height:1.55;"></textarea>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
               <button type="button" class="btn btn-gold btn-sm" onclick="copyEl('csOutput','Call script copied!')">Copy Script</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="genCallScript()">Regenerate</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="genCallScript()">Load Template</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="genCallScriptLive()">✨ Custom Gemini Script</button>
             </div>
           </div>
 
@@ -1071,6 +1073,7 @@
             <textarea class="input" id="objOutput" rows="5" style="font-size:13px;line-height:1.55;"></textarea>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
               <button type="button" class="btn btn-gold btn-sm" onclick="copyEl('objOutput','Rebuttal copied!')">Copy Rebuttal</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="genRebuttalLive()">✨ Custom Gemini Rebuttal</button>
             </div>
           </div>
         </section>
@@ -1085,7 +1088,8 @@
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn btn-gold btn-sm" onclick="copyAllSocial()">Copy Full Shoot Pack</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="genSocial()">Regenerate Pack</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="genSocial()">Load Template</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="genSocialLive()">✨ Original Gemini Pack</button>
             </div>
           </div>
 
@@ -1264,7 +1268,11 @@
               <div class="field"><label>Draft Type</label><select class="input" id="aiType"><option value="followup">Lead Follow-Up Text</option><option value="listing">Listing Remark Draft</option><option value="reel">Tap In With James Reel Hook</option><option value="objection">Price / Rate Objection Reply</option></select></div>
               <div class="field"><label>Topic / Property / Name</label><input class="input" id="aiTopic" placeholder="e.g. Jordan / 4-bed in Richmond under $400k" /></div>
             </div>
-            <button type="button" class="btn btn-gold" onclick="genAiDraft()">Generate Draft</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold" onclick="genAiDraft()">Generate Offline Draft</button>
+              <button type="button" class="btn btn-ghost" onclick="genAiDraftLive()">✨ Ask Live Gemini</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="openGeminiModal()">⚙️ Key / Model</button>
+            </div>
             <div class="field" style="margin-top:12px;"><textarea class="input" id="aiOut" rows="6" placeholder="Generated draft will appear here..."></textarea></div>
             <button type="button" class="btn btn-ghost btn-sm" onclick="copyEl('aiOut','Draft copied')">Copy Draft</button>
           </div>
@@ -3166,6 +3174,233 @@ ${tagMap[plat]}`
       }
     }
   }, true);
+})();
+</script>
+
+
+<!-- GEMINI AI SETTINGS MODAL -->
+<div id="geminiModal" style="display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.72);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;">
+  <div class="card" style="max-width:480px;width:100%;margin:0;">
+    <div class="card-title">
+      <span>✨ Live Gemini AI Settings</span>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeGeminiModal()">✕</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--text-2);margin-bottom:12px;line-height:1.5;">
+      Your API key is saved <strong>only in this browser's localStorage</strong> (<code>tiwj_gemini_key</code>) and never uploaded to GitHub. Get a free key from Google AI Studio.
+    </p>
+    <div class="field">
+      <label>Gemini API Key</label>
+      <input class="input" type="password" id="gmKeyInput" placeholder="AIza..." />
+    </div>
+    <div class="field">
+      <label>Active Gemini Model</label>
+      <select class="input" id="gmModelSelect">
+        <option value="gemini-4-hydrogen">gemini-4-hydrogen (Recommended Default)</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash (Fast &amp; Low Cost)</option>
+        <option value="gemini-4-carbon">gemini-4-carbon (Deep Reasoning)</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Ultra Light)</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+      <button type="button" class="btn btn-gold" onclick="saveGeminiCfg()">Save Gemini Settings</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="testGeminiCfg()">Test Connection</button>
+      <button type="button" class="btn btn-danger btn-sm" onclick="clearGeminiCfg()">Clear Key</button>
+    </div>
+    <div id="gmStatus" style="font-size:12px;color:var(--text-2);margin-top:10px;"></div>
+  </div>
+</div>
+
+<script id="TIWJ_GEMINI_LIVE_V109">
+(function() {
+  const GEMINI_KEY_STORE = 'tiwj_gemini_key';
+  const GEMINI_MODEL_STORE = 'tiwj_gemini_model';
+
+  const SYS_REALTOR = 'You are a veteran Texas real estate broker advising James Wilson (Tap In With James, sponsored by Dean & Co. Realty, Greater Houston / Richmond, TX). Slogan: "Real People. Real Moves. Real Results." Give concise, practical, TREC- and Fair Housing-compliant advice. Always remind to verify current Texas MUD Notices before contract execution, model un-exempted tax resets, and compare seller-paid 2-1 rate buydowns against price cuts. Never give legal advice.';
+  const SYS_SOCIAL = 'Write original, scroll-stopping short-form video scripts for James Wilson — Tap In With James (Real People. Real Moves. Real Results.), sponsored by Dean & Co. Realty in Greater Houston / Richmond, TX. Keep on-screen hooks under 10 words, structure as Hook -> Concrete Numbers/Value -> CTA, stay Fair Housing-compliant (describe property features and math, never who should live there), and include Dean & Co. Realty in the caption sign-off.';
+
+  function getGeminiCfg() {
+    return {
+      key: (localStorage.getItem(GEMINI_KEY_STORE) || '').trim(),
+      model: localStorage.getItem(GEMINI_MODEL_STORE) || 'gemini-4-hydrogen'
+    };
+  }
+
+  window.openGeminiModal = function() {
+    const cfg = getGeminiCfg();
+    const ki = document.getElementById('gmKeyInput');
+    const ms = document.getElementById('gmModelSelect');
+    const st = document.getElementById('gmStatus');
+    if (ki) ki.value = cfg.key;
+    if (ms) ms.value = cfg.model;
+    if (st) st.textContent = cfg.key ? ('Key saved locally • Model: ' + cfg.model) : 'No API key saved yet.';
+    const m = document.getElementById('geminiModal');
+    if (m) m.style.display = 'flex';
+  };
+
+  window.closeGeminiModal = function() {
+    const m = document.getElementById('geminiModal');
+    if (m) m.style.display = 'none';
+  };
+
+  window.saveGeminiCfg = function() {
+    const k = (document.getElementById('gmKeyInput')?.value || '').trim();
+    const mod = document.getElementById('gmModelSelect')?.value || 'gemini-4-hydrogen';
+    localStorage.setItem(GEMINI_KEY_STORE, k);
+    localStorage.setItem(GEMINI_MODEL_STORE, mod);
+    const st = document.getElementById('gmStatus');
+    if (st) st.textContent = k ? ('Saved • Active model: ' + mod) : 'Key cleared.';
+    if (typeof toast === 'function') toast('Gemini settings saved');
+  };
+
+  window.clearGeminiCfg = function() {
+    localStorage.removeItem(GEMINI_KEY_STORE);
+    const ki = document.getElementById('gmKeyInput');
+    if (ki) ki.value = '';
+    const st = document.getElementById('gmStatus');
+    if (st) st.textContent = 'API key removed from this browser.';
+    if (typeof toast === 'function') toast('Gemini key cleared');
+  };
+
+  async function askGemini(prompt, systemInstruction) {
+    const { key, model } = getGeminiCfg();
+    if (!key) {
+      openGeminiModal();
+      throw new Error('Add your Gemini API key first.');
+    }
+    const body = { contents: [{ role: 'user', parts: [{ text: prompt }] }] };
+    if (systemInstruction) {
+      body.systemInstruction = { parts: [{ text: systemInstruction }] };
+    }
+    const res = await fetch(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key),
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }
+    );
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error('Gemini HTTP ' + res.status + ': ' + errText.slice(0, 140));
+    }
+    const data = await res.json();
+    const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+    return text || 'No response returned.';
+  }
+  window.askGemini = askGemini;
+
+  window.testGeminiCfg = async function() {
+    saveGeminiCfg();
+    const st = document.getElementById('gmStatus');
+    if (st) st.textContent = 'Testing connection...';
+    try {
+      const reply = await askGemini('Reply with exactly: Connected OK', '');
+      if (st) st.textContent = 'Success: ' + reply.slice(0, 80);
+      if (typeof toast === 'function') toast('Gemini connected!');
+    } catch (e) {
+      if (st) st.textContent = 'Error: ' + e.message;
+    }
+  };
+
+  window.genAiDraftLive = async function() {
+    const out = document.getElementById('aiOut');
+    const type = document.getElementById('aiType')?.value || 'followup';
+    const topic = (document.getElementById('aiTopic')?.value || '').trim() || 'Greater Houston real estate';
+    if (out) out.value = 'Thinking with Gemini...';
+    try {
+      const txt = await askGemini('Draft Type: ' + type + '
+Topic / Context: ' + topic + '
+Write a crisp, original, ready-to-send response.', SYS_REALTOR);
+      if (out) out.value = txt;
+      if (typeof toast === 'function') toast('Live Gemini draft ready!');
+    } catch (e) {
+      if (typeof genAiDraft === 'function') genAiDraft();
+      if (typeof toast === 'function') toast(e.message + ' (loaded offline draft)');
+    }
+  };
+
+  window.genCallScriptLive = async function() {
+    const out = document.getElementById('csOutput');
+    const sit = document.getElementById('csSituation')?.value || 'buyer_new';
+    const name = (document.getElementById('csLead')?.value || 'there').trim();
+    const area = (document.getElementById('csArea')?.value || 'Richmond / Houston, TX').trim();
+    const tone = document.getElementById('csTone')?.value || 'consultative';
+    if (out) out.value = 'Writing custom call script with Gemini...';
+    try {
+      const prompt = 'Write a natural, spoken-word real estate phone script for James Wilson (Tap In With James, Dean & Co. Realty).
+Situation: ' + sit + '
+Lead Name: ' + name + '
+Area: ' + area + '
+Tone: ' + tone + '
+Keep it under 150 words with a clear booking CTA.';
+      const txt = await askGemini(prompt, SYS_REALTOR);
+      if (out) out.value = txt;
+      if (typeof toast === 'function') toast('Custom Gemini call script ready!');
+    } catch (e) {
+      if (typeof genCallScript === 'function') genCallScript();
+      if (typeof toast === 'function') toast(e.message + ' (loaded template)');
+    }
+  };
+
+  window.genRebuttalLive = async function() {
+    const out = document.getElementById('objOutput');
+    const sel = document.getElementById('objSelect');
+    const objText = sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : 'Objection';
+    if (out) out.value = 'Writing custom rebuttal with Gemini...';
+    try {
+      const prompt = 'Write a sharp, empathetic 4-step objection rebuttal (Listen, Acknowledge, Clarify, Reframe) for this client objection: ' + objText + '. Keep it spoken-word friendly and under 100 words.';
+      const txt = await askGemini(prompt, SYS_REALTOR);
+      if (out) out.value = txt;
+      if (typeof toast === 'function') toast('Custom Gemini rebuttal ready!');
+    } catch (e) {
+      if (typeof genRebuttal === 'function') genRebuttal();
+      if (typeof toast === 'function') toast(e.message + ' (loaded template)');
+    }
+  };
+
+  window.genSocialLive = async function() {
+    const pillar = document.getElementById('smType')?.value || 'just_listed';
+    const plat = document.getElementById('smPlat')?.value || 'instagram';
+    const hookStyle = document.getElementById('smHookStyle')?.value || 'insider';
+    const len = document.getElementById('smLen')?.value || '30s';
+    const area = (document.getElementById('smArea')?.value || 'Richmond, TX').trim();
+    const detail = (document.getElementById('smDetail')?.value || '4 bed • $395,000').trim();
+    const scriptEl = document.getElementById('smScript');
+    if (scriptEl) scriptEl.value = 'Generating original Reel pack with Gemini...';
+    try {
+      const prompt = 'Create an original ' + len + ' ' + plat + ' content pack for pillar "' + pillar + '", hook style "' + hookStyle + '", area "' + area + '", details "' + detail + '".
+Format strictly with these exact headers on their own lines:
+HOOK:
+ALT_HOOK:
+VISUALS:
+AI_PROMPT:
+SCRIPT:
+CAPTION:';
+      const txt = await askGemini(prompt, SYS_SOCIAL);
+      const grab = (label, nextLabels) => {
+        const re = new RegExp(label + ':\s*([\s\S]*?)(?=(?:' + nextLabels.join('|') + '):|$)', 'i');
+        const m = txt.match(re);
+        return m ? m[1].trim() : '';
+      };
+      const hk = grab('HOOK', ['ALT_HOOK','VISUALS','AI_PROMPT','SCRIPT','CAPTION']);
+      const alt = grab('ALT_HOOK', ['VISUALS','AI_PROMPT','SCRIPT','CAPTION']);
+      const vis = grab('VISUALS', ['AI_PROMPT','SCRIPT','CAPTION']);
+      const aip = grab('AI_PROMPT', ['SCRIPT','CAPTION']);
+      const scr = grab('SCRIPT', ['CAPTION']);
+      const cap = grab('CAPTION', ['END_OF_OUTPUT']);
+      if (hk && document.getElementById('smHook')) document.getElementById('smHook').value = hk;
+      if (alt && document.getElementById('smHookAlt')) document.getElementById('smHookAlt').value = alt;
+      if (vis && document.getElementById('smVisual')) document.getElementById('smVisual').value = vis;
+      if (aip && document.getElementById('smAiPrompt')) document.getElementById('smAiPrompt').value = aip;
+      if (scr && document.getElementById('smScript')) document.getElementById('smScript').value = scr;
+      else if (scriptEl) scriptEl.value = txt;
+      if (cap && document.getElementById('smCaption')) document.getElementById('smCaption').value = cap;
+      if (typeof toast === 'function') toast('Original Gemini Reel pack ready!');
+    } catch (e) {
+      if (typeof genSocial === 'function') genSocial();
+      if (typeof toast === 'function') toast(e.message + ' (loaded template)');
+    }
+  };
 })();
 </script>
 
