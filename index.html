@@ -81,6 +81,7 @@
     }
     button, input, select, textarea { font-family: inherit; color: var(--text); }
     button { cursor: pointer; background: none; border: none; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     a { color: var(--gold-light); text-decoration: none; }
 
     /* Shell — ALWAYS visible, zero opacity traps */
@@ -250,7 +251,7 @@
     .card-title {
       font-family: 'Cinzel', serif; font-size: 11.5px; font-weight: 700;
       letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light);
-      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
 
     /* Hero */
@@ -330,6 +331,31 @@
     .prog-track { width: 100%; height: 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border-subtle); overflow: hidden; }
     .prog-fill { height: 100%; background: linear-gradient(90deg, #9a7828, #f4e1a1); transition: width 0.25s ease; }
 
+    /* Modal for Email Preview & Confirmation */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 9000;
+      background: rgba(2, 12, 8, 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 660px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1.5px solid var(--gold);
+      border-radius: 18px; padding: 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.72);
+    }
+    .email-preview-body {
+      white-space: pre-wrap; font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 12px; line-height: 1.6; padding: 14px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border-subtle); color: var(--text);
+      max-height: 300px; overflow-y: auto; margin-top: 8px;
+    }
+    .spinner {
+      display: inline-block; width: 13px; height: 13px;
+      border: 2px solid rgba(3, 18, 12, 0.35); border-top-color: #03120c;
+      border-radius: 50%; animation: tiwjSpin 0.7s linear infinite;
+    }
+    @keyframes tiwjSpin { to { transform: rotate(360deg); } }
+
     /* Mobile dock & Backdrop */
     .bottom-dock {
       display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
@@ -379,14 +405,6 @@
 
   
   <style id="TIWJ_EMERALD_COMMAND_LAYOUT">
-    /* =====================================================================
-       TAP IN WITH JAMES — SOVEREIGN GREEN & GOLD OS (v10.9 Epic Redesign)
-       - Completely distinct from Dean & Co. Realty (Carbon/Serif/Left Sidebar)
-       - Sleek, Bold, Epic: Syne Display + Space Grotesk + JetBrains Mono
-       - Deep Pine/Emerald Green (#03120c -> #0a261b) + Vivid Green (#22c55e) + Burnished Gold (#f5c542)
-       - Full-width Top Command Header + Center Floating Pill Navigation Dock
-       - Architectural geometric framing, bold numeric KPIs, crisp gold borders
-       ===================================================================== */
     :root {
       --bg: #03120c !important;
       --bg-elevated: #061c13 !important;
@@ -444,7 +462,6 @@
         #03120c !important;
     }
 
-    /* Headings & Epic Display Typography */
     .brand-name,
     .page-title,
     .hero-slogan,
@@ -478,7 +495,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Top Command Ribbon Layout (No Left Sidebar) */
     .app-shell {
       display: flex !important;
       flex-direction: column !important;
@@ -511,219 +527,126 @@
       background: rgba(255, 255, 255, 0.96) !important;
     }
 
-    .brand {
-      padding: 0 !important;
-      border-bottom: none !important;
-      flex-shrink: 0 !important;
-    }
+    .brand { padding: 0 !important; border-bottom: none !important; flex-shrink: 0 !important; }
     .brand-icon {
-      width: 46px !important;
-      height: 46px !important;
-      border-radius: 12px !important;
-      border: 2px solid var(--gold) !important;
-      box-shadow: 0 0 22px rgba(34, 197, 94, 0.45) !important;
+      width: 46px !important; height: 46px !important; border-radius: 12px !important;
+      border: 2px solid var(--gold) !important; box-shadow: 0 0 22px rgba(34, 197, 94, 0.45) !important;
     }
-    .brand-name {
-      color: var(--gold-light) !important;
-      font-size: 14px !important;
-      letter-spacing: 0.08em !important;
-      text-transform: uppercase !important;
-    }
-    .brand-tag {
-      color: var(--green) !important;
-      font-weight: 700 !important;
-      font-size: 9.5px !important;
-    }
+    .brand-name { color: var(--gold-light) !important; font-size: 14px !important; letter-spacing: 0.08em !important; text-transform: uppercase !important; }
+    .brand-tag { color: var(--green) !important; font-weight: 700 !important; font-size: 9.5px !important; }
 
-    /* Sleek Horizontal Scrollable Pill Ribbon */
     .nav-scroll {
-      flex: 1 !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      overflow-x: auto !important;
-      overflow-y: hidden !important;
-      white-space: nowrap !important;
-      padding: 4px 2px !important;
-      gap: 7px !important;
-      scrollbar-width: none;
+      flex: 1 !important; flex-direction: row !important; align-items: center !important;
+      overflow-x: auto !important; overflow-y: hidden !important; white-space: nowrap !important;
+      padding: 4px 2px !important; gap: 7px !important; scrollbar-width: none;
     }
     .nav-scroll::-webkit-scrollbar { display: none; }
     .nav-group { display: none !important; }
 
     .nav-btn {
-      width: auto !important;
-      flex-shrink: 0 !important;
-      padding: 8px 14px !important;
-      border-radius: 8px !important;
-      border: 1px solid rgba(34, 197, 94, 0.25) !important;
-      background: rgba(15, 51, 37, 0.65) !important;
-      font-size: 12px !important;
-      font-weight: 700 !important;
-      text-transform: uppercase !important;
-      letter-spacing: 0.04em !important;
-      color: var(--text-2) !important;
-      gap: 6px !important;
-      transition: all 0.16s ease !important;
+      width: auto !important; flex-shrink: 0 !important; padding: 8px 14px !important; border-radius: 8px !important;
+      border: 1px solid rgba(34, 197, 94, 0.25) !important; background: rgba(15, 51, 37, 0.65) !important;
+      font-size: 12px !important; font-weight: 700 !important; text-transform: uppercase !important;
+      letter-spacing: 0.04em !important; color: var(--text-2) !important; gap: 6px !important; transition: all 0.16s ease !important;
     }
-    .nav-btn:hover {
-      border-color: var(--gold) !important;
-      color: var(--gold-light) !important;
-      transform: translateY(-1px);
-    }
+    .nav-btn:hover { border-color: var(--gold) !important; color: var(--gold-light) !important; transform: translateY(-1px); }
     .nav-btn.active {
       background: linear-gradient(135deg, #22c55e 0%, #15803d 58%, #d4af37 100%) !important;
-      border-color: #ffe28a !important;
-      color: #02140c !important;
-      font-weight: 800 !important;
+      border-color: #ffe28a !important; color: #02140c !important; font-weight: 800 !important;
       box-shadow: 0 6px 20px rgba(34, 197, 94, 0.42) !important;
     }
 
-    .sidebar-foot {
-      flex-direction: row !important;
-      align-items: center !important;
-      padding: 0 !important;
-      border-top: none !important;
-      flex-shrink: 0 !important;
-      gap: 8px !important;
-    }
-    .agent-pill {
-      white-space: nowrap !important;
-      border-color: var(--gold) !important;
-      background: rgba(245, 197, 66, 0.12) !important;
-      color: var(--gold-light) !important;
-      font-family: 'JetBrains Mono', monospace !important;
-    }
+    .sidebar-foot { flex-direction: row !important; align-items: center !important; padding: 0 !important; border-top: none !important; flex-shrink: 0 !important; gap: 8px !important; }
+    .agent-pill { white-space: nowrap !important; border-color: var(--gold) !important; background: rgba(245, 197, 66, 0.12) !important; color: var(--gold-light) !important; font-family: 'JetBrains Mono', monospace !important; }
 
-    .main-col {
-      margin-left: 0 !important;
-      width: 100% !important;
-    }
-    .topbar {
-      top: 72px !important;
-      height: 54px !important;
-      background: rgba(6, 28, 19, 0.88) !important;
-      border-bottom: 1px solid rgba(34, 197, 94, 0.25) !important;
-    }
+    .main-col { margin-left: 0 !important; width: 100% !important; }
+    .topbar { top: 72px !important; height: 54px !important; background: rgba(6, 28, 19, 0.88) !important; border-bottom: 1px solid rgba(34, 197, 94, 0.25) !important; }
     .menu-btn { display: none !important; }
-    .crumb {
-      color: var(--gold-light) !important;
-      font-size: 13px !important;
-      letter-spacing: 0.12em !important;
-    }
+    .crumb { color: var(--gold-light) !important; font-size: 13px !important; letter-spacing: 0.12em !important; }
 
-    .content {
-      max-width: 1400px !important;
-      padding: 28px 24px 104px !important;
-    }
+    .content { max-width: 1400px !important; padding: 28px 24px 104px !important; }
 
-    /* Epic Hero Banner */
     .hero {
       position: relative !important;
-      background:
-        linear-gradient(120deg, rgba(21, 128, 61, 0.45) 0%, rgba(10, 38, 27, 0.96) 55%, rgba(245, 197, 66, 0.22) 100%) !important;
-      border: 1.5px solid var(--gold) !important;
-      border-left: 6px solid var(--green) !important;
-      border-radius: 20px !important;
-      padding: 32px 28px !important;
+      background: linear-gradient(120deg, rgba(21, 128, 61, 0.45) 0%, rgba(10, 38, 27, 0.96) 55%, rgba(245, 197, 66, 0.22) 100%) !important;
+      border: 1.5px solid var(--gold) !important; border-left: 6px solid var(--green) !important;
+      border-radius: 20px !important; padding: 32px 28px !important;
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 226, 138, 0.35) !important;
     }
     .hero-slogan {
-      font-size: clamp(32px, 4.8vw, 48px) !important;
-      line-height: 1.02 !important;
-      text-transform: uppercase !important;
+      font-size: clamp(32px, 4.8vw, 48px) !important; line-height: 1.02 !important; text-transform: uppercase !important;
       background: linear-gradient(90deg, #ffffff 0%, #ffe28a 55%, #4ade80 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     html[data-theme="light"] .hero-slogan {
       background: linear-gradient(90deg, #062115 0%, #15803d 60%, #b48614 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
-    .page-title {
-      font-size: clamp(28px, 4vw, 40px) !important;
-      text-transform: uppercase !important;
-      letter-spacing: -0.01em !important;
-    }
+    .page-title { font-size: clamp(28px, 4vw, 40px) !important; text-transform: uppercase !important; letter-spacing: -0.01em !important; }
 
-    /* Architectural Green & Gold Cards */
     .card {
       background: linear-gradient(180deg, rgba(10, 38, 27, 0.96) 0%, rgba(6, 28, 19, 0.98) 100%) !important;
-      border: 1px solid rgba(245, 197, 66, 0.28) !important;
-      border-top: 3px solid var(--green) !important;
-      border-radius: 16px !important;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45) !important;
+      border: 1px solid rgba(245, 197, 66, 0.28) !important; border-top: 3px solid var(--green) !important;
+      border-radius: 16px !important; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45) !important;
     }
-    html[data-theme="light"] .card {
-      background: #ffffff !important;
-    }
-    .card::before {
-      background: linear-gradient(90deg, #22c55e, #f5c542, transparent) !important;
-      height: 2px !important;
-    }
-    .card-title {
-      color: var(--gold-light) !important;
-      font-size: 12px !important;
-      letter-spacing: 0.12em !important;
-    }
+    html[data-theme="light"] .card { background: #ffffff !important; }
+    .card::before { background: linear-gradient(90deg, #22c55e, #f5c542, transparent) !important; height: 2px !important; }
+    .card-title { color: var(--gold-light) !important; font-size: 12px !important; letter-spacing: 0.12em !important; }
 
-    /* Bold Pill / Architectural Buttons */
     .btn-gold {
       background: linear-gradient(135deg, #ffe28a 0%, #f5c542 55%, #b88a12 100%) !important;
-      color: #03120c !important;
-      font-weight: 800 !important;
-      text-transform: uppercase !important;
-      letter-spacing: 0.05em !important;
-      border-radius: 8px !important;
-      box-shadow: 0 6px 18px rgba(245, 197, 66, 0.28) !important;
+      color: #03120c !important; font-weight: 800 !important; text-transform: uppercase !important;
+      letter-spacing: 0.05em !important; border-radius: 8px !important; box-shadow: 0 6px 18px rgba(245, 197, 66, 0.28) !important;
     }
     .btn-ghost {
-      border: 1px solid rgba(34, 197, 94, 0.35) !important;
-      background: rgba(34, 197, 94, 0.10) !important;
-      color: #d7fbe5 !important;
-      border-radius: 8px !important;
-      font-weight: 700 !important;
-      text-transform: uppercase !important;
-      letter-spacing: 0.04em !important;
+      border: 1px solid rgba(34, 197, 94, 0.35) !important; background: rgba(34, 197, 94, 0.10) !important;
+      color: #d7fbe5 !important; border-radius: 8px !important; font-weight: 700 !important;
+      text-transform: uppercase !important; letter-spacing: 0.04em !important;
     }
-    html[data-theme="light"] .btn-ghost {
-      color: #0b3b24 !important;
-    }
+    html[data-theme="light"] .btn-ghost { color: #0b3b24 !important; }
 
-    .badge {
-      background: rgba(34, 197, 94, 0.16) !important;
-      border: 1px solid rgba(34, 197, 94, 0.4) !important;
-      color: #86efac !important;
-      font-family: 'JetBrains Mono', monospace !important;
-    }
-
-    .bottom-dock {
-      background: rgba(4, 24, 15, 0.97) !important;
-      border-top: 2px solid var(--gold) !important;
-    }
-    .dock-btn.active {
-      color: var(--gold-light) !important;
-    }
+    .badge { background: rgba(34, 197, 94, 0.16) !important; border: 1px solid rgba(34, 197, 94, 0.4) !important; color: #86efac !important; font-family: 'JetBrains Mono', monospace !important; }
+    .bottom-dock { background: rgba(4, 24, 15, 0.97) !important; border-top: 2px solid var(--gold) !important; }
+    .dock-btn.active { color: var(--gold-light) !important; }
 
     @media (max-width: 820px) {
-      .sidebar {
-        flex-wrap: wrap !important;
-        padding: 10px 12px !important;
-      }
+      .sidebar { flex-wrap: wrap !important; padding: 10px 12px !important; }
       .sidebar-foot .agent-pill { display: none !important; }
       .nav-scroll { order: 3; width: 100%; margin-top: 6px; }
       .topbar { top: 0 !important; position: relative !important; }
     }
   </style>
-
-
 </head>
 <body>
   <div class="backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
 
+  <!-- EMAIL PREVIEW & CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="emailConfirmModal" role="dialog" aria-modal="true" aria-labelledby="emModalTitle">
+    <div class="modal-box">
+      <div class="card-title" style="margin-bottom:14px;">
+        <span id="emModalTitle">Confirm &amp; Send Plain-Text Email</span>
+        <span class="badge">Gmail via Worker /email</span>
+      </div>
+      <div class="row-card" style="font-size:12.5px;"><span>To</span><strong id="emPrevTo"></strong></div>
+      <div class="row-card" style="font-size:12.5px;"><span>Subject</span><strong id="emPrevSubj"></strong></div>
+      <div class="row-card" style="font-size:12px;"><span>Linked CRM Contact</span><strong id="emPrevCrm">None (Manual)</strong></div>
+      <div class="field" style="margin-top:10px;">
+        <label>Final Plain-Text Message Preview</label>
+        <div class="email-preview-body" id="emPrevBody"></div>
+      </div>
+      <p style="font-size:11.5px;color:var(--text-dim);margin-top:8px;line-height:1.45;">
+        Backend sends individual plain-text emails only. No automatic retry is performed if a request is uncertain, preventing duplicate sends.
+      </p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-ghost" id="emCancelBtn" onclick="closeEmailConfirm()">Cancel</button>
+        <button type="button" class="btn btn-gold" id="emConfirmSendBtn" onclick="executeConfirmedEmail()">Confirm &amp; Send Email</button>
+      </div>
+    </div>
+  </div>
+
   <div class="app-shell">
-    <!-- SIDEBAR -->
+    <!-- SIDEBAR / TOP COMMAND RIBBON -->
     <aside class="sidebar" id="sidebar">
       <div class="brand">
         <img src="./tiwj-icon.png" alt="Tap In With James" class="brand-icon" onerror="this.style.visibility='hidden'" />
@@ -737,6 +660,7 @@
         <div class="nav-group">Command</div>
         <button type="button" class="nav-btn active" data-view="dashboard" onclick="go('dashboard')"><span class="nav-ico">◈</span><span>Dashboard</span></button>
         <button type="button" class="nav-btn" data-view="crm" onclick="go('crm')"><span class="nav-ico">◎</span><span>CRM &amp; Leads</span></button>
+        <button type="button" class="nav-btn" data-view="emailCenter" onclick="go('emailCenter')"><span class="nav-ico">✉</span><span>Comm Center</span></button>
         <button type="button" class="nav-btn" data-view="pipeline" onclick="go('pipeline')"><span class="nav-ico">⬡</span><span>Deals Pipeline</span></button>
         <button type="button" class="nav-btn" data-view="recruit" onclick="go('recruit')"><span class="nav-ico">✦</span><span>Recruiting &amp; Cap</span></button>
 
@@ -780,8 +704,8 @@
           <span>James Wilson &bull; TX</span>
           <span class="dot-ok" title="Saved locally"></span>
         </div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="go('emailCenter')">✉ Email</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="go('cloudR2')">✨ AI / R2 Sync</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="go('exportHub')">Backup &amp; Share</button>
       </div>
     </aside>
 
@@ -794,6 +718,7 @@
         </div>
         <div class="topbar-right">
           <button type="button" class="pill" onclick="toggleTheme()"><span id="themeIco">☀️</span><span id="themeTxt">Light</span></button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="go('emailCenter')">✉ Email</button>
           <button type="button" class="btn btn-gold btn-sm" onclick="go('pipeline')">+ Deal</button>
         </div>
       </header>
@@ -808,7 +733,8 @@
               <div class="page-sub">Real People. Real Moves. Real Results. &mdash; Houston &amp; Richmond, TX</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-gold" onclick="go('crm')">+ Add Lead</button>
+              <button type="button" class="btn btn-gold" onclick="go('emailCenter')">✉ Open Comm Center</button>
+              <button type="button" class="btn btn-ghost" onclick="go('crm')">+ Add Lead</button>
               <button type="button" class="btn btn-ghost" onclick="go('math')">Run CDA Math</button>
             </div>
           </div>
@@ -817,7 +743,7 @@
             <div class="card"><div class="kpi-label">Active Pipeline</div><div class="kpi-val" id="kpiVol">$0</div><div class="kpi-meta" id="kpiDeals">0 active deals</div></div>
             <div class="card"><div class="kpi-label">Est. Gross GCI (3%)</div><div class="kpi-val" id="kpiGci">$0</div><div class="kpi-meta">Pipeline projection</div></div>
             <div class="card"><div class="kpi-label">CRM Contacts</div><div class="kpi-val" id="kpiLeads">0</div><div class="kpi-meta" id="kpiHot">0 hot leads</div></div>
-            <div class="card"><div class="kpi-label">Logged Mileage</div><div class="kpi-val" id="kpiMiles">0.0</div><div class="kpi-meta" id="kpiDed">$0.00 est. deduction</div></div>
+            <div class="card"><div class="kpi-label">Emails Sent</div><div class="kpi-val" id="kpiEmails">0</div><div class="kpi-meta" id="kpiMilesMeta">0.0 mi logged</div></div>
           </div>
 
           <div class="grid grid-2">
@@ -842,7 +768,7 @@
             <div class="card-title"><span>Add Contact</span></div>
             <div class="grid grid-4">
               <div class="field"><label>Name</label><input class="input" id="leadName" placeholder="Jordan Brooks" /></div>
-              <div class="field"><label>Phone / Email</label><input class="input" id="leadContact" placeholder="(281) 555-0194" /></div>
+              <div class="field"><label>Phone / Email</label><input class="input" id="leadContact" placeholder="(281) 555-0194 / jordan@email.com" /></div>
               <div class="field"><label>Type</label><select class="input" id="leadType"><option>Buyer</option><option>Seller</option><option>Investor</option><option>Lease</option></select></div>
               <div class="field"><label>Tier</label><select class="input" id="leadTier"><option>Hot</option><option>Warm</option><option>Nurture</option></select></div>
             </div>
@@ -855,6 +781,151 @@
           <div class="card">
             <div class="card-title"><span>Directory</span><button type="button" class="btn btn-ghost btn-sm" onclick="quickExport('leads')">Copy Summary</button></div>
             <div class="table-wrap"><table><thead><tr><th>Name</th><th>Contact</th><th>Type</th><th>Tier</th><th>Source</th><th>Notes</th><th></th></tr></thead><tbody id="leadsBody"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- 2B. GMAIL-POWERED COMMUNICATION CENTER -->
+        <section class="view" id="view-emailCenter">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Gmail via Cloudflare Worker /email &bull; Individual Plain-Text</div>
+              <h1 class="page-title">Communication Center</h1>
+              <p class="page-sub">Draft with Gemini AI, apply Texas real estate templates &amp; signatures, preview before sending, and sync history with Cloudflare R2.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <span class="badge" id="emConnBadge">Check Worker Settings</span>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="go('cloudR2')">⚙ Worker Settings</button>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:16px;">
+            <!-- COMPOSER -->
+            <div class="card">
+              <div class="card-title">
+                <span>1. Compose Email</span>
+                <span class="badge">Plain-Text Only</span>
+              </div>
+
+              <div class="grid grid-2">
+                <div class="field">
+                  <label>Select CRM Contact</label>
+                  <select class="input" id="emCrmSelect" onchange="applyCrmRecipient()">
+                    <option value="">— Manual Entry —</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Recipient Email (To)</label>
+                  <input class="input" type="email" id="emTo" placeholder="client@example.com" />
+                </div>
+              </div>
+
+              <div class="grid grid-2">
+                <div class="field">
+                  <label>Template Category</label>
+                  <select class="input" id="emTemplate" onchange="applyEmailTemplate()">
+                    <option value="custom">— Blank / Custom —</option>
+                    <option value="followup_new">Follow-Up: New Buyer / Lead Check-In</option>
+                    <option value="followup_oh">Follow-Up: Open House Thank You</option>
+                    <option value="prop_rec">Property Recommendation</option>
+                    <option value="showing_confirm">Showing Confirmation</option>
+                    <option value="tx_update">Transaction Update (From Deal Room)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Email Signature</label>
+                  <select class="input" id="emSignature">
+                    <option value="full">Tap In With James — Full Signature</option>
+                    <option value="compact">James Wilson — Compact Signature</option>
+                    <option value="none">No Signature</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Subject</label>
+                <input class="input" id="emSubject" placeholder="Subject line" />
+              </div>
+
+              <div class="field">
+                <label>Message Body (Plain Text)</label>
+                <textarea class="input" id="emMessage" rows="9" placeholder="Write your message, load a template above, or draft with Gemini AI below..."></textarea>
+              </div>
+
+              <!-- STATUS / PROGRESS -->
+              <div id="emStatusBanner" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:8px;font-size:12.5px;"></div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-gold" id="emPreviewBtn" onclick="openEmailConfirm()">Preview &amp; Send</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="clearEmailComposer()">Clear</button>
+              </div>
+              <p style="font-size:11px;color:var(--text-dim);margin-top:10px;line-height:1.4;">
+                Individual plain-text delivery only. Attachments, CC, BCC, scheduling, and bulk campaigns are not supported by the current backend.
+              </p>
+            </div>
+
+            <!-- GEMINI AI DRAFT & REWRITE + QUICK TEMPLATES -->
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div class="card">
+                <div class="card-title">
+                  <span>2. Gemini AI Email Assistant</span>
+                  <span class="badge">POST /ai</span>
+                </div>
+                <div class="field">
+                  <label>Instruction / Context (Optional for Rewrite)</label>
+                  <textarea class="input" id="emAiPrompt" rows="3" placeholder="e.g. Follow up about touring 3 homes in Richmond under $400k this Saturday and remind them about 2-1 buydown options."></textarea>
+                </div>
+                <div class="grid grid-2">
+                  <div class="field">
+                    <label>Tone</label>
+                    <select class="input" id="emAiTone">
+                      <option value="warm and consultative">Warm &amp; Consultative</option>
+                      <option value="concise and direct">Concise &amp; Direct</option>
+                      <option value="executive and polished">Executive &amp; Polished</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Action</label>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-gold btn-sm" id="emAiDraftBtn" onclick="aiDraftEmail('draft')">✨ Draft New</button>
+                      <button type="button" class="btn btn-ghost btn-sm" id="emAiRewriteBtn" onclick="aiDraftEmail('rewrite')">↻ Rewrite Current</button>
+                    </div>
+                  </div>
+                </div>
+                <p style="font-size:11.5px;color:var(--text-dim);line-height:1.4;">
+                  Uses your existing Cloudflare Worker URL and <code>X-Sync-Pin</code>. Generated text replaces the subject/body only so you can review and edit before sending.
+                </p>
+              </div>
+
+              <div class="card">
+                <div class="card-title"><span>3. One-Tap Template Starters</span></div>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="quickEmailTpl('followup_new')">Follow-Up</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="quickEmailTpl('followup_oh')">Open House</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="quickEmailTpl('prop_rec')">Property Rec</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="quickEmailTpl('showing_confirm')">Showing Confirm</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="quickEmailTpl('tx_update')">Transaction Update</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EMAIL HISTORY -->
+          <div class="card">
+            <div class="card-title">
+              <span>Email History (Linked to CRM &amp; R2 Synced)</span>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <span class="badge" id="emHistoryCount">0 sent</span>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="go('cloudR2')">↑ Sync to R2</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Date</th><th>To</th><th>CRM Link</th><th>Subject</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody id="emHistoryBody"></tbody>
+              </table>
+            </div>
           </div>
         </section>
 
@@ -1082,32 +1153,23 @@
         <section class="view" id="view-social">
           <div class="page-head">
             <div>
-              <div class="eyebrow">Live Gemini Generator &bull; Tap In With James</div>
+              <div class="eyebrow">Content Engine &bull; Tap In With James</div>
               <h1 class="page-title">Social Media &amp; Reels Studio</h1>
-              <p class="page-sub">Choose what to generate (1&ndash;5) below and hit Generate to create original, Fair Housing&ndash;compliant content straight through your Cloudflare Worker.</p>
+              <p class="page-sub">Generate full teleprompter-ready 30–60s Reels, visual shot lists, A/B hooks, AI video prompts, captions, and Fair Housing–safe CTAs.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-gold btn-sm" onclick="copyAllSocial()">Copy Output</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="clearSocialOut()">Clear</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyAllSocial()">Copy Full Shoot Pack</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="genSocial()">Load Template</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="genSocialLive()">✨ Original Gemini Pack</button>
             </div>
           </div>
 
           <div class="card" style="margin-bottom:16px;">
-            <div class="card-title"><span>What Do You Want To Generate?</span><span class="badge">Live Gemini AI</span></div>
-            <div class="grid grid-2" style="margin-bottom:12px;">
+            <div class="card-title"><span>1. Reel &amp; Post Blueprint</span><span class="badge">Hook &rarr; Retention &rarr; CTA</span></div>
+            <div class="grid grid-4">
               <div class="field">
-                <label>1. Select Generator Mode (1&ndash;5)</label>
-                <select class="input" id="smGenMode" onchange="updateSmModeHint()">
-                  <option value="1">1. Scroll-Stopping Hooks (A/B Test)</option>
-                  <option value="2">2. Full Teleprompter Reel Script</option>
-                  <option value="3">3. Visual Action &amp; B-Roll Direction + AI Video Prompt</option>
-                  <option value="4">4. Caption, CTA &amp; Hashtags</option>
-                  <option value="5">5. Full All-in-One Shoot Pack (1&ndash;4 Combined)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>2. Content Pillar</label>
-                <select class="input" id="smType">
+                <label>Content Pillar</label>
+                <select class="input" id="smType" onchange="genSocial()">
                   <option value="just_listed">Just Listed / Property Spotlight</option>
                   <option value="rate_edu">Interest Rate &amp; 2-1 Buydown</option>
                   <option value="mud_edu">Texas MUD Tax Explained</option>
@@ -1120,12 +1182,9 @@
                   <option value="brand_reel">Personal Brand / Tap In With James</option>
                 </select>
               </div>
-            </div>
-
-            <div class="grid grid-3" style="margin-bottom:12px;">
               <div class="field">
                 <label>Platform</label>
-                <select class="input" id="smPlat">
+                <select class="input" id="smPlat" onchange="genSocial()">
                   <option value="instagram">Instagram Reels (9:16)</option>
                   <option value="tiktok">TikTok / Shorts (9:16)</option>
                   <option value="facebook">Facebook Video / Feed</option>
@@ -1133,8 +1192,8 @@
                 </select>
               </div>
               <div class="field">
-                <label>Hook Style</label>
-                <select class="input" id="smHookStyle">
+                <label>Hook Psychology</label>
+                <select class="input" id="smHookStyle" onchange="genSocial()">
                   <option value="insider">Insider / Contrarian</option>
                   <option value="value">Value Reveal / Numbers</option>
                   <option value="question">Direct Question</option>
@@ -1143,7 +1202,7 @@
               </div>
               <div class="field">
                 <label>Target Length</label>
-                <select class="input" id="smLen">
+                <select class="input" id="smLen" onchange="genSocial()">
                   <option value="15s">15 sec (Fast Loop)</option>
                   <option value="30s" selected>30 sec (High Retention)</option>
                   <option value="45s">45 sec (Teleprompter Deep Dive)</option>
@@ -1151,40 +1210,47 @@
                 </select>
               </div>
             </div>
-
-            <div class="grid grid-2" style="margin-bottom:12px;">
-              <div class="field">
-                <label>Area / Neighborhood / Address</label>
-                <input class="input" id="smArea" value="Richmond, TX" placeholder="e.g., Aliana, Richmond TX / Cypress / Sugar Land" />
-              </div>
-              <div class="field">
-                <label>Key Details / Price / Numbers</label>
-                <input class="input" id="smDetail" value="4 bed • $395,000 • 2-1 buydown available" placeholder="e.g., $395k, 4bd/3ba, 2.8% tax w/ MUD" />
-              </div>
-            </div>
-
-            <div class="field" style="margin-bottom:14px;">
-              <label>Custom Direction / Notes (Optional)</label>
-              <input class="input" id="smNotes" placeholder="e.g., Emphasize low monthly payment vs waiting on rates, mention Sunday 2–4 PM open house" />
-            </div>
-
-            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-              <button type="button" class="btn btn-gold" onclick="genSocialLive()">✨ Generate Content With Gemini</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="go('cloudR2')">⚙️ Worker / R2 Settings</button>
-              <span id="smModeHint" style="font-size:12px;color:var(--text-2);">Generates 3 A/B-testable spoken + on-screen hooks under 10 words.</span>
+            <div class="grid grid-2">
+              <div class="field"><label>Area / Neighborhood / Address</label><input class="input" id="smArea" value="Richmond, TX" oninput="genSocial()" /></div>
+              <div class="field"><label>Key Detail / Price / Stat</label><input class="input" id="smDetail" value="4 bed • $395,000 • 2-1 buydown available" oninput="genSocial()" /></div>
             </div>
           </div>
 
-          <div class="card">
-            <div class="card-title">
-              <span id="smOutputTitle">Generated Output</span>
-              <span class="badge" id="smStatusBadge">Ready</span>
+          <div class="grid grid-2" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="card-title"><span>2. Scroll-Stopping Hooks (A/B Test)</span><button type="button" class="btn btn-ghost btn-sm" onclick="copyEl('smHook','Primary hook copied!')">Copy Hook</button></div>
+              <div class="field"><label>Primary Hook (0–3s Spoken + On-Screen)</label><input class="input" id="smHook" /></div>
+              <div class="field"><label>Alternate B-Test Hook</label><input class="input" id="smHookAlt" /></div>
+              <div class="field"><label>Visual Action &amp; B-Roll Direction</label><textarea class="input" id="smVisual" rows="3"></textarea></div>
+              <div class="field"><label>AI Video / B-Roll Prompt (Flow, Kling, HeyGen)</label><textarea class="input" id="smAiPrompt" rows="3" style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px;"></textarea></div>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyEl('smAiPrompt','AI video prompt copied!')">Copy AI Prompt</button>
             </div>
-            <textarea class="input" id="smOutput" rows="16" style="font-size:13.5px;line-height:1.6;" placeholder="Select options 1–5 above and click Generate Content With Gemini. Your original script, hooks, B-roll prompt, or caption will appear right here..."></textarea>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-              <button type="button" class="btn btn-gold btn-sm" onclick="copyAllSocial()">Copy Generated Content</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="genSocialLive()">↻ Regenerate Fresh Variation</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="sendSocialToHub()">Send To Export Hub</button>
+
+            <div class="card">
+              <div class="card-title"><span>3. Full Teleprompter Reel Script</span><button type="button" class="btn btn-gold btn-sm" onclick="copyEl('smScript','Teleprompter script copied!')">Copy Script</button></div>
+              <textarea class="input" id="smScript" rows="12" style="font-size:13px;line-height:1.6;"></textarea>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-title"><span>4. Caption, CTA &amp; Hashtags</span><button type="button" class="btn btn-gold btn-sm" onclick="copyEl('smCaption','Caption copied!')">Copy Caption</button></div>
+              <textarea class="input" id="smCaption" rows="8" style="font-size:13px;line-height:1.55;"></textarea>
+            </div>
+            <div class="card">
+              <div class="card-title"><span>5. Viral Hook Bank &amp; Compliance Check</span></div>
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>On-Screen Caption Rule</strong>
+                <span style="font-size:12px;color:var(--text-2);">Keep hooks under 10 words on screen for Instagram/TikTok since many viewers scroll muted. Pair your opening line with movement or a pattern-interrupt framing.</span>
+              </div>
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>Deliver On The Promise</strong>
+                <span style="font-size:12px;color:var(--text-2);">Never clickbait without answering the hook within 10–15 seconds. Lead with hyper-local numbers (HAR median, MUD tax, payment deltas).</span>
+              </div>
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>Fair Housing &amp; TREC Sign-Off</strong>
+                <span style="font-size:12px;color:var(--text-2);">Describe property features, math, and process — never who "should" live in a neighborhood. Always display <strong>Dean &amp; Co. Realty</strong> clearly.</span>
+              </div>
             </div>
           </div>
         </section>
@@ -1635,7 +1701,6 @@
           <div class="card" id="wlList"></div>
         </section>
 
-
         <!-- 25. CLIENT & LENDER DEAL ROOM -->
         <section class="view" id="view-dealRoom">
           <div class="page-head">
@@ -1718,14 +1783,13 @@
           </div>
         </section>
 
-
-        <!-- 27. CLOUDFLARE R2 CLOUD SYNC & FILE VAULT (10 GB FREE) -->
+        <!-- 27. CLOUDFLARE R2 CLOUD SYNC, FILE VAULT & EMAIL TEST -->
         <section class="view" id="view-cloudR2">
           <div class="page-head">
             <div>
               <div class="eyebrow">Cross-Device Storage &bull; 10 GB Free Tier</div>
               <h1 class="page-title">Cloudflare R2 Cloud Sync</h1>
-              <p class="page-sub">Push &amp; pull your entire Dean &amp; Co. workspace across iPhone and desktop, and upload listing photos or PDFs straight to your R2 bucket via your Worker.</p>
+              <p class="page-sub">Push &amp; pull your entire Dean &amp; Co. workspace across iPhone and desktop, upload files to R2, and test your Gmail Worker endpoint.</p>
             </div>
             <span class="badge" id="r2Badge">Not Configured</span>
           </div>
@@ -1747,7 +1811,7 @@
             <div class="card">
               <div class="card-title"><span>2. Workspace Sync (state.json)</span></div>
               <p style="font-size:12.5px;color:var(--text-2);margin-bottom:12px;line-height:1.5;">
-                <strong>Push</strong> saves all 26 modules (CRM, deals, tasks, mileage, Deal Room, Packet Builder, equity radar, repairs, watchlist) to R2. <strong>Pull</strong> loads the latest cloud copy onto this device.
+                <strong>Push</strong> saves all modules (CRM, email history, deals, tasks, mileage, Deal Room, Packet Builder, equity radar, repairs, watchlist) to R2. <strong>Pull</strong> loads the latest cloud copy onto this device.
               </p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
                 <button type="button" class="btn btn-gold" onclick="r2PushState()">↑ Push To R2</button>
@@ -1757,19 +1821,28 @@
             </div>
           </div>
 
-          <div class="card">
-            <div class="card-title"><span>3. Upload Listing Photo / Contract PDF to R2</span><span class="badge">10 GB Free &bull; $0 Egress</span></div>
-            <div class="grid grid-3">
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-title"><span>3. Upload Listing Photo / Contract PDF to R2</span><span class="badge">10 GB Free &bull; $0 Egress</span></div>
               <div class="field"><label>Select File (PDF, JPG, PNG, MP4)</label><input class="input" type="file" id="r2File" /></div>
               <div class="field"><label>Optional Folder / Key Prefix</label><input class="input" id="r2Prefix" value="deals/" placeholder="deals/ or listings/" /></div>
-              <div class="field" style="justify-content:flex-end;"><button type="button" class="btn btn-gold" onclick="r2UploadFile()">Upload File To R2</button></div>
+              <button type="button" class="btn btn-gold" onclick="r2UploadFile()">Upload File To R2</button>
+              <div id="r2UploadOut" style="margin-top:10px;font-size:12.5px;color:var(--text-2);"></div>
             </div>
-            <div id="r2UploadOut" style="margin-top:10px;font-size:12.5px;color:var(--text-2);"></div>
+
+            <div class="card">
+              <div class="card-title"><span>4. Test Gmail Delivery (POST /email)</span><span class="badge">Worker Email Check</span></div>
+              <div class="field"><label>Test Recipient Email</label><input class="input" type="email" id="r2TestEmailTo" placeholder="your-email@example.com" /></div>
+              <p style="font-size:12px;color:var(--text-2);margin-bottom:12px;line-height:1.45;">
+                Sends a single plain-text test email through <code>POST /email</code> using your saved Worker URL and <code>X-Sync-Pin</code>. Reports success only when the Worker returns <code>success: true</code>.
+              </p>
+              <button type="button" class="btn btn-gold" id="r2TestEmailBtn" onclick="sendTestEmail()">Send Test Email</button>
+              <div id="r2TestEmailOut" style="margin-top:10px;font-size:12.5px;color:var(--text-2);"></div>
+            </div>
           </div>
         </section>
 
-
-        <!-- 28. REAL ESTATE PROCESS REFRESHER (BUYER / SELLER / INVESTOR + WATCH-OUTS) -->
+        <!-- 28. REAL ESTATE PROCESS REFRESHER -->
         <section class="view" id="view-refresher">
           <div class="page-head">
             <div>
@@ -1789,7 +1862,6 @@
             <button type="button" class="btn btn-ghost btn-sm ref-tab" id="rtWatch" onclick="showRefTab('watch')">4. Watch-Outs &amp; Advisor Tips</button>
           </div>
 
-          <!-- BUYER TAB -->
           <div id="ref-buyer" class="ref-pane">
             <div class="card">
               <div class="card-title"><span>Buyer Transaction Lifecycle (Texas)</span><span class="badge">10 Steps</span></div>
@@ -1806,7 +1878,6 @@
             </div>
           </div>
 
-          <!-- SELLER TAB -->
           <div id="ref-seller" class="ref-pane" style="display:none;">
             <div class="card">
               <div class="card-title"><span>Seller Transaction Lifecycle (Texas)</span><span class="badge">9 Steps</span></div>
@@ -1822,7 +1893,6 @@
             </div>
           </div>
 
-          <!-- INVESTOR TAB -->
           <div id="ref-investor" class="ref-pane" style="display:none;">
             <div class="card">
               <div class="card-title"><span>Investor Acquisition Lifecycle</span><span class="badge">6 Phases</span></div>
@@ -1835,7 +1905,6 @@
             </div>
           </div>
 
-          <!-- WATCH-OUTS & ADVISOR TIPS TAB -->
           <div id="ref-watch" class="ref-pane" style="display:none;">
             <div class="grid grid-2">
               <div class="card">
@@ -1891,8 +1960,8 @@
   <nav class="bottom-dock">
     <button type="button" class="dock-btn active" data-view="dashboard" onclick="go('dashboard')"><span>◈</span><span>Home</span></button>
     <button type="button" class="dock-btn" data-view="crm" onclick="go('crm')"><span>◎</span><span>CRM</span></button>
+    <button type="button" class="dock-btn" data-view="emailCenter" onclick="go('emailCenter')"><span>✉</span><span>Mail</span></button>
     <button type="button" class="dock-btn" data-view="pipeline" onclick="go('pipeline')"><span>⬡</span><span>Deals</span></button>
-    <button type="button" class="dock-btn" data-view="math" onclick="go('math')"><span>◇</span><span>Math</span></button>
     <button type="button" class="dock-btn" data-view="exportHub" onclick="go('exportHub')"><span>⟠</span><span>Hub</span></button>
   </nav>
 
@@ -1902,7 +1971,7 @@
     const KEY = 'tiwj_v10_state';
     const MILE_RATE = 0.70;
     const TITLES = {
-      dashboard: 'Dashboard', crm: 'CRM & Leads', pipeline: 'Deals Pipeline', recruit: 'Recruiting & Cap',
+      dashboard: 'Dashboard', crm: 'CRM & Leads', emailCenter: 'Communication Center', pipeline: 'Deals Pipeline', recruit: 'Recruiting & Cap',
       matrix: 'Matrix Comps', math: 'Math & CDA', interview: 'Client Interview', guidance: 'TREC Guidance', refresher: 'Process Refresher',
       scripts: 'Call & Objection Lab', social: 'Social Media Gen', mudPlaybook: 'Rates & MUD Playbook', 'ai-ops': 'AI Ops', campaigns: 'Campaigns', studio: 'Media Studio',
       market: 'Market Data', news: 'News & Alerts', ops: 'Brokerage Ops', concepts: 'Concepts', netSheet: 'Seller Net & Offers', pitiMud: 'PITI + MUD Simulator', repairs: 'Repair Negotiator', openHouse: 'Open House Sign-In', equityRadar: 'Equity & Referral Radar', aiAudit: 'Compliance & AI Audit', watchlist: 'Submarket Watchlist', dealRoom: 'Client Deal Room', launchPacket: 'Listing Launch Packet', exportHub: 'Export & Import Hub', cloudR2: 'Cloudflare R2 Sync'
@@ -1918,12 +1987,6 @@
       'Kitchen island & appliances detail shots', 'Primary suite & bathroom walkthrough',
       'Backyard / covered patio golden-hour clip', '30-sec talking-head hook & CTA ("Tap In With James")'
     ];
-    const SCRIPTS = [
-      { t: 'New Buyer Lead (SMS)', b: 'Hey [Name], this is James Wilson with Dean & Co. Realty! Saw you were looking at homes in the Houston/Richmond area. Are you hoping to move in the next 3–6 months or just browsing?' },
-      { t: 'Open House Follow-Up', b: 'Great meeting you at the open house today! What did you think of the layout? Happy to send you a few similar off-market or coming-soon options if you want.' },
-      { t: 'Sphere Check-In', b: 'Hey [Name], just checking in! If you or anyone in your circle is thinking about buying, selling, or investing in Texas this year, I’m always happy to run numbers — no pressure.' },
-      { t: 'FSBO Intro', b: 'Hi [Name], James Wilson with Dean & Co. Realty. Saw your home listed for sale — love the neighborhood. If I bring a qualified buyer, are you open to working with an agent?' }
-    ];
     const CONCEPTS = [
       { t: 'For Buyers', b: 'Strategy before showings: lock financing, target builder incentives & rate buydowns, and negotiate closing credits so you keep cash in your pocket.' },
       { t: 'For Sellers', b: 'Precision pricing + cinematic marketing: launch clean with comps-backed pricing, high-retention Reels, and structured offer timelines to protect equity.' },
@@ -1934,7 +1997,7 @@
       return {
         leads: [], deals: [], recruits: [], tasks: [], mileage: [], campaigns: [], news: [],
         comps: [], interview: {}, capGoal: 18000, capPaid: 0,
-        repairs: [], openHouse: [], equity: [], watchlist: [],
+        repairs: [], openHouse: [], equity: [], watchlist: [], emailHistory: [],
         compliance: COMP_DEFAULT.map(text => ({ text, done: false })),
         studio: STUDIO_ITEMS.map(text => ({ text, done: false })),
         audit: (typeof AUDIT_DEFAULT !== 'undefined' ? AUDIT_DEFAULT : []).map(text => ({ text, done: false })),
@@ -1952,6 +2015,7 @@
       const saved = localStorage.getItem(KEY);
       if (saved) state = Object.assign(defaultState(), JSON.parse(saved));
     } catch (e) {}
+    if (!Array.isArray(state.emailHistory)) state.emailHistory = [];
 
     function save() {
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
@@ -1962,10 +2026,13 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window.__t);
-      window.__t = setTimeout(() => el.classList.remove('show'), 2400);
+      window.__t = setTimeout(() => el.classList.remove('show'), 2600);
     }
     const fmt = n => '$' + Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 0 });
     const fmt2 = n => '$' + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
 
     // Theme
     function applyTheme(m) {
@@ -1989,6 +2056,7 @@
       document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === id));
       document.getElementById('crumb').textContent = TITLES[id] || id;
       toggleSidebar(false);
+      if (id === 'emailCenter' && typeof renderEmailCenter === 'function') renderEmailCenter();
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
@@ -2038,7 +2106,7 @@
     function delRecruit(i) { state.recruits.splice(i, 1); save(); renderRecruits(); }
     function renderRecruits() {
       document.getElementById('recList').innerHTML = state.recruits.map((r, i) =>
-        `<div class="row-card"><span><strong>${r.name}</strong></span><div style="display:flex;gap:6px;align-items:center;"><span class="badge">${r.status}</span><button class="btn btn-danger btn-sm" onclick="delRecruit(${i})">×</button></div></div>`
+        `<div class="row-card"><span><strong>${esc(r.name)}</strong></span><div style="display:flex;gap:6px;align-items:center;"><span class="badge">${esc(r.status)}</span><button class="btn btn-danger btn-sm" onclick="delRecruit(${i})">×</button></div></div>`
       ).join('');
     }
 
@@ -2048,8 +2116,6 @@
         '1402 Grand Mission Blvd,Sold,385000,2450\n2210 Aliana Way,Sold,412000,2610\n908 Harvest Green Dr,Pending,399000,2520';
       parseComps();
     }
-
-    // Full HAR Matrix .CSV Importer (Status, DOM/CDOM, List/Close Price, SqFt)
     function _csvLine(line) {
       const out = []; let cur = ''; let q = false;
       for (let i = 0; i < line.length; i++) {
@@ -2092,12 +2158,7 @@
           if (dm > 0) { domSum += dm; domN++; }
           if (orp > 0 && pr > 0) { cutBase++; if (pr < orp) cuts++; }
           if (pr > 0) {
-            parsed.push({
-              addr: iAddr >= 0 ? cols[iAddr] : ('Row ' + i),
-              status: st,
-              price: pr,
-              sqft: sq
-            });
+            parsed.push({ addr: iAddr >= 0 ? cols[iAddr] : ('Row ' + i), status: st, price: pr, sqft: sq });
           }
         }
         state.comps = parsed;
@@ -2105,7 +2166,7 @@
         const cutPct = cutBase ? Math.round((cuts / cutBase) * 100) + '%' : '—';
         state.matrixSummary = { file: file.name, nNew, nPend, nClosed, avgDom, cutPct };
         const bar = document.getElementById('mxSummaryBar');
-        if (bar) bar.innerHTML = '<strong>' + file.name + '</strong>: Active/New <strong>' + nNew + '</strong> &bull; Pending <strong>' + nPend + '</strong> &bull; Closed <strong>' + nClosed + '</strong> &bull; Avg DOM <strong>' + avgDom + 'd</strong> &bull; Price Cuts <strong>' + cutPct + '</strong>';
+        if (bar) bar.innerHTML = '<strong>' + esc(file.name) + '</strong>: Active/New <strong>' + nNew + '</strong> &bull; Pending <strong>' + nPend + '</strong> &bull; Closed <strong>' + nClosed + '</strong> &bull; Avg DOM <strong>' + avgDom + 'd</strong> &bull; Price Cuts <strong>' + cutPct + '</strong>';
         save(); renderComps(); toast('Imported ' + parsed.length + ' Matrix comps');
       };
       reader.readAsText(file);
@@ -2123,7 +2184,7 @@
       document.getElementById('mxBody').innerHTML = state.comps.map(c => {
         const psf = c.sqft > 0 ? c.price / c.sqft : 0;
         if (psf > 0) { sum += psf; cnt++; }
-        return `<tr><td>${c.addr}</td><td><span class="badge">${c.status}</span></td><td>${fmt(c.price)}</td><td>${c.sqft.toLocaleString()}</td><td><strong>${fmt2(psf)}</strong></td></tr>`;
+        return `<tr><td>${esc(c.addr)}</td><td><span class="badge">${esc(c.status)}</span></td><td>${fmt(c.price)}</td><td>${c.sqft.toLocaleString()}</td><td><strong>${fmt2(psf)}</strong></td></tr>`;
       }).join('');
       document.getElementById('mxAvg').textContent = cnt ? fmt2(sum / cnt) + ' / SqFt avg' : '$0 / SqFt avg';
     }
@@ -2191,7 +2252,7 @@
     function resetComp() { state.compliance = COMP_DEFAULT.map(text => ({ text, done: false })); save(); renderComp(); }
     function renderComp() {
       document.getElementById('compList').innerHTML = state.compliance.map((c, i) =>
-        `<div class="row-card"><label><input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleComp(${i})" /><span>${c.text}</span></label><span class="badge ${c.done ? 'badge-ok' : ''}">${c.done ? 'Done' : 'Open'}</span></div>`
+        `<div class="row-card"><label><input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleComp(${i})" /><span>${esc(c.text)}</span></label><span class="badge ${c.done ? 'badge-ok' : ''}">${c.done ? 'Done' : 'Open'}</span></div>`
       ).join('');
     }
 
@@ -2217,7 +2278,7 @@
     function delCamp(i) { state.campaigns.splice(i, 1); save(); renderCamps(); }
     function renderCamps() {
       document.getElementById('campList').innerHTML = state.campaigns.map((c, i) =>
-        `<div class="row-card"><span><strong>${c.name}</strong></span><div style="display:flex;gap:6px;align-items:center;"><span class="badge">${c.chan}</span><button class="btn btn-danger btn-sm" onclick="delCamp(${i})">×</button></div></div>`
+        `<div class="row-card"><span><strong>${esc(c.name)}</strong></span><div style="display:flex;gap:6px;align-items:center;"><span class="badge">${esc(c.chan)}</span><button class="btn btn-danger btn-sm" onclick="delCamp(${i})">×</button></div></div>`
       ).join('') || '<div style="font-size:13px;color:var(--text-2);">No campaigns yet.</div>';
     }
     function addNews() {
@@ -2228,13 +2289,13 @@
     function delNews(i) { state.news.splice(i, 1); save(); renderNews(); }
     function renderNews() {
       document.getElementById('newsList').innerHTML = state.news.map((n, i) =>
-        `<div class="row-card"><span>${n.txt}</span><div style="display:flex;gap:6px;align-items:center;"><span class="badge">${n.date}</span><button class="btn btn-danger btn-sm" onclick="delNews(${i})">×</button></div></div>`
+        `<div class="row-card"><span>${esc(n.txt)}</span><div style="display:flex;gap:6px;align-items:center;"><span class="badge">${esc(n.date)}</span><button class="btn btn-danger btn-sm" onclick="delNews(${i})">×</button></div></div>`
       ).join('') || '<div style="font-size:13px;color:var(--text-2);">No alerts posted yet.</div>';
     }
     function toggleStudio(i) { state.studio[i].done = !state.studio[i].done; save(); renderStudio(); }
     function renderStudio() {
       document.getElementById('studioList').innerHTML = state.studio.map((s, i) =>
-        `<div class="row-card"><label><input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleStudio(${i})" /><span>${s.text}</span></label></div>`
+        `<div class="row-card"><label><input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleStudio(${i})" /><span>${esc(s.text)}</span></label></div>`
       ).join('');
     }
     function addTask() {
@@ -2305,6 +2366,7 @@
       try {
         const parsed = JSON.parse(document.getElementById('jsonBox').value);
         state = Object.assign(defaultState(), parsed);
+        if (!Array.isArray(state.emailHistory)) state.emailHistory = [];
         save(); renderAll(); loadIv(); toast('Restored!');
       } catch (e) { toast('Invalid JSON'); }
     }
@@ -2315,34 +2377,35 @@
       document.getElementById('leadsBody').innerHTML = state.leads
         .map((l, i) => ({ l, i }))
         .filter(({ l }) => !q || (l.name + ' ' + l.contact + ' ' + l.note).toLowerCase().includes(q))
-        .map(({ l, i }) => `<tr><td><strong>${l.name}</strong></td><td>${l.contact || '—'}</td><td>${l.type}</td><td><span class="badge ${l.tier === 'Hot' ? 'badge-hot' : ''}">${l.tier}</span></td><td>${l.source || '—'}</td><td style="color:var(--text-2);">${l.note || '—'}</td><td style="text-align:right;"><button class="btn btn-danger btn-sm" onclick="delLead(${i})">×</button></td></tr>`).join('');
+        .map(({ l, i }) => `<tr><td><strong>${esc(l.name)}</strong></td><td>${esc(l.contact || '—')}</td><td>${esc(l.type)}</td><td><span class="badge ${l.tier === 'Hot' ? 'badge-hot' : ''}">${esc(l.tier)}</span></td><td>${esc(l.source || '—')}</td><td style="color:var(--text-2);">${esc(l.note || '—')}</td><td style="text-align:right;white-space:nowrap;"><button type="button" class="btn btn-ghost btn-sm" onclick="composeEmailForLead(${i})" title="Email contact">✉</button> <button type="button" class="btn btn-danger btn-sm" onclick="delLead(${i})">×</button></td></tr>`).join('');
     }
     function renderAll() {
       const vol = state.deals.reduce((s, d) => s + Number(d.price || 0), 0);
       const miles = state.mileage.reduce((s, m) => s + Number(m.miles || 0), 0);
       const hot = state.leads.filter(l => l.tier === 'Hot').length;
+      const sentCount = (state.emailHistory || []).filter(e => e.status === 'Sent').length;
       document.getElementById('kpiVol').textContent = fmt(vol);
       document.getElementById('kpiDeals').textContent = state.deals.length + ' active deal' + (state.deals.length === 1 ? '' : 's');
       document.getElementById('kpiGci').textContent = fmt(vol * 0.03);
       document.getElementById('kpiLeads').textContent = state.leads.length;
       document.getElementById('kpiHot').textContent = hot + ' hot lead' + (hot === 1 ? '' : 's');
-      document.getElementById('kpiMiles').textContent = miles.toFixed(1);
-      document.getElementById('kpiDed').textContent = fmt2(miles * MILE_RATE) + ' est. deduction';
+      document.getElementById('kpiEmails').textContent = sentCount;
+      document.getElementById('kpiMilesMeta').textContent = miles.toFixed(1) + ' mi • ' + fmt2(miles * MILE_RATE) + ' est.';
 
-      document.getElementById('dashTasks').innerHTML = state.tasks.slice(0, 4).map(t => `<div class="row-card"><span>${t.done ? '✓' : '•'} ${t.text}</span></div>`).join('') || 'No tasks yet.';
-      document.getElementById('dashDeals').innerHTML = state.deals.slice(0, 4).map(d => `<div class="row-card"><span>${d.name}</span><span class="badge">${fmt(d.price)}</span></div>`).join('') || 'No deals yet.';
+      document.getElementById('dashTasks').innerHTML = state.tasks.slice(0, 4).map(t => `<div class="row-card"><span>${t.done ? '✓' : '•'} ${esc(t.text)}</span></div>`).join('') || 'No tasks yet.';
+      document.getElementById('dashDeals').innerHTML = state.deals.slice(0, 4).map(d => `<div class="row-card"><span>${esc(d.name)}</span><span class="badge">${fmt(d.price)}</span></div>`).join('') || 'No deals yet.';
 
       renderLeads();
-      document.getElementById('dealsBody').innerHTML = state.deals.map((d, i) => `<tr><td><strong>${d.name}</strong></td><td>${fmt(d.price)}</td><td style="color:var(--gold-light);font-weight:700;">${fmt(d.price * 0.03)}</td><td><span class="badge ${d.stage === 'Closed' ? 'badge-ok' : ''}">${d.stage}</span></td><td>${d.date || '—'}</td><td style="text-align:right;"><button class="btn btn-danger btn-sm" onclick="delDeal(${i})">×</button></td></tr>`).join('');
-      document.getElementById('tasksList').innerHTML = state.tasks.map((t, i) => `<div class="row-card"><label><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${i})" /><span style="${t.done ? 'text-decoration:line-through;opacity:.6;' : ''}">${t.text}</span></label><button class="btn btn-danger btn-sm" onclick="delTask(${i})">×</button></div>`).join('') || '<div style="font-size:13px;color:var(--text-2);">No tasks yet.</div>';
-      document.getElementById('mileList').innerHTML = state.mileage.map((m, i) => `<div class="row-card"><span>${m.date} — ${m.purpose}</span><div style="display:flex;gap:6px;align-items:center;"><span class="badge">${m.miles.toFixed(1)} mi</span><button class="btn btn-danger btn-sm" onclick="delMile(${i})">×</button></div></div>`).join('');
+      document.getElementById('dealsBody').innerHTML = state.deals.map((d, i) => `<tr><td><strong>${esc(d.name)}</strong></td><td>${fmt(d.price)}</td><td style="color:var(--gold-light);font-weight:700;">${fmt(d.price * 0.03)}</td><td><span class="badge ${d.stage === 'Closed' ? 'badge-ok' : ''}">${esc(d.stage)}</span></td><td>${esc(d.date || '—')}</td><td style="text-align:right;"><button class="btn btn-danger btn-sm" onclick="delDeal(${i})">×</button></td></tr>`).join('');
+      document.getElementById('tasksList').innerHTML = state.tasks.map((t, i) => `<div class="row-card"><label><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${i})" /><span style="${t.done ? 'text-decoration:line-through;opacity:.6;' : ''}">${esc(t.text)}</span></label><button class="btn btn-danger btn-sm" onclick="delTask(${i})">×</button></div>`).join('') || '<div style="font-size:13px;color:var(--text-2);">No tasks yet.</div>';
+      document.getElementById('mileList').innerHTML = state.mileage.map((m, i) => `<div class="row-card"><span>${esc(m.date)} — ${esc(m.purpose)}</span><div style="display:flex;gap:6px;align-items:center;"><span class="badge">${m.miles.toFixed(1)} mi</span><button class="btn btn-danger btn-sm" onclick="delMile(${i})">×</button></div></div>`).join('');
       renderCap(); renderRecruits(); renderComps(); renderComp(); renderCamps(); renderNews(); renderStudio();
       if (typeof renderSuite === 'function') renderSuite();
       if (typeof renderDealRoomMilestones === 'function') renderDealRoomMilestones();
       if (typeof renderLaunchPreview === 'function') renderLaunchPreview();
+      if (typeof renderEmailCenter === 'function') renderEmailCenter();
     }
 
-    // Dynamic Call Script, Objection & Social generators initialized below
     document.getElementById('conceptsGrid').innerHTML = CONCEPTS.map((c, i) =>
       `<div class="card"><div class="card-title"><span>${c.t}</span></div><textarea class="input" id="cnc${i}" rows="5" readonly>${c.b}</textarea><button class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="copyEl('cnc${i}','Pitch copied!')">Copy Pitch</button></div>`
     ).join('');
@@ -2416,232 +2479,72 @@
         linkedin: '#TexasRealEstate #HoustonMarket #RealEstateAdvisory #DeanAndCoRealty'
       };
       const hookBank = {
-        insider: {
-          h: `Nobody tells buyers this about ${area} before they tour…`,
-          alt: `The part of buying in ${area} most agents skip over:`
-        },
-        value: {
-          h: `What ${det} actually gets you in ${area} right now:`,
-          alt: `Here’s the real monthly math on ${det} in ${area}.`
-        },
-        question: {
-          h: `Would you buy in ${area} right now — or wait it out?`,
-          alt: `Do you know the true monthly cost of ${area}?`
-        },
-        mistake: {
-          h: `Stop scrolling if you’re buying in ${area} — avoid this mistake.`,
-          alt: `This one oversight costs ${area} buyers hundreds every month.`
-        }
+        insider: { h: `Nobody tells buyers this about ${area} before they tour…`, alt: `The part of buying in ${area} most agents skip over:` },
+        value: { h: `What ${det} actually gets you in ${area} right now:`, alt: `Here’s the real monthly math on ${det} in ${area}.` },
+        question: { h: `Would you buy in ${area} right now — or wait it out?`, alt: `Do you know the true monthly cost of ${area}?` },
+        mistake: { h: `Stop scrolling if you’re buying in ${area} — avoid this mistake.`, alt: `This one oversight costs ${area} buyers hundreds every month.` }
       };
       const hb = hookBank[hStyle] || hookBank.insider;
       const bodyMap = {
         just_listed: {
           v: `[0–3s] Fast walk-in from curb appeal → [3–12s] Bright island kitchen pan → [12–22s] Primary suite & backyard → [22s+] Direct-to-camera CTA.`,
           ai: `Vertical 9:16 cinematic real estate showcase, golden hour suburban luxury home exterior in ${area}, smooth gimbal push-in through modern glass front door to bright open-concept kitchen island, natural warm lighting, photorealistic, crisp 4K.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–15s VALUE / TOUR]
-"We’re right here in ${area} looking at ${det}. Natural light pours into the living space, the kitchen is built for real hosting, and the layout actually flows."
-
-[15–25s NUMBERS / PROOF]
-"Before you fall in love with ANY home out here, I always break down the full monthly payment — principal, interest, taxes, MUD, and HOA — so there are zero surprises."
-
-[25s+ CTA (${len})]
-"Comment 'TOUR' or Tap In With James for the full gallery and payment sheet. Real People. Real Moves. Real Results."`,
-          c: `Just hit the market in ${area}! 🏡
-
-Highlights: ${det}
-Before touring, get the full payment breakdown (including tax/MUD rates & available credits).
-
-Comment "TOUR" or DM me directly for a private showing.
-
-James Wilson | Dean & Co. Realty
-Real People. Real Moves. Real Results.
-
-${tagMap[plat]}`
+          s: `[0–3s HOOK]\n"${hb.h}"\n\n[3–15s VALUE / TOUR]\n"We’re right here in ${area} looking at ${det}. Natural light pours into the living space, the kitchen is built for real hosting, and the layout actually flows."\n\n[15–25s NUMBERS / PROOF]\n"Before you fall in love with ANY home out here, I always break down the full monthly payment — principal, interest, taxes, MUD, and HOA — so there are zero surprises."\n\n[25s+ CTA (${len})]\n"Comment 'TOUR' or Tap In With James for the full gallery and payment sheet. Real People. Real Moves. Real Results."`,
+          c: `Just hit the market in ${area}! 🏡\n\nHighlights: ${det}\nBefore touring, get the full payment breakdown (including tax/MUD rates & available credits).\n\nComment "TOUR" or DM me directly for a private showing.\n\nJames Wilson | Dean & Co. Realty\nReal People. Real Moves. Real Results.\n\n${tagMap[plat]}`
         },
         rate_edu: {
           v: `[0–3s] Direct-to-camera pattern interrupt → [3–15s] Overlay simple 2-1 buydown comparison graphic → [15s+] Walk-and-talk close.`,
           ai: `Vertical 9:16 sleek modern real estate advisor speaking confidently in a luxury dimly lit Houston office, subtle warm gold rim light, floating minimal architectural house outline aesthetic in background, crisp 4K.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–18s BREAKDOWN]
-"Everyone’s staring at the headline mortgage rate while missing the real lever: seller-paid credits. On a home like ${det} in ${area}, negotiating a 2-1 buydown lowers your payment right now without waiting on the Fed."
-
-[18s+ CTA (${len})]
-"DM 'NUMBERS' and I’ll run a side-by-side payment comparison for your budget. Tap In With James."`,
-          c: `Headline rates don’t tell the whole story.
-
-In ${area} (${det}), negotiating seller credits toward a 2-1 buydown can often lower your monthly payment right now far more than waiting on headlines.
-
-DM "NUMBERS" for your custom side-by-side sheet.
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
+          s: `[0–3s HOOK]\n"${hb.h}"\n\n[3–18s BREAKDOWN]\n"Everyone’s staring at the headline mortgage rate while missing the real lever: seller-paid credits. On a home like ${det} in ${area}, negotiating a 2-1 buydown lowers your payment right now without waiting on the Fed."\n\n[18s+ CTA (${len})]\n"DM 'NUMBERS' and I’ll run a side-by-side payment comparison for your budget. Tap In With James."`,
+          c: `Headline rates don’t tell the whole story.\n\nIn ${area} (${det}), negotiating seller credits toward a 2-1 buydown can often lower your monthly payment right now far more than waiting on headlines.\n\nDM "NUMBERS" for your custom side-by-side sheet.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
         },
         mud_edu: {
           v: `[0–3s] Standing by neighborhood entrance/trail → [3–15s] On-screen text: PITI + MUD + HOA → [15s+] Show two equal-price homes with different payments.`,
           ai: `Vertical 9:16 drone-style establishing shot over a master-planned Texas community in ${area} with parks, walking trails, and modern homes, sunny clear sky, smooth forward glide, ultra-realistic 4K.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–18s EXPLAINER]
-"In Texas, MUD stands for Municipal Utility District — it funds water, sewer, drainage, roads, and amenities in newer communities around ${area}. Two homes with the exact same price tag can have totally different monthly payments because of MUD tax."
-
-[18s+ CTA (${len})]
-"Always check the full tax rate before writing an offer. Comment 'MUD' and I’ll send you my Texas payment sheet."`,
-          c: `Why two same-priced homes in ${area} can have completely different monthly payments:
-
-Texas MUD taxes fund infrastructure & amenities — transparent numbers upfront keep you protected at closing.
-
-Comment "MUD" for my buyer payment checklist.
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
+          s: `[0–3s HOOK]\n"${hb.h}"\n\n[3–18s EXPLAINER]\n"In Texas, MUD stands for Municipal Utility District — it funds water, sewer, drainage, roads, and amenities in newer communities around ${area}. Two homes with the exact same price tag can have totally different monthly payments because of MUD tax."\n\n[18s+ CTA (${len})]\n"Always check the full tax rate before writing an offer. Comment 'MUD' and I’ll send you my Texas payment sheet."`,
+          c: `Why two same-priced homes in ${area} can have completely different monthly payments:\n\nTexas MUD taxes fund infrastructure & amenities — transparent numbers upfront keep you protected at closing.\n\nComment "MUD" for my buyer payment checklist.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
         },
         buyer_tip: {
           v: `[0–3s] Finger-count 1-2-3 on camera → [3–20s] Fast jump cuts for each tip with bold yellow/gold captions.`,
           ai: `Vertical 9:16 dynamic lifestyle shot of a sharp Texas realtor walking through a bright modern foyer checking a tablet, cinematic shallow depth of field, warm luxury color grading.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–20s THREE TIPS]
-"One: Never focus only on sticker price — check full PITI, MUD, and HOA. Two: Never trust the seller’s homestead-exempt tax bill as your future payment. Three: Ask about seller credits or a rate buydown before stretching your monthly budget."
-
-[20s+ CTA (${len})]
-"Save this before your next tour, and DM 'BUYER' for my step-by-step checklist."`,
-          c: `Buying in ${area}? Save these 3 rules before signing a contract:
-1. Look at full PITI + MUD + HOA.
-2. Watch out for homestead exemption tax resets.
-3. Negotiate seller credits / buydowns smartly.
-
-DM "BUYER" for my Texas Buyer Checklist.
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
+          s: `[0–3s HOOK]\n"${hb.h}"\n\n[3–20s THREE TIPS]\n"One: Never focus only on sticker price — check full PITI, MUD, and HOA. Two: Never trust the seller’s homestead-exempt tax bill as your future payment. Three: Ask about seller credits or a rate buydown before stretching your monthly budget."\n\n[20s+ CTA (${len})]\n"Save this before your next tour, and DM 'BUYER' for my step-by-step checklist."`,
+          c: `Buying in ${area}? Save these 3 rules before signing a contract:\n1. Look at full PITI + MUD + HOA.\n2. Watch out for homestead exemption tax resets.\n3. Negotiate seller credits / buydowns smartly.\n\nDM "BUYER" for my Texas Buyer Checklist.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
         },
         seller_tip: {
           v: `[0–3s] Show whiteboard/phone comparison: $15K price cut vs. buydown credit → [15s+] Walk-through of staged living room.`,
           ai: `Vertical 9:16 crisp overhead shot of sleek architectural contract documents, brass pen, and house keys on dark marble desk, soft warm luxury lighting, slow push-in.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–18s STRATEGY]
-"Sellers in ${area} — before dropping your price by $10K or $15K, run the math on offering a buyer credit toward a rate buydown. It can lower the buyer’s monthly payment way more than a price cut, while helping protect your final net."
-
-[18s+ CTA (${len})]
-"Thinking about listing? DM 'EQUITY' and I’ll build your Seller Net Sheet."`,
-          c: `Sellers in ${area}: a smart buyer credit often beats a steep price cut.
-
-Plus, prepping your disclosures and signed Texas MUD Notice upfront keeps deals from stalling during option period.
-
-DM "EQUITY" for your custom net sheet.
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
+          s: `[0–3s HOOK]\n"${hb.h}"\n\n[3–18s STRATEGY]\n"Sellers in ${area} — before dropping your price by $10K or $15K, run the math on offering a buyer credit toward a rate buydown. It can lower the buyer’s monthly payment way more than a price cut, while helping protect your final net."\n\n[18s+ CTA (${len})]\n"Thinking about listing? DM 'EQUITY' and I’ll build your Seller Net Sheet."`,
+          c: `Sellers in ${area}: a smart buyer credit often beats a steep price cut.\n\nPlus, prepping your disclosures and signed Texas MUD Notice upfront keeps deals from stalling during option period.\n\nDM "EQUITY" for your custom net sheet.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
         },
         investor_deal: {
           v: `[0–3s] Exterior curb shot → [3–20s] Clean calculator overlay: Rent − PITI − MUD − CapEx.`,
           ai: `Vertical 9:16 modern single-family rental home exterior in Texas suburb, crisp daylight architectural photography aesthetic, subtle smooth camera pan.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–18s UNDERWRITING]
-"When we underwrite rentals in ${area}, we don’t gamble on future refis. We model actual un-exempted total tax rates including MUD, realistic rents, vacancy, and today’s financing — so the deal works on Day 1."
-
-[18s+ CTA (${len})]
-"Want cash-flow sheets sent directly to you? DM 'INVEST' to Tap In With James."`,
-          c: `Investor underwriting rule for ${area} (${det}):
-• Model the REAL un-exempted tax rate (incl. MUD)
-• Underwrite at today’s rate — never rely on a future refi
-• Verify HOA rules & major systems early
-
-DM "INVEST" for deal sheets.
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
+          s: `[0–3s HOOK]\n"${hb.h}"\n\n[3–18s UNDERWRITING]\n"When we underwrite rentals in ${area}, we don’t gamble on future refis. We model actual un-exempted total tax rates including MUD, realistic rents, vacancy, and today’s financing — so the deal works on Day 1."\n\n[18s+ CTA (${len})]\n"Want cash-flow sheets sent directly to you? DM 'INVEST' to Tap In With James."`,
+          c: `Investor underwriting rule for ${area} (${det}):\n• Model the REAL un-exempted tax rate (incl. MUD)\n• Underwrite at today’s rate — never rely on a future refi\n• Verify HOA rules & major systems early\n\nDM "INVEST" for deal sheets.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
         },
         open_house: {
           v: `[0–3s] Door-opening transition shot into foyer → [3–15s] Quick room flashes → [15s+] Smile & invite.`,
           ai: `Vertical 9:16 welcoming front door opening smoothly into a sunlit luxury home foyer in ${area}, smooth gimbal forward tracking shot, 4K.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–15s INVITE]
-"We’re hosting an open house in ${area} showcasing ${det}. Come walk the layout in person, grab a full payment and tax sheet, and get real answers on the market with zero pressure."
-
-[15s+ CTA (${len})]
-"Comment 'OPEN' and I’ll DM you the address and tour times!"`,
-          c: `OPEN HOUSE — ${area}!
-
-${det}
-Come tour in person and grab your full payment/MUD breakdown sheet.
-
-Comment "OPEN" or DM for address & times.
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
+          s: `[0–3s HOOK]\n"${hb.h}"\n\n[3–15s INVITE]\n"We’re hosting an open house in ${area} showcasing ${det}. Come walk the layout in person, grab a full payment and tax sheet, and get real answers on the market with zero pressure."\n\n[15s+ CTA (${len})]\n"Comment 'OPEN' and I’ll DM you the address and tour times!"`,
+          c: `OPEN HOUSE — ${area}!\n\n${det}\nCome tour in person and grab your full payment/MUD breakdown sheet.\n\nComment "OPEN" or DM for address & times.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
         },
         price_compare: {
           v: `[0–3s] Side-by-side split screen text → [3–20s] Quick visual sweep of kitchen, living, yard.`,
           ai: `Vertical 9:16 sleek split-screen showcase of two modern Texas residential homes in ${area}, warm twilight exterior lighting, crisp architectural contrast.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–18s COMPARISON]
-"Comparing neighborhoods around ${area}? Don’t just look at square footage. Compare total tax rate, HOA amenities, commute, and roof/HVAC age — because a slightly lower list price with higher taxes can cost the same every month."
-
-[18s+ CTA (${len})]
-"DM me your target budget and I’ll send a clean side-by-side comparison."`,
-          c: `What does ${det} actually get you in ${area}?
-
-Compare full monthly cost (not just sticker price) before choosing a neighborhood.
-
-DM "COMPARE" with your budget for a tailored breakdown.
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
+          s: `[0–3s HOOK]\n"${hb.h}"\n\n[3–18s COMPARISON]\n"Comparing neighborhoods around ${area}? Don’t just look at square footage. Compare total tax rate, HOA amenities, commute, and roof/HVAC age — because a slightly lower list price with higher taxes can cost the same every month."\n\n[18s+ CTA (${len})]\n"DM me your target budget and I’ll send a clean side-by-side comparison."`,
+          c: `What does ${det} actually get you in ${area}?\n\nCompare full monthly cost (not just sticker price) before choosing a neighborhood.\n\nDM "COMPARE" with your budget for a tailored breakdown.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
         },
         myth_bust: {
           v: `[0–3s] Calm shake-of-head reaction → [3–18s] Crisp myth vs. fact caption pop-up.`,
           ai: `Vertical 9:16 clean editorial studio framing of a confident real estate advisor gesturing naturally against a dark carbon backdrop with subtle warm gold accent light.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–18s MYTH VS FACT]
-"Myth: You need 20% down and perfect timing to buy in ${area}. Fact: Plenty of buyers pair lower down payments with seller credits or buydowns — it comes down to whether the monthly number fits YOUR plan."
-
-[18s+ CTA (${len})]
-"Have a real estate question? Drop it in the comments or Tap In With James."`,
-          c: `MYTH: You need 20% down and perfect headlines to buy in ${area}.
-FACT: Smart financing + negotiated credits can beat waiting on the sidelines.
-
-Drop your biggest homebuying question below!
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
+          s: `[0–3s HOOK]\n"${hb.h}"\n\n[3–18s MYTH VS FACT]\n"Myth: You need 20% down and perfect timing to buy in ${area}. Fact: Plenty of buyers pair lower down payments with seller credits or buydowns — it comes down to whether the monthly number fits YOUR plan."\n\n[18s+ CTA (${len})]\n"Have a real estate question? Drop it in the comments or Tap In With James."`,
+          c: `MYTH: You need 20% down and perfect headlines to buy in ${area}.\nFACT: Smart financing + negotiated credits can beat waiting on the sidelines.\n\nDrop your biggest homebuying question below!\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
         },
         brand_reel: {
           v: `[0–3s] Cinematic Houston skyline/suburb b-roll → [3–18s] Walk-and-talk voiceover → [18s+] Strong closing brand line.`,
           ai: `Vertical 9:16 moody cinematic montage of Houston TX architecture at dusk, warm gold light reflections on glass towers, confident smooth drone drift, luxury editorial look.`,
-          s: `[0–3s HOOK]
-"Real People. Real Property. Real Moves."
-
-[3–18s MESSAGE]
-"Whether you’re buying your first home, moving up in ${area}, or building an investment portfolio, you deserve clear numbers — not hype or pressure. We break down every tax, rate, and contract detail before you sign."
-
-[18s+ CTA (${len})]
-"Tap In With James at Dean & Co. Realty. Real People. Real Moves. Real Results."`,
-          c: `Real People. Real Property. Real Moves.
-
-Clear numbers, sharp negotiation, and Texas-first strategy across ${area} and Greater Houston.
-
-Tap In With James | Dean & Co. Realty
-Real People. Real Moves. Real Results.
-
-${tagMap[plat]}`
+          s: `[0–3s HOOK]\n"Real People. Real Property. Real Moves."\n\n[3–18s MESSAGE]\n"Whether you’re buying your first home, moving up in ${area}, or building an investment portfolio, you deserve clear numbers — not hype or pressure. We break down every tax, rate, and contract detail before you sign."\n\n[18s+ CTA (${len})]\n"Tap In With James at Dean & Co. Realty. Real People. Real Moves. Real Results."`,
+          c: `Real People. Real Property. Real Moves.\n\nClear numbers, sharp negotiation, and Texas-first strategy across ${area} and Greater Houston.\n\nTap In With James | Dean & Co. Realty\nReal People. Real Moves. Real Results.\n\n${tagMap[plat]}`
         }
       };
       const p = bodyMap[t] || bodyMap.just_listed;
@@ -2659,15 +2562,9 @@ ${tagMap[plat]}`
         `PRIMARY HOOK: ${document.getElementById('smHook').value}`,
         `B-TEST HOOK: ${document.getElementById('smHookAlt').value}`,
         `VISUALS: ${document.getElementById('smVisual').value}`,
-        '',
-        'AI VIDEO PROMPT:',
-        document.getElementById('smAiPrompt').value,
-        '',
-        'TELEPROMPTER SCRIPT:',
-        document.getElementById('smScript').value,
-        '',
-        'CAPTION & HASHTAGS:',
-        document.getElementById('smCaption').value
+        '', 'AI VIDEO PROMPT:', document.getElementById('smAiPrompt').value,
+        '', 'TELEPROMPTER SCRIPT:', document.getElementById('smScript').value,
+        '', 'CAPTION & HASHTAGS:', document.getElementById('smCaption').value
       ].join('\n');
       document.getElementById('summaryBox').value = pack;
       go('exportHub');
@@ -2712,7 +2609,6 @@ ${tagMap[plat]}`
     genRebuttal();
     genSocial();
 
-
     function copyMarketBrief() {
       const rate = document.getElementById('mkRate')?.textContent || '7.21%';
       const har = document.getElementById('mkHar')?.textContent || '$312,500';
@@ -2732,7 +2628,6 @@ ${tagMap[plat]}`
       go('exportHub');
       copyEl('summaryBox', 'Market brief copied!');
     }
-
 
     const AUDIT_DEFAULT = [
       'Dean & Co. Realty brokerage name clearly displayed on all ads',
@@ -2842,30 +2737,29 @@ ${tagMap[plat]}`
       const repTot = state.repairs.reduce((s, r) => s + Number(r.cost || 0), 0);
       document.getElementById('repTotalBadge').textContent = fmt(repTot) + ' est. credit';
       document.getElementById('repList').innerHTML = state.repairs.map((r, i) =>
-        `<div class="row-card"><span><strong>${r.item}</strong> &bull; <span class="badge">${r.pri}</span></span><div style="display:flex;gap:6px;align-items:center;"><strong>${fmt(r.cost)}</strong><button class="btn btn-danger btn-sm" onclick="delRepair(${i})">×</button></div></div>`
+        `<div class="row-card"><span><strong>${esc(r.item)}</strong> &bull; <span class="badge">${esc(r.pri)}</span></span><div style="display:flex;gap:6px;align-items:center;"><strong>${fmt(r.cost)}</strong><button class="btn btn-danger btn-sm" onclick="delRepair(${i})">×</button></div></div>`
       ).join('') || '<div style="font-size:13px;color:var(--text-2);">No inspection items logged yet.</div>';
 
       document.getElementById('ohCount').textContent = state.openHouse.length + ' guest' + (state.openHouse.length === 1 ? '' : 's');
       document.getElementById('ohList').innerHTML = state.openHouse.map((o, i) =>
-        `<div class="row-card"><span><strong>${o.name}</strong> (${o.contact || '—'}) &bull; <span class="badge">${o.time}</span> ${o.pre}</span><button class="btn btn-danger btn-sm" onclick="delOh(${i})">×</button></div>`
+        `<div class="row-card"><span><strong>${esc(o.name)}</strong> (${esc(o.contact || '—')}) &bull; <span class="badge">${esc(o.time)}</span> ${esc(o.pre)}</span><button class="btn btn-danger btn-sm" onclick="delOh(${i})">×</button></div>`
       ).join('') || '<div style="font-size:13px;color:var(--text-2);">No guests checked in yet.</div>';
 
       document.getElementById('eqList').innerHTML = state.equity.map((e, i) => {
         const gain = e.now - e.buy;
-        return `<div class="row-card"><span><strong>${e.name}</strong> &bull; Bought ${fmt(e.buy)} → Est. ${fmt(e.now)}</span><div style="display:flex;gap:6px;align-items:center;"><span class="badge ${gain >= 0 ? 'badge-ok' : 'badge-hot'}">${gain >= 0 ? '+' : ''}${fmt(gain)} eq.</span><button class="btn btn-danger btn-sm" onclick="delEq(${i})">×</button></div></div>`;
+        return `<div class="row-card"><span><strong>${esc(e.name)}</strong> &bull; Bought ${fmt(e.buy)} → Est. ${fmt(e.now)}</span><div style="display:flex;gap:6px;align-items:center;"><span class="badge ${gain >= 0 ? 'badge-ok' : 'badge-hot'}">${gain >= 0 ? '+' : ''}${fmt(gain)} eq.</span><button class="btn btn-danger btn-sm" onclick="delEq(${i})">×</button></div></div>`;
       }).join('') || '<div style="font-size:13px;color:var(--text-2);">No past clients logged yet.</div>';
 
       document.getElementById('auditList').innerHTML = state.audit.map((a, i) =>
-        `<div class="row-card"><label><input type="checkbox" ${a.done ? 'checked' : ''} onchange="toggleAudit(${i})" /><span>${a.text}</span></label><span class="badge ${a.done ? 'badge-ok' : ''}">${a.done ? 'Verified' : 'Pending'}</span></div>`
+        `<div class="row-card"><label><input type="checkbox" ${a.done ? 'checked' : ''} onchange="toggleAudit(${i})" /><span>${esc(a.text)}</span></label><span class="badge ${a.done ? 'badge-ok' : ''}">${a.done ? 'Verified' : 'Pending'}</span></div>`
       ).join('');
 
       document.getElementById('wlList').innerHTML = state.watchlist.map((w, i) =>
-        `<div class="row-card"><div><strong>${w.area}</strong> <span class="badge">${w.band || 'All'}</span><div style="font-size:12px;color:var(--text-2);margin-top:2px;">${w.note || ''}</div></div><button class="btn btn-danger btn-sm" onclick="delWatch(${i})">×</button></div>`
+        `<div class="row-card"><div><strong>${esc(w.area)}</strong> <span class="badge">${esc(w.band || 'All')}</span><div style="font-size:12px;color:var(--text-2);margin-top:2px;">${esc(w.note || '')}</div></div><button class="btn btn-danger btn-sm" onclick="delWatch(${i})">×</button></div>`
       ).join('') || '<div style="font-size:13px;color:var(--text-2);">No submarkets pinned yet.</div>';
     }
 
     calcNetSheet(); calcPiti(); renderSuite();
-
 
     // ===== CLIENT & LENDER DEAL ROOM =====
     const DR_MILES_DEFAULT = [
@@ -2926,7 +2820,7 @@ ${tagMap[plat]}`
       const wrap = document.getElementById('drMilestones');
       if (wrap) {
         wrap.innerHTML = list.map((m, i) =>
-          `<div class="row-card"><label><input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleDrMilestone(${i})" /><span style="${m.done ? 'text-decoration:line-through;opacity:.65;' : ''}">${m.text}</span></label><span class="badge ${m.done ? 'badge-ok' : ''}">${m.done ? 'Done' : 'Open'}</span></div>`
+          `<div class="row-card"><label><input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleDrMilestone(${i})" /><span style="${m.done ? 'text-decoration:line-through;opacity:.65;' : ''}">${esc(m.text)}</span></label><span class="badge ${m.done ? 'badge-ok' : ''}">${m.done ? 'Done' : 'Open'}</span></div>`
         ).join('');
       }
     }
@@ -2940,19 +2834,15 @@ ${tagMap[plat]}`
         `Client: ${dr.client || '—'} | Price: ${dr.price ? fmt(dr.price) : '—'}`,
         `Lender: ${dr.lender || '—'}`,
         `Title / TC: ${dr.title || '—'}`,
-        '',
-        'KEY DATES:',
+        '', 'KEY DATES:',
         `• Executed: ${dr.exec || '—'}`,
         `• Option Ends: ${dr.opt || '—'}`,
         `• Financing Deadline: ${dr.fin || '—'}`,
         `• Target Closing: ${dr.close || '—'}`,
-        '',
-        `UPDATE: ${dr.note || 'On track.'}`,
-        '',
-        'MILESTONES:',
+        '', `UPDATE: ${dr.note || 'On track.'}`,
+        '', 'MILESTONES:',
         ...dr.milestones.map(m => `${m.done ? '[x]' : '[ ]'} ${m.text}`),
-        '',
-        'James Wilson | Dean & Co. Realty — Real People. Real Moves. Real Results.'
+        '', 'James Wilson | Dean & Co. Realty — Real People. Real Moves. Real Results.'
       ];
       document.getElementById('summaryBox').value = lines.join('\n');
       go('exportHub');
@@ -2975,20 +2865,11 @@ ${tagMap[plat]}`
         'DEAN & CO. REALTY — LISTING & SHOWING PACKET',
         'Real People. Real Moves. Real Results. | Tap In With James',
         '============================================',
-        `PROPERTY: ${addr}`,
-        `LIST PRICE: ${price}`,
-        `SPECS: ${specs}`,
-        `TAX / MUD: ${tax}`,
-        `HOA: ${hoa}`,
-        `FINANCING INCENTIVE: ${credit}`,
-        '',
-        'KEY UPGRADES & HIGHLIGHTS:',
-        upgrades,
-        '',
-        'SHOWING INSTRUCTIONS:',
-        showing,
-        '',
-        'NOTE: Verify current MUD Notice & un-exempted tax rate prior to offer.',
+        `PROPERTY: ${addr}`, `LIST PRICE: ${price}`, `SPECS: ${specs}`,
+        `TAX / MUD: ${tax}`, `HOA: ${hoa}`, `FINANCING INCENTIVE: ${credit}`,
+        '', 'KEY UPGRADES & HIGHLIGHTS:', upgrades,
+        '', 'SHOWING INSTRUCTIONS:', showing,
+        '', 'NOTE: Verify current MUD Notice & un-exempted tax rate prior to offer.',
         'Contact: James Wilson | Licensed Texas Real Estate Agent | Dean & Co. Realty'
       ].join('\n');
       const el = document.getElementById('lpPreview');
@@ -3004,7 +2885,6 @@ ${tagMap[plat]}`
 
     loadDealRoomUI();
     renderLaunchPreview();
-
 
     // ===== CLOUDFLARE R2 CLOUD SYNC & FILE UPLOAD =====
     const R2_CFG_KEY = 'tiwj_r2_cfg_v1';
@@ -3041,7 +2921,6 @@ ${tagMap[plat]}`
         }
         const cfg = getR2Cfg();
         localStorage.setItem(R2_CFG_KEY, JSON.stringify({ ...cfg, url, pin }));
-        // Verify it actually saved (Safari Private Browsing blocks/wipes localStorage)
         const check = localStorage.getItem(R2_CFG_KEY);
         if (!check || !check.includes(url)) {
           alert('Storage is blocked on this browser tab (e.g., Safari Private Browsing). Open this site in a regular non-private tab to save.');
@@ -3049,6 +2928,7 @@ ${tagMap[plat]}`
           return;
         }
         r2UpdateBadge('Configured', true);
+        if (typeof renderEmailCenter === 'function') renderEmailCenter();
         if (typeof toast === 'function') toast('R2 connection saved locally!');
       } catch (err) {
         alert('Could not save (likely Safari Private Browsing blocking localStorage): ' + (err && err.message ? err.message : err));
@@ -3109,6 +2989,7 @@ ${tagMap[plat]}`
         if (!res.ok) return toast('Pull failed (HTTP ' + res.status + ')');
         const data = await res.json();
         state = Object.assign(defaultState(), data);
+        if (!Array.isArray(state.emailHistory)) state.emailHistory = [];
         save();
         renderAll();
         if (typeof loadIv === 'function') loadIv();
@@ -3142,7 +3023,7 @@ ${tagMap[plat]}`
           body: file
         });
         if (!res.ok) { out.textContent = 'Upload failed (HTTP ' + res.status + ').'; return; }
-        out.innerHTML = `<div class="row-card"><span><strong>Uploaded:</strong> ${decodeURIComponent(key)}</span><span class="badge badge-ok">Saved in R2</span></div>`;
+        out.innerHTML = `<div class="row-card"><span><strong>Uploaded:</strong> ${esc(decodeURIComponent(key))}</span><span class="badge badge-ok">Saved in R2</span></div>`;
         input.value = '';
         toast('File uploaded to R2!');
       } catch (e) {
@@ -3152,11 +3033,9 @@ ${tagMap[plat]}`
 
     loadR2UI();
 
-
     window.addEventListener('error', function(ev) {
       if (ev && ev.message) console.warn('DeanCo UI notice:', ev.message);
     });
-
 
     window.go = go;
     window.toggleSidebar = toggleSidebar;
@@ -3169,256 +3048,642 @@ ${tagMap[plat]}`
     window.copyRepairs = copyRepairs;
     window.copyDealRoom = copyDealRoom;
     window.copyLaunchPacket = copyLaunchPacket;
-
   </script>
 
-<script id="DEANCO_DELEGATED_V109">
-// Safe navigation listener only (never blocks native onclick buttons like Save Connection)
-document.addEventListener('click', function(e) {
-  const nav = e.target.closest('[data-view]');
-  if (nav && typeof window.go === 'function') {
-    const dv = nav.getAttribute('data-view');
-    if (dv) { e.preventDefault(); window.go(dv); }
-  }
-}, false);
-</script>
-
-
-<script id="TIWJ_GEMINI_LIVE_V109">
-(function() {
-  const R2_CFG_KEY = 'tiwj_r2_cfg_v1';
-  const GEMINI_MODEL_STORE = 'tiwj_gemini_model';
-
-  const SYS_REALTOR = 'You are a veteran Texas real estate broker advising James Wilson (Tap In With James, sponsored by Dean & Co. Realty, Greater Houston / Richmond, TX). Slogan: "Real People. Real Moves. Real Results." Give concise, practical, TREC- and Fair Housing-compliant advice. Always remind to verify current Texas MUD Notices before contract execution, model un-exempted tax resets, and compare seller-paid 2-1 rate buydowns against price cuts. Never give legal advice.';
-  const SYS_SOCIAL = 'Write original, scroll-stopping short-form video scripts for James Wilson — Tap In With James (Real People. Real Moves. Real Results.), sponsored by Dean & Co. Realty in Greater Houston / Richmond, TX. Keep on-screen hooks under 10 words, structure as Hook -> Concrete Numbers/Value -> CTA, stay Fair Housing-compliant (describe property features and math, never who should live there), and include Dean & Co. Realty in the caption sign-off.';
-
-  function getWorkerCfg() {
-    try { return JSON.parse(localStorage.getItem(R2_CFG_KEY) || '{}'); } catch (e) { return {}; }
-  }
-
-  async function askGemini(prompt, systemInstruction, modelOverride) {
-    const cfg = getWorkerCfg();
-    if (!cfg.url || !cfg.pin) {
-      if (typeof go === 'function') go('cloudR2');
-      throw new Error('Save your Cloudflare Worker URL & PIN in Cloudflare R2 Sync first.');
+  <script id="DEANCO_DELEGATED_V109">
+  document.addEventListener('click', function(e) {
+    const nav = e.target.closest('[data-view]');
+    if (nav && typeof window.go === 'function') {
+      const dv = nav.getAttribute('data-view');
+      if (dv) { e.preventDefault(); window.go(dv); }
     }
-    const model = modelOverride || localStorage.getItem(GEMINI_MODEL_STORE) || 'gemini-4-hydrogen';
-    const endpoint = cfg.url.replace(/\/+$/, '') + '/ai';
+  }, false);
+  </script>
 
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Sync-Pin': cfg.pin
-      },
-      body: JSON.stringify({ prompt, systemInstruction, model })
-    });
+  <script id="TIWJ_GEMINI_LIVE_V109">
+  (function() {
+    const R2_CFG_KEY = 'tiwj_r2_cfg_v1';
+    const GEMINI_MODEL_STORE = 'tiwj_gemini_model';
 
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error('Worker AI HTTP ' + res.status + ': ' + errText.slice(0, 140));
+    const SYS_REALTOR = 'You are a veteran Texas real estate broker advising James Wilson (Tap In With James, sponsored by Dean & Co. Realty, Greater Houston / Richmond, TX). Slogan: "Real People. Real Moves. Real Results." Give concise, practical, TREC- and Fair Housing-compliant advice. Always remind to verify current Texas MUD Notices before contract execution, model un-exempted tax resets, and compare seller-paid 2-1 rate buydowns against price cuts. Never give legal advice.';
+    const SYS_SOCIAL = 'Write original, scroll-stopping short-form video scripts for James Wilson — Tap In With James (Real People. Real Moves. Real Results.), sponsored by Dean & Co. Realty in Greater Houston / Richmond, TX. Keep on-screen hooks under 10 words, structure as Hook -> Concrete Numbers/Value -> CTA, stay Fair Housing-compliant (describe property features and math, never who should live there), and include Dean & Co. Realty in the caption sign-off.';
+
+    function getWorkerCfg() {
+      try { return JSON.parse(localStorage.getItem(R2_CFG_KEY) || '{}'); } catch (e) { return {}; }
     }
-    const data = await res.json();
-    const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-    return text || 'No response returned.';
-  }
-  window.askGemini = askGemini;
 
-  window.genAiDraftLive = async function() {
-    const out = document.getElementById('aiOut');
-    const type = document.getElementById('aiType')?.value || 'followup';
-    const topic = (document.getElementById('aiTopic')?.value || '').trim() || 'Greater Houston real estate';
-    if (out) out.value = 'Thinking with Gemini via Cloudflare Worker...';
-    try {
-      const txt = await askGemini('Draft Type: ' + type + '\nTopic / Context: ' + topic + '\nWrite a crisp, original, ready-to-send response.', SYS_REALTOR);
-      if (out) out.value = txt;
-      if (typeof toast === 'function') toast('Live Gemini draft ready!');
-    } catch (e) {
-      if (typeof genAiDraft === 'function') genAiDraft();
-      if (typeof toast === 'function') toast(e.message + ' (loaded offline draft)');
+    async function askGemini(prompt, systemInstruction, modelOverride) {
+      const cfg = getWorkerCfg();
+      if (!cfg.url || !cfg.pin) {
+        if (typeof go === 'function') go('cloudR2');
+        throw new Error('Save your Cloudflare Worker URL & PIN in Cloudflare R2 Sync first.');
+      }
+      const model = modelOverride || localStorage.getItem(GEMINI_MODEL_STORE) || 'gemini-4-hydrogen';
+      const endpoint = cfg.url.replace(/\/+$/, '') + '/ai';
+
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Sync-Pin': cfg.pin },
+        body: JSON.stringify({ prompt, systemInstruction, model })
+      });
+
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error('Worker AI HTTP ' + res.status + ': ' + errText.slice(0, 140));
+      }
+      const data = await res.json();
+      const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+      return text || 'No response returned.';
     }
-  };
+    window.askGemini = askGemini;
 
-  window.genCallScriptLive = async function() {
-    const out = document.getElementById('csOutput');
-    const sit = document.getElementById('csSituation')?.value || 'buyer_new';
-    const name = (document.getElementById('csLead')?.value || 'there').trim();
-    const area = (document.getElementById('csArea')?.value || 'Richmond / Houston, TX').trim();
-    const tone = document.getElementById('csTone')?.value || 'consultative';
-    if (out) out.value = 'Writing custom call script with Gemini...';
-    try {
-      const prompt = 'Write a natural, spoken-word real estate phone script for James Wilson (Tap In With James, Dean & Co. Realty).\nSituation: ' + sit + '\nLead Name: ' + name + '\nArea: ' + area + '\nTone: ' + tone + '\nKeep it under 150 words with a clear booking CTA.';
-      const txt = await askGemini(prompt, SYS_REALTOR);
-      if (out) out.value = txt;
-      if (typeof toast === 'function') toast('Custom Gemini call script ready!');
-    } catch (e) {
-      if (typeof genCallScript === 'function') genCallScript();
-      if (typeof toast === 'function') toast(e.message + ' (loaded template)');
-    }
-  };
-
-  window.genRebuttalLive = async function() {
-    const out = document.getElementById('objOutput');
-    const sel = document.getElementById('objSelect');
-    const objText = sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : 'Objection';
-    if (out) out.value = 'Writing custom rebuttal with Gemini...';
-    try {
-      const prompt = 'Write a sharp, empathetic 4-step objection rebuttal (Listen, Acknowledge, Clarify, Reframe) for this client objection: ' + objText + '. Keep it spoken-word friendly and under 100 words.';
-      const txt = await askGemini(prompt, SYS_REALTOR);
-      if (out) out.value = txt;
-      if (typeof toast === 'function') toast('Custom Gemini rebuttal ready!');
-    } catch (e) {
-      if (typeof genRebuttal === 'function') genRebuttal();
-      if (typeof toast === 'function') toast(e.message + ' (loaded template)');
-    }
-  };
-
-  window.updateSmModeHint = function() {
-    const mode = document.getElementById('smGenMode')?.value || '1';
-    const hints = {
-      '1': 'Generates 3 A/B-testable spoken + on-screen hooks under 10 words.',
-      '2': 'Generates a full teleprompter-ready Reel script with timestamps.',
-      '3': 'Generates a shot-by-shot B-roll list plus a ready-to-paste AI video prompt.',
-      '4': 'Generates a Fair Housing–compliant caption, CTA, and hashtags.',
-      '5': 'Generates the complete shoot pack combining 1, 2, 3, and 4.'
-    };
-    const el = document.getElementById('smModeHint');
-    if (el) el.textContent = hints[mode] || '';
-  };
-
-  window.clearSocialOut = function() {
-    const out = document.getElementById('smOutput');
-    if (out) out.value = '';
-    const b = document.getElementById('smStatusBadge');
-    if (b) { b.textContent = 'Ready'; b.className = 'badge'; }
-  };
-
-  window.copyAllSocial = async function() {
-    const out = document.getElementById('smOutput');
-    const val = (out && out.value || '').trim();
-    if (!val) { if (typeof toast === 'function') toast('Generate content first'); return; }
-    try { await navigator.clipboard.writeText(val); } catch (e) { out.select(); document.execCommand('copy'); }
-    if (typeof toast === 'function') toast('Content copied!');
-  };
-
-  window.sendSocialToHub = function() {
-    const val = (document.getElementById('smOutput')?.value || '').trim();
-    if (!val) { if (typeof toast === 'function') toast('Generate content first'); return; }
-    const box = document.getElementById('summaryBox');
-    if (box) box.value = val;
-    if (typeof go === 'function') go('exportHub');
-  };
-
-  window.genSocialLive = async function() {
-    const mode = document.getElementById('smGenMode')?.value || '1';
-    const pillar = document.getElementById('smType')?.value || 'just_listed';
-    const plat = document.getElementById('smPlat')?.value || 'instagram';
-    const hookStyle = document.getElementById('smHookStyle')?.value || 'insider';
-    const len = document.getElementById('smLen')?.value || '30s';
-    const area = (document.getElementById('smArea')?.value || 'Richmond, TX').trim();
-    const detail = (document.getElementById('smDetail')?.value || '4 bed • $395,000').trim();
-    const notes = (document.getElementById('smNotes')?.value || '').trim();
-
-    const out = document.getElementById('smOutput');
-    const badge = document.getElementById('smStatusBadge');
-    const title = document.getElementById('smOutputTitle');
-
-    const modeLabels = {
-      '1': '1. Scroll-Stopping Hooks (A/B Test)',
-      '2': '2. Full Teleprompter Reel Script',
-      '3': '3. Visual B-Roll Direction & AI Video Prompt',
-      '4': '4. Caption, CTA & Hashtags',
-      '5': '5. Full All-in-One Shoot Pack'
-    };
-    const modeInstructions = {
-      '1': 'Generate 3 completely original, scroll-stopping hooks (A, B, and C) for A/B testing. Keep each on-screen text hook under 10 words, plus a crisp spoken opening line for each.',
-      '2': 'Generate a full, natural, teleprompter-ready spoken Reel script paced for ' + len + ' with clear timestamp cues ([0-3s], [3-15s], [15-25s], [CTA]).',
-      '3': 'Generate: (A) a shot-by-shot visual action & B-roll checklist for filming on iPhone, and (B) a detailed cinematic AI video prompt (for Google Flow / Kling / Runway) in vertical 9:16.',
-      '4': 'Generate a ready-to-post caption for ' + plat + ' with a clean hook line, concise value bullets, clear CTA, Dean & Co. Realty sign-off ("Real People. Real Moves. Real Results."), and 5-8 targeted hashtags.',
-      '5': 'Generate a complete all-in-one shoot pack with clearly labeled sections: HOOKS (A/B TEST), FULL TELEPROMPTER SCRIPT (' + len + '), VISUAL B-ROLL & AI VIDEO PROMPT, and CAPTION, CTA & HASHTAGS.'
+    window.genAiDraftLive = async function() {
+      const out = document.getElementById('aiOut');
+      const type = document.getElementById('aiType')?.value || 'followup';
+      const topic = (document.getElementById('aiTopic')?.value || '').trim() || 'Greater Houston real estate';
+      if (out) out.value = 'Thinking with Gemini via Cloudflare Worker...';
+      try {
+        const txt = await askGemini('Draft Type: ' + type + '\nTopic / Context: ' + topic + '\nWrite a crisp, original, ready-to-send response.', SYS_REALTOR);
+        if (out) out.value = txt;
+        if (typeof toast === 'function') toast('Live Gemini draft ready!');
+      } catch (e) {
+        if (typeof genAiDraft === 'function') genAiDraft();
+        if (typeof toast === 'function') toast(e.message + ' (loaded offline draft)');
+      }
     };
 
-    if (title) title.textContent = modeLabels[mode] || 'Generated Output';
-    if (badge) { badge.textContent = 'Generating...'; badge.className = 'badge'; }
-    if (out) out.value = 'Generating ' + (modeLabels[mode] || 'content') + ' with Gemini via Cloudflare Worker...';
+    window.genCallScriptLive = async function() {
+      const out = document.getElementById('csOutput');
+      const sit = document.getElementById('csSituation')?.value || 'buyer_new';
+      const name = (document.getElementById('csLead')?.value || 'there').trim();
+      const area = (document.getElementById('csArea')?.value || 'Richmond / Houston, TX').trim();
+      const tone = document.getElementById('csTone')?.value || 'consultative';
+      if (out) out.value = 'Writing custom call script with Gemini...';
+      try {
+        const prompt = 'Write a natural, spoken-word real estate phone script for James Wilson (Tap In With James, Dean & Co. Realty).\nSituation: ' + sit + '\nLead Name: ' + name + '\nArea: ' + area + '\nTone: ' + tone + '\nKeep it under 150 words with a clear booking CTA.';
+        const txt = await askGemini(prompt, SYS_REALTOR);
+        if (out) out.value = txt;
+        if (typeof toast === 'function') toast('Custom Gemini call script ready!');
+      } catch (e) {
+        if (typeof genCallScript === 'function') genCallScript();
+        if (typeof toast === 'function') toast(e.message + ' (loaded template)');
+      }
+    };
 
-    try {
-      const prompt = 'Mode: ' + (modeLabels[mode] || '') +
-        '\nTask: ' + (modeInstructions[mode] || '') +
-        '\nContent Pillar: ' + pillar +
-        '\nPlatform: ' + plat +
-        '\nHook Style: ' + hookStyle +
-        '\nTarget Length: ' + len +
-        '\nArea / Neighborhood: ' + area +
-        '\nKey Details / Price / Numbers: ' + detail +
-        (notes ? ('\nAdditional Direction: ' + notes) : '');
+    window.genRebuttalLive = async function() {
+      const out = document.getElementById('objOutput');
+      const sel = document.getElementById('objSelect');
+      const objText = sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : 'Objection';
+      if (out) out.value = 'Writing custom rebuttal with Gemini...';
+      try {
+        const prompt = 'Write a sharp, empathetic 4-step objection rebuttal (Listen, Acknowledge, Clarify, Reframe) for this client objection: ' + objText + '. Keep it spoken-word friendly and under 100 words.';
+        const txt = await askGemini(prompt, SYS_REALTOR);
+        if (out) out.value = txt;
+        if (typeof toast === 'function') toast('Custom Gemini rebuttal ready!');
+      } catch (e) {
+        if (typeof genRebuttal === 'function') genRebuttal();
+        if (typeof toast === 'function') toast(e.message + ' (loaded template)');
+      }
+    };
 
-      const txt = await askGemini(prompt, SYS_SOCIAL);
-      if (out) out.value = txt;
-      if (badge) { badge.textContent = 'Generated'; badge.className = 'badge badge-ok'; }
-      if (typeof toast === 'function') toast('Original Gemini content ready!');
-    } catch (e) {
-      if (out) out.value = 'Error generating content: ' + e.message + '\n\nCheck that your Cloudflare Worker URL and Sync PIN are saved in Cloudflare R2 Sync, and that GEMINI_API_KEY is set as a Secret in your Worker.';
-      if (badge) { badge.textContent = 'Error'; badge.className = 'badge badge-hot'; }
-      if (typeof toast === 'function') toast(e.message);
+    window.genSocialLive = async function() {
+      const pillar = document.getElementById('smType')?.value || 'just_listed';
+      const plat = document.getElementById('smPlat')?.value || 'instagram';
+      const hookStyle = document.getElementById('smHookStyle')?.value || 'insider';
+      const len = document.getElementById('smLen')?.value || '30s';
+      const area = (document.getElementById('smArea')?.value || 'Richmond, TX').trim();
+      const detail = (document.getElementById('smDetail')?.value || '4 bed • $395,000').trim();
+      const scriptEl = document.getElementById('smScript');
+      if (scriptEl) scriptEl.value = 'Generating original Reel pack with Gemini...';
+      try {
+        const prompt = 'Create an original ' + len + ' ' + plat + ' content pack for pillar "' + pillar + '", hook style "' + hookStyle + '", area "' + area + '", details "' + detail + '".\nFormat strictly with these exact headers on their own lines:\nHOOK:\nALT_HOOK:\nVISUALS:\nAI_PROMPT:\nSCRIPT:\nCAPTION:';
+        const txt = await askGemini(prompt, SYS_SOCIAL);
+        const grab = (label, nextLabels) => {
+          const re = new RegExp(label + ':\\s*([\\s\\S]*?)(?=(?:' + nextLabels.join('|') + '):|$)', 'i');
+          const m = txt.match(re);
+          return m ? m[1].trim() : '';
+        };
+        const hk = grab('HOOK', ['ALT_HOOK','VISUALS','AI_PROMPT','SCRIPT','CAPTION']);
+        const alt = grab('ALT_HOOK', ['VISUALS','AI_PROMPT','SCRIPT','CAPTION']);
+        const vis = grab('VISUALS', ['AI_PROMPT','SCRIPT','CAPTION']);
+        const aip = grab('AI_PROMPT', ['SCRIPT','CAPTION']);
+        const scr = grab('SCRIPT', ['CAPTION']);
+        const cap = grab('CAPTION', ['END_OF_OUTPUT']);
+        if (hk && document.getElementById('smHook')) document.getElementById('smHook').value = hk;
+        if (alt && document.getElementById('smHookAlt')) document.getElementById('smHookAlt').value = alt;
+        if (vis && document.getElementById('smVisual')) document.getElementById('smVisual').value = vis;
+        if (aip && document.getElementById('smAiPrompt')) document.getElementById('smAiPrompt').value = aip;
+        if (scr && document.getElementById('smScript')) document.getElementById('smScript').value = scr;
+        else if (scriptEl) scriptEl.value = txt;
+        if (cap && document.getElementById('smCaption')) document.getElementById('smCaption').value = cap;
+        if (typeof toast === 'function') toast('Original Gemini Reel pack ready!');
+      } catch (e) {
+        if (typeof genSocial === 'function') genSocial();
+        if (typeof toast === 'function') toast(e.message + ' (loaded template)');
+      }
+    };
+  })();
+  </script>
+
+  <!-- GMAIL COMMUNICATION CENTER MODULE (POST /email) -->
+  <script id="TIWJ_EMAIL_CENTER_V1">
+  (function() {
+    const R2_CFG_KEY = 'tiwj_r2_cfg_v1';
+    let emailSending = false;
+    let pendingPayload = null;
+
+    const EMAIL_SIGNATURES = {
+      full: [
+        '',
+        '--',
+        'James Wilson',
+        'Licensed Texas Real Estate Agent | Dean & Co. Realty',
+        'Tap In With James — Real People. Real Moves. Real Results.',
+        'Greater Houston & Richmond, TX'
+      ].join('\n'),
+      compact: '\n\n— James Wilson | Dean & Co. Realty (Tap In With James)',
+      none: ''
+    };
+
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function extractEmail(str) {
+      const m = String(str || '').match(/[^\s,;<>()]+@[^\s,;<>()]+\.[^\s,;<>()]{2,}/);
+      return m ? m[0] : '';
     }
-  };
-})();
-</script>
 
-
-<script id="TIWJ_R2_FORCE_FIX_V8">
-(function() {
-  const KEY = 'tiwj_r2_cfg_v1';
-  function getCfg() {
-    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
-  }
-  function setBadge(text, ok) {
-    const b = document.getElementById('r2Badge');
-    if (b) {
-      b.textContent = text;
-      b.className = 'badge' + (ok ? ' badge-ok' : '');
+    function getWorkerCfg() {
+      try { return JSON.parse(localStorage.getItem(R2_CFG_KEY) || '{}'); } catch (e) { return {}; }
     }
-  }
-  window.r2SaveConfig = function() {
-    try {
+
+    function setBanner(kind, text) {
+      const el = document.getElementById('emStatusBanner');
+      if (!el) return;
+      el.style.display = 'block';
+      if (kind === 'ok') {
+        el.style.background = 'var(--success-soft)';
+        el.style.border = '1px solid rgba(52,211,153,0.4)';
+        el.style.color = 'var(--success)';
+      } else if (kind === 'err') {
+        el.style.background = 'var(--danger-soft)';
+        el.style.border = '1px solid rgba(229,72,77,0.45)';
+        el.style.color = 'var(--danger)';
+      } else {
+        el.style.background = 'var(--gold-soft)';
+        el.style.border = '1px solid var(--border-strong)';
+        el.style.color = 'var(--gold-light)';
+      }
+      el.textContent = text;
+    }
+
+    function hideBanner() {
+      const el = document.getElementById('emStatusBanner');
+      if (el) el.style.display = 'none';
+    }
+
+    function getSelectedLead() {
+      const sel = document.getElementById('emCrmSelect');
+      if (!sel || sel.value === '') return null;
+      const idx = Number(sel.value);
+      return Number.isInteger(idx) && state.leads[idx] ? { lead: state.leads[idx], idx } : null;
+    }
+
+    function buildFinalMessage(rawBody) {
+      const sigKey = document.getElementById('emSignature')?.value || 'full';
+      const sig = EMAIL_SIGNATURES[sigKey] || '';
+      const trimmed = String(rawBody || '').trim();
+      if (!sig) return trimmed;
+      if (trimmed.includes('Dean & Co. Realty') && trimmed.includes('James Wilson')) return trimmed;
+      return trimmed + sig;
+    }
+
+    function getTemplates(firstName) {
+      const n = firstName || 'there';
+      const dr = state.dealRoom || {};
+      return {
+        followup_new: {
+          subject: 'Checking in on your Houston / Richmond home search',
+          body: `Hi ${n},\n\nGreat connecting with you! I wanted to check in and see where you are in your home search around the Greater Houston / Richmond area.\n\nWhenever you're ready, I'm happy to send a tailored list of homes along with full monthly payment breakdowns (including county, school, MUD tax, and HOA) plus any available seller credits or 2-1 rate buydowns.\n\nAre you free for a quick 10-minute call this week to map out your next move?`
+        },
+        followup_oh: {
+          subject: 'Great meeting you at the open house!',
+          body: `Hi ${n},\n\nThank you for stopping by the open house! I really enjoyed chatting with you.\n\nWhat stood out most to you about the home? If you'd like to compare similar options—or run the real monthly payment numbers with tax/MUD transparency—just reply to this email and I'll put together a custom shortlist for you.`
+        },
+        prop_rec: {
+          subject: 'Property recommendations tailored to your criteria',
+          body: `Hi ${n},\n\nI pulled a few standout properties that match what you're looking for:\n\n1. [Property Address] — [Price] | [Beds/Baths/SqFt] | Est. Tax/MUD: [Rate]\n2. [Property Address] — [Price] | [Beds/Baths/SqFt] | Est. Tax/MUD: [Rate]\n3. [Property Address] — [Price] | [Beds/Baths/SqFt] | Est. Tax/MUD: [Rate]\n\nBefore we tour, I can send full PITI + MUD payment sheets for any of these. Let me know which ones catch your eye and what day works best for a private showing!`
+        },
+        showing_confirm: {
+          subject: 'Showing confirmation — looking forward to our tour',
+          body: `Hi ${n},\n\nThis is to confirm our upcoming private showing:\n\n• Property: [Property Address]\n• Date: [Day, Month Date]\n• Time: [Time] CST\n• Meeting Point: Front driveway\n\nPlease bring a quick list of any questions about the layout, upgrades, or neighborhood. If your schedule shifts at all, just reply here so I can update ShowingTime right away.`
+        },
+        tx_update: {
+          subject: 'Transaction update: ' + (dr.addr || '[Property Address]'),
+          body: `Hi ${n},\n\nHere is the latest update on your transaction:\n\n• Property: ${dr.addr || '[Property Address]'}\n• Current Status: ${dr.status || 'Under Contract'}\n• Executed Date: ${dr.exec || 'TBD'}\n• Option Period Ends: ${dr.opt || 'TBD'}\n• Financing Deadline: ${dr.fin || 'TBD'}\n• Target Closing Date: ${dr.close || 'TBD'}\n\nNext Step: ${dr.note || 'Everything is moving forward on schedule. I will keep you updated at every milestone.'}\n\nPlease remember to call the title officer at a verified phone number before sending any wire transfers. Reply anytime with questions!`
+        }
+      };
+    }
+
+    function renderEmailCenter() {
+      const cfg = getWorkerCfg();
+      const badge = document.getElementById('emConnBadge');
+      if (badge) {
+        if (cfg.url && cfg.pin) {
+          badge.textContent = 'Worker Connected';
+          badge.className = 'badge badge-ok';
+        } else {
+          badge.textContent = 'Configure Worker First';
+          badge.className = 'badge badge-hot';
+        }
+      }
+
+      const sel = document.getElementById('emCrmSelect');
+      if (sel) {
+        const prev = sel.value;
+        sel.innerHTML = '<option value="">— Manual Entry —</option>' +
+          (state.leads || []).map((l, i) => {
+            const em = extractEmail(l.contact);
+            const label = l.name + (em ? ' (' + em + ')' : l.contact ? ' (' + l.contact + ')' : '');
+            return `<option value="${i}">${esc(label)}</option>`;
+          }).join('');
+        if (prev !== '' && state.leads[Number(prev)]) sel.value = prev;
+      }
+
+      renderEmailHistory();
+    }
+
+    function renderEmailHistory() {
+      const body = document.getElementById('emHistoryBody');
+      const cnt = document.getElementById('emHistoryCount');
+      const list = Array.isArray(state.emailHistory) ? state.emailHistory : [];
+      const sentCount = list.filter(e => e.status === 'Sent').length;
+      if (cnt) cnt.textContent = sentCount + ' sent / ' + list.length + ' total';
+      if (!body) return;
+      if (!list.length) {
+        body.innerHTML = '<tr><td colspan="6" style="color:var(--text-2);">No emails logged yet. Send your first email above to link it to CRM and sync with R2.</td></tr>';
+        return;
+      }
+      body.innerHTML = list.map((h, i) => {
+        const bCls = h.status === 'Sent' ? 'badge-ok' : (h.status === 'Failed' || h.status === 'Uncertain' ? 'badge-hot' : '');
+        return `<tr>
+          <td style="white-space:nowrap;font-size:11.5px;color:var(--text-2);">${esc(h.date || '—')}</td>
+          <td>${esc(h.to)}</td>
+          <td>${h.leadName ? '<span class="badge">' + esc(h.leadName) + '</span>' : '<span style="color:var(--text-dim);">Manual</span>'}</td>
+          <td><strong>${esc(h.subject)}</strong></td>
+          <td><span class="badge ${bCls}" title="${esc(h.detail || '')}">${esc(h.status)}</span></td>
+          <td style="text-align:right;white-space:nowrap;">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="reloadEmailFromHistory(${i})" title="Load into composer">Reuse</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="delEmailHistory(${i})" title="Delete log">×</button>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function applyCrmRecipient() {
+      const sel = getSelectedLead();
+      if (!sel) return;
+      const em = extractEmail(sel.lead.contact);
+      if (em) {
+        document.getElementById('emTo').value = em;
+        hideBanner();
+      } else {
+        setBanner('info', `Selected "${sel.lead.name}" has no email address in CRM Contact field. Please enter their email manually.`);
+      }
+    }
+
+    function composeEmailForLead(idx) {
+      go('emailCenter');
+      const sel = document.getElementById('emCrmSelect');
+      if (sel) sel.value = String(idx);
+      applyCrmRecipient();
+      const lead = state.leads[idx];
+      if (lead && !document.getElementById('emSubject').value.trim()) {
+        const tplKey = lead.type === 'Buyer' ? 'followup_new' : 'tx_update';
+        document.getElementById('emTemplate').value = tplKey;
+        applyEmailTemplate();
+      }
+    }
+
+    function applyEmailTemplate() {
+      const key = document.getElementById('emTemplate')?.value;
+      if (!key || key === 'custom') return;
+      const sel = getSelectedLead();
+      const firstName = sel ? String(sel.lead.name || '').trim().split(/\s+/)[0] : '';
+      const tpl = getTemplates(firstName)[key];
+      if (!tpl) return;
+      document.getElementById('emSubject').value = tpl.subject;
+      document.getElementById('emMessage').value = tpl.body;
+      hideBanner();
+    }
+
+    function quickEmailTpl(key) {
+      const sel = document.getElementById('emTemplate');
+      if (sel) sel.value = key;
+      applyEmailTemplate();
+      toast('Template loaded');
+    }
+
+    function clearEmailComposer() {
+      document.getElementById('emCrmSelect').value = '';
+      document.getElementById('emTo').value = '';
+      document.getElementById('emTemplate').value = 'custom';
+      document.getElementById('emSubject').value = '';
+      document.getElementById('emMessage').value = '';
+      hideBanner();
+    }
+
+    function reloadEmailFromHistory(i) {
+      const h = state.emailHistory[i];
+      if (!h) return;
+      document.getElementById('emTo').value = h.to || '';
+      document.getElementById('emSubject').value = h.subject || '';
+      document.getElementById('emMessage').value = h.message || '';
+      toast('Loaded into composer');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function delEmailHistory(i) {
+      state.emailHistory.splice(i, 1);
+      save();
+      renderAll();
+    }
+
+    async function aiDraftEmail(mode) {
+      if (typeof window.askGemini !== 'function') {
+        return toast('Gemini integration not available');
+      }
+      const promptIn = (document.getElementById('emAiPrompt').value || '').trim();
+      const tone = document.getElementById('emAiTone').value;
+      const currentSubj = (document.getElementById('emSubject').value || '').trim();
+      const currentMsg = (document.getElementById('emMessage').value || '').trim();
+      const sel = getSelectedLead();
+      const leadContext = sel ? `Recipient CRM Contact: ${sel.lead.name} (${sel.lead.type}, ${sel.lead.tier}${sel.lead.note ? ', Notes: ' + sel.lead.note : ''})` : 'Recipient: prospective or active real estate client';
+
+      if (mode === 'rewrite' && !currentMsg) {
+        return toast('Write or load a message first to rewrite');
+      }
+
+      const dBtn = document.getElementById('emAiDraftBtn');
+      const rBtn = document.getElementById('emAiRewriteBtn');
+      dBtn.disabled = true; rBtn.disabled = true;
+      setBanner('info', mode === 'rewrite' ? 'Rewriting email with Gemini AI...' : 'Drafting email with Gemini AI...');
+
+      const sys = 'You are drafting a plain-text real estate email for James Wilson (Dean & Co. Realty, Tap In With James, Greater Houston / Richmond, TX). No markdown, no HTML, no bold asterisks. Keep it natural, concise, Fair Housing-compliant, and TREC-safe. Do NOT add an email signature (the app appends it automatically). Format strictly as:\nSUBJECT: <one-line subject>\nBODY:\n<plain text email body>';
+      const userPrompt = mode === 'rewrite'
+        ? `${leadContext}\nTone: ${tone}\nExtra direction: ${promptIn || 'Polish for clarity, warmth, and a clear call to action.'}\nCurrent Subject: ${currentSubj}\nCurrent Body:\n${currentMsg}`
+        : `${leadContext}\nTone: ${tone}\nGoal / Instructions: ${promptIn || 'Write a helpful real estate follow-up email offering to run numbers or schedule a showing.'}`;
+
+      try {
+        const raw = await window.askGemini(userPrompt, sys);
+        const subjMatch = raw.match(/SUBJECT:\s*(.+)/i);
+        const bodyMatch = raw.match(/BODY:\s*([\s\S]+)/i);
+        if (subjMatch) document.getElementById('emSubject').value = subjMatch[1].trim();
+        if (bodyMatch) document.getElementById('emMessage').value = bodyMatch[1].trim();
+        else document.getElementById('emMessage').value = raw.trim();
+        setBanner('ok', 'Gemini draft ready — review and edit before sending.');
+        toast('Gemini email ready!');
+      } catch (err) {
+        setBanner('err', 'Gemini AI error: ' + err.message);
+        toast('Gemini draft failed');
+      } finally {
+        dBtn.disabled = false; rBtn.disabled = false;
+      }
+    }
+
+    function openEmailConfirm() {
+      if (emailSending) return;
+      const cfg = getWorkerCfg();
+      if (!cfg.url || !cfg.pin) {
+        setBanner('err', 'Missing Cloudflare Worker URL or Sync PIN. Configure them in Cloudflare R2 Sync first.');
+        return toast('Configure Worker settings first');
+      }
+      const to = (document.getElementById('emTo').value || '').trim();
+      const subject = (document.getElementById('emSubject').value || '').trim();
+      const rawBody = (document.getElementById('emMessage').value || '').trim();
+
+      if (!EMAIL_RE.test(to)) {
+        setBanner('err', 'Please enter a valid single recipient email address.');
+        return toast('Invalid recipient email');
+      }
+      if (!subject) {
+        setBanner('err', 'Please enter an email subject.');
+        return toast('Subject is required');
+      }
+      if (!rawBody) {
+        setBanner('err', 'Please enter an email message.');
+        return toast('Message body is required');
+      }
+
+      const finalMessage = buildFinalMessage(rawBody);
+      const sel = getSelectedLead();
+      pendingPayload = {
+        to,
+        subject,
+        message: finalMessage,
+        leadName: sel ? sel.lead.name : '',
+        leadIndex: sel ? sel.idx : null
+      };
+
+      document.getElementById('emPrevTo').textContent = to;
+      document.getElementById('emPrevSubj').textContent = subject;
+      document.getElementById('emPrevCrm').textContent = sel ? sel.lead.name : 'None (Manual Entry)';
+      document.getElementById('emPrevBody').textContent = finalMessage;
+      document.getElementById('emailConfirmModal').classList.add('open');
+      hideBanner();
+    }
+
+    function closeEmailConfirm() {
+      if (emailSending) return;
+      document.getElementById('emailConfirmModal').classList.remove('open');
+    }
+
+    async function sendWorkerEmail(to, subject, message) {
+      const cfg = getWorkerCfg();
+      if (!cfg.url || !cfg.pin) {
+        throw new Error('Save your Cloudflare Worker URL and Sync PIN in Cloudflare R2 Sync first.');
+      }
+      const endpoint = cfg.url.replace(/\/+$/, '') + '/email';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Sync-Pin': cfg.pin
+        },
+        body: JSON.stringify({ to, subject, message })
+      });
+
+      const rawText = await res.text();
+      let data = null;
+      try { data = JSON.parse(rawText); } catch (e) {}
+
+      if (!res.ok) {
+        const msg = (data && (data.error || data.message)) || rawText.slice(0, 180) || ('HTTP ' + res.status);
+        return { ok: false, uncertain: res.status >= 500, detail: 'HTTP ' + res.status + ': ' + msg };
+      }
+      if (data && data.success === true) {
+        return { ok: true, uncertain: false, detail: data.message || 'Sent via Gmail Worker' };
+      }
+      return {
+        ok: false,
+        uncertain: true,
+        detail: (data && (data.error || data.message)) || 'Worker did not return success: true. Do not auto-retry without checking your Sent folder.'
+      };
+    }
+
+    async function executeConfirmedEmail() {
+      if (emailSending || !pendingPayload) return;
+      emailSending = true;
+
+      const confirmBtn = document.getElementById('emConfirmSendBtn');
+      const cancelBtn = document.getElementById('emCancelBtn');
+      const previewBtn = document.getElementById('emPreviewBtn');
+      confirmBtn.disabled = true; cancelBtn.disabled = true; previewBtn.disabled = true;
+      confirmBtn.innerHTML = '<span class="spinner"></span> Sending...';
+      setBanner('info', 'Sending email via Cloudflare Worker /email — please wait...');
+
+      const p = { ...pendingPayload };
+      let status = 'Failed';
+      let detail = '';
+
+      try {
+        const result = await sendWorkerEmail(p.to, p.subject, p.message);
+        if (result.ok) {
+          status = 'Sent';
+          detail = result.detail;
+          setBanner('ok', 'Email sent successfully to ' + p.to + ' (Worker returned success: true).');
+          toast('Email sent!');
+        } else {
+          status = result.uncertain ? 'Uncertain' : 'Failed';
+          detail = result.detail;
+          setBanner('err', 'Send ' + status.toLowerCase() + ': ' + detail + ' (No auto-retry performed.)');
+          toast('Email ' + status.toLowerCase());
+        }
+      } catch (err) {
+        status = 'Uncertain';
+        detail = 'Network/timeout error: ' + (err && err.message ? err.message : err) + ' — verify Sent folder before retrying.';
+        setBanner('err', detail);
+        toast('Uncertain delivery — check Sent folder');
+      } finally {
+        state.emailHistory.unshift({
+          date: new Date().toLocaleString(),
+          to: p.to,
+          subject: p.subject,
+          message: p.message,
+          leadName: p.leadName,
+          status,
+          detail
+        });
+        save();
+        renderAll();
+
+        emailSending = false;
+        pendingPayload = null;
+        confirmBtn.disabled = false; cancelBtn.disabled = false; previewBtn.disabled = false;
+        confirmBtn.textContent = 'Confirm & Send Email';
+        document.getElementById('emailConfirmModal').classList.remove('open');
+      }
+    }
+
+    async function sendTestEmail() {
+      if (emailSending) return;
+      const to = (document.getElementById('r2TestEmailTo')?.value || '').trim();
+      const out = document.getElementById('r2TestEmailOut');
+      const btn = document.getElementById('r2TestEmailBtn');
+      if (!EMAIL_RE.test(to)) {
+        if (out) out.innerHTML = '<span style="color:var(--danger);">Enter a valid recipient email address.</span>';
+        return toast('Invalid test email');
+      }
+      emailSending = true;
+      btn.disabled = true;
+      btn.textContent = 'Sending Test...';
+      if (out) out.textContent = 'Sending test email via POST /email...';
+      try {
+        const result = await sendWorkerEmail(
+          to,
+          'Tap In With James — Test Email Confirmation',
+          'This is a plain-text test email from your Tap In With James Communication Center confirming that your Cloudflare Worker POST /email endpoint is working properly.' + EMAIL_SIGNATURES.full
+        );
+        if (result.ok) {
+          if (out) out.innerHTML = `<div class="row-card" style="border-color:rgba(52,211,153,0.4);"><span><strong>Success:</strong> Test email accepted (${esc(result.detail)})</span><span class="badge badge-ok">success: true</span></div>`;
+          toast('Test email sent!');
+        } else {
+          if (out) out.innerHTML = `<div class="row-card" style="border-color:rgba(229,72,77,0.45);"><span><strong>${result.uncertain ? 'Uncertain' : 'Failed'}:</strong> ${esc(result.detail)}</span><span class="badge badge-hot">Not Confirmed</span></div>`;
+          toast('Test email not confirmed');
+        }
+      } catch (err) {
+        if (out) out.innerHTML = `<div class="row-card" style="border-color:rgba(229,72,77,0.45);"><span><strong>Error:</strong> ${esc(err.message)}</span><span class="badge badge-hot">Check Sent</span></div>`;
+        toast('Test email error');
+      } finally {
+        emailSending = false;
+        btn.disabled = false;
+        btn.textContent = 'Send Test Email';
+      }
+    }
+
+    window.renderEmailCenter = renderEmailCenter;
+    window.applyCrmRecipient = applyCrmRecipient;
+    window.composeEmailForLead = composeEmailForLead;
+    window.applyEmailTemplate = applyEmailTemplate;
+    window.quickEmailTpl = quickEmailTpl;
+    window.clearEmailComposer = clearEmailComposer;
+    window.reloadEmailFromHistory = reloadEmailFromHistory;
+    window.delEmailHistory = delEmailHistory;
+    window.aiDraftEmail = aiDraftEmail;
+    window.openEmailConfirm = openEmailConfirm;
+    window.closeEmailConfirm = closeEmailConfirm;
+    window.executeConfirmedEmail = executeConfirmedEmail;
+    window.sendTestEmail = sendTestEmail;
+
+    renderEmailCenter();
+  })();
+  </script>
+
+  <script id="TIWJ_R2_FORCE_FIX_V8">
+  (function() {
+    const KEY = 'tiwj_r2_cfg_v1';
+    function getCfg() {
+      try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
+    }
+    function setBadge(text, ok) {
+      const b = document.getElementById('r2Badge');
+      if (b) { b.textContent = text; b.className = 'badge' + (ok ? ' badge-ok' : ''); }
+    }
+    window.r2SaveConfig = function() {
+      try {
+        const uEl = document.getElementById('r2Url');
+        const pEl = document.getElementById('r2Pin');
+        const url = (uEl && uEl.value ? uEl.value : '').trim().replace(/\/+$/, '');
+        const pin = (pEl && pEl.value ? pEl.value : '').trim();
+        if (!url || !pin) {
+          alert('Please enter both the Cloudflare Worker URL and Sync PIN.');
+          return;
+        }
+        const cfg = getCfg();
+        localStorage.setItem(KEY, JSON.stringify({ ...cfg, url: url, pin: pin }));
+        const check = localStorage.getItem(KEY);
+        if (!check || !check.includes(url)) {
+          alert('Browser storage is blocked (e.g., Safari Private Browsing). Switch to a regular non-private tab and try again.');
+          setBadge('Storage Blocked', false);
+          return;
+        }
+        setBadge('Configured', true);
+        if (typeof window.renderEmailCenter === 'function') window.renderEmailCenter();
+        if (typeof window.toast === 'function') window.toast('R2 connection saved!');
+        else alert('R2 connection saved!');
+      } catch (err) {
+        alert('Could not save (likely Safari Private Browsing blocking localStorage): ' + (err && err.message ? err.message : err));
+        setBadge('Save Error', false);
+      }
+    };
+    document.addEventListener('DOMContentLoaded', function() {
+      const cfg = getCfg();
       const uEl = document.getElementById('r2Url');
       const pEl = document.getElementById('r2Pin');
-      const url = (uEl && uEl.value ? uEl.value : '').trim().replace(/\/+$/, '');
-      const pin = (pEl && pEl.value ? pEl.value : '').trim();
-      if (!url || !pin) {
-        alert('Please enter both the Cloudflare Worker URL and Sync PIN.');
-        return;
-      }
-      const cfg = getCfg();
-      localStorage.setItem(KEY, JSON.stringify({ ...cfg, url: url, pin: pin }));
-      const check = localStorage.getItem(KEY);
-      if (!check || !check.includes(url)) {
-        alert('Browser storage is blocked (e.g., Safari Private Browsing). Switch to a regular non-private tab and try again.');
-        setBadge('Storage Blocked', false);
-        return;
-      }
-      setBadge('Configured', true);
-      if (typeof window.toast === 'function') {
-        window.toast('R2 connection saved!');
-      } else {
-        alert('R2 connection saved!');
-      }
-    } catch (err) {
-      alert('Could not save (likely Safari Private Browsing blocking localStorage): ' + (err && err.message ? err.message : err));
-      setBadge('Save Error', false);
-    }
-  };
-  document.addEventListener('DOMContentLoaded', function() {
-    const cfg = getCfg();
-    const uEl = document.getElementById('r2Url');
-    const pEl = document.getElementById('r2Pin');
-    if (uEl && cfg.url) uEl.value = cfg.url;
-    if (pEl && cfg.pin) pEl.value = cfg.pin;
-    if (cfg.url && cfg.pin) setBadge('Configured', true);
-  });
-})();
-</script>
-
+      if (uEl && cfg.url) uEl.value = cfg.url;
+      if (pEl && cfg.pin) pEl.value = cfg.pin;
+      if (cfg.url && cfg.pin) setBadge('Configured', true);
+    });
+  })();
+  </script>
 </body>
 </html>
