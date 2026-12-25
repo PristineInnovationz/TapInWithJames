@@ -1,43 +1,9 @@
 {
-  "name": "TapInWithJames \u2014 Real Estate God Mode",
-  "short_name": "TIWJ God Mode",
-  "description": "Executive Real Estate Back Office, Call Scripts & Situational Guidance for James Wilson (Dean & Co. Realty)",
+  "name": "Tap In With James \u2014 Real Estate OS v10.9",
+  "short_name": "TIWJ OS",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#05080c",
-  "theme_color": "#10b981",
-  "orientation": "portrait-primary",
-  "icons": [
-    {
-      "src": "tiwj-icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "apple-touch-icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
+  "background_color": "#050507",
+  "theme_color": "#d4af37"
 }
