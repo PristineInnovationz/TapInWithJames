@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tiwj-v10-9-netfirst';
+const CACHE_NAME = 'tiwj-green-gold-v10-9-v4';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))));

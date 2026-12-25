@@ -1,9 +1,41 @@
 {
-  "name": "Tap In With James \u2014 Real Estate OS v10.9",
+  "name": "Tap In With James \u2014 Sovereign Green & Gold OS v10.9",
   "short_name": "TIWJ OS",
+  "description": "Real People. Real Moves. Real Results. \u2014 Tap In With James v10.9",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#050507",
-  "theme_color": "#d4af37"
+  "background_color": "#03120c",
+  "theme_color": "#22c55e",
+  "icons": [
+    {
+      "src": "./tiwj-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
 }
