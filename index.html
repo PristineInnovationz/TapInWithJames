@@ -1082,23 +1082,32 @@
         <section class="view" id="view-social">
           <div class="page-head">
             <div>
-              <div class="eyebrow">Content Engine &bull; Tap In With James</div>
+              <div class="eyebrow">Live Gemini Generator &bull; Tap In With James</div>
               <h1 class="page-title">Social Media &amp; Reels Studio</h1>
-              <p class="page-sub">Generate full teleprompter-ready 30–60s Reels, visual shot lists, A/B hooks, AI video prompts, captions, and Fair Housing–safe CTAs.</p>
+              <p class="page-sub">Choose what to generate (1&ndash;5) below and hit Generate to create original, Fair Housing&ndash;compliant content straight through your Cloudflare Worker.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-gold btn-sm" onclick="copyAllSocial()">Copy Full Shoot Pack</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="genSocial()">Load Template</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="genSocialLive()">✨ Original Gemini Pack</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyAllSocial()">Copy Output</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="clearSocialOut()">Clear</button>
             </div>
           </div>
 
           <div class="card" style="margin-bottom:16px;">
-            <div class="card-title"><span>1. Reel &amp; Post Blueprint</span><span class="badge">Hook &rarr; Retention &rarr; CTA</span></div>
-            <div class="grid grid-4">
+            <div class="card-title"><span>What Do You Want To Generate?</span><span class="badge">Live Gemini AI</span></div>
+            <div class="grid grid-2" style="margin-bottom:12px;">
               <div class="field">
-                <label>Content Pillar</label>
-                <select class="input" id="smType" onchange="genSocial()">
+                <label>1. Select Generator Mode (1&ndash;5)</label>
+                <select class="input" id="smGenMode" onchange="updateSmModeHint()">
+                  <option value="1">1. Scroll-Stopping Hooks (A/B Test)</option>
+                  <option value="2">2. Full Teleprompter Reel Script</option>
+                  <option value="3">3. Visual Action &amp; B-Roll Direction + AI Video Prompt</option>
+                  <option value="4">4. Caption, CTA &amp; Hashtags</option>
+                  <option value="5">5. Full All-in-One Shoot Pack (1&ndash;4 Combined)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>2. Content Pillar</label>
+                <select class="input" id="smType">
                   <option value="just_listed">Just Listed / Property Spotlight</option>
                   <option value="rate_edu">Interest Rate &amp; 2-1 Buydown</option>
                   <option value="mud_edu">Texas MUD Tax Explained</option>
@@ -1111,9 +1120,12 @@
                   <option value="brand_reel">Personal Brand / Tap In With James</option>
                 </select>
               </div>
+            </div>
+
+            <div class="grid grid-3" style="margin-bottom:12px;">
               <div class="field">
                 <label>Platform</label>
-                <select class="input" id="smPlat" onchange="genSocial()">
+                <select class="input" id="smPlat">
                   <option value="instagram">Instagram Reels (9:16)</option>
                   <option value="tiktok">TikTok / Shorts (9:16)</option>
                   <option value="facebook">Facebook Video / Feed</option>
@@ -1121,8 +1133,8 @@
                 </select>
               </div>
               <div class="field">
-                <label>Hook Psychology</label>
-                <select class="input" id="smHookStyle" onchange="genSocial()">
+                <label>Hook Style</label>
+                <select class="input" id="smHookStyle">
                   <option value="insider">Insider / Contrarian</option>
                   <option value="value">Value Reveal / Numbers</option>
                   <option value="question">Direct Question</option>
@@ -1131,7 +1143,7 @@
               </div>
               <div class="field">
                 <label>Target Length</label>
-                <select class="input" id="smLen" onchange="genSocial()">
+                <select class="input" id="smLen">
                   <option value="15s">15 sec (Fast Loop)</option>
                   <option value="30s" selected>30 sec (High Retention)</option>
                   <option value="45s">45 sec (Teleprompter Deep Dive)</option>
@@ -1139,47 +1151,40 @@
                 </select>
               </div>
             </div>
-            <div class="grid grid-2">
-              <div class="field"><label>Area / Neighborhood / Address</label><input class="input" id="smArea" value="Richmond, TX" oninput="genSocial()" /></div>
-              <div class="field"><label>Key Detail / Price / Stat</label><input class="input" id="smDetail" value="4 bed • $395,000 • 2-1 buydown available" oninput="genSocial()" /></div>
+
+            <div class="grid grid-2" style="margin-bottom:12px;">
+              <div class="field">
+                <label>Area / Neighborhood / Address</label>
+                <input class="input" id="smArea" value="Richmond, TX" placeholder="e.g., Aliana, Richmond TX / Cypress / Sugar Land" />
+              </div>
+              <div class="field">
+                <label>Key Details / Price / Numbers</label>
+                <input class="input" id="smDetail" value="4 bed • $395,000 • 2-1 buydown available" placeholder="e.g., $395k, 4bd/3ba, 2.8% tax w/ MUD" />
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:14px;">
+              <label>Custom Direction / Notes (Optional)</label>
+              <input class="input" id="smNotes" placeholder="e.g., Emphasize low monthly payment vs waiting on rates, mention Sunday 2–4 PM open house" />
+            </div>
+
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold" onclick="genSocialLive()">✨ Generate Content With Gemini</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="go('cloudR2')">⚙️ Worker / R2 Settings</button>
+              <span id="smModeHint" style="font-size:12px;color:var(--text-2);">Generates 3 A/B-testable spoken + on-screen hooks under 10 words.</span>
             </div>
           </div>
 
-          <div class="grid grid-2" style="margin-bottom:16px;">
-            <div class="card">
-              <div class="card-title"><span>2. Scroll-Stopping Hooks (A/B Test)</span><button type="button" class="btn btn-ghost btn-sm" onclick="copyEl('smHook','Primary hook copied!')">Copy Hook</button></div>
-              <div class="field"><label>Primary Hook (0–3s Spoken + On-Screen)</label><input class="input" id="smHook" /></div>
-              <div class="field"><label>Alternate B-Test Hook</label><input class="input" id="smHookAlt" /></div>
-              <div class="field"><label>Visual Action &amp; B-Roll Direction</label><textarea class="input" id="smVisual" rows="3"></textarea></div>
-              <div class="field"><label>AI Video / B-Roll Prompt (Flow, Kling, HeyGen)</label><textarea class="input" id="smAiPrompt" rows="3" style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px;"></textarea></div>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="copyEl('smAiPrompt','AI video prompt copied!')">Copy AI Prompt</button>
+          <div class="card">
+            <div class="card-title">
+              <span id="smOutputTitle">Generated Output</span>
+              <span class="badge" id="smStatusBadge">Ready</span>
             </div>
-
-            <div class="card">
-              <div class="card-title"><span>3. Full Teleprompter Reel Script</span><button type="button" class="btn btn-gold btn-sm" onclick="copyEl('smScript','Teleprompter script copied!')">Copy Script</button></div>
-              <textarea class="input" id="smScript" rows="12" style="font-size:13px;line-height:1.6;"></textarea>
-            </div>
-          </div>
-
-          <div class="grid grid-2">
-            <div class="card">
-              <div class="card-title"><span>4. Caption, CTA &amp; Hashtags</span><button type="button" class="btn btn-gold btn-sm" onclick="copyEl('smCaption','Caption copied!')">Copy Caption</button></div>
-              <textarea class="input" id="smCaption" rows="8" style="font-size:13px;line-height:1.55;"></textarea>
-            </div>
-            <div class="card">
-              <div class="card-title"><span>5. Viral Hook Bank &amp; Compliance Check</span></div>
-              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
-                <strong>On-Screen Caption Rule</strong>
-                <span style="font-size:12px;color:var(--text-2);">Keep hooks under 10 words on screen for Instagram/TikTok since many viewers scroll muted. Pair your opening line with movement or a pattern-interrupt framing.</span>
-              </div>
-              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
-                <strong>Deliver On The Promise</strong>
-                <span style="font-size:12px;color:var(--text-2);">Never clickbait without answering the hook within 10–15 seconds. Lead with hyper-local numbers (HAR median, MUD tax, payment deltas).</span>
-              </div>
-              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
-                <strong>Fair Housing &amp; TREC Sign-Off</strong>
-                <span style="font-size:12px;color:var(--text-2);">Describe property features, math, and process — never who "should" live in a neighborhood. Always display <strong>Dean &amp; Co. Realty</strong> clearly.</span>
-              </div>
+            <textarea class="input" id="smOutput" rows="16" style="font-size:13.5px;line-height:1.6;" placeholder="Select options 1–5 above and click Generate Content With Gemini. Your original script, hooks, B-roll prompt, or caption will appear right here..."></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyAllSocial()">Copy Generated Content</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="genSocialLive()">↻ Regenerate Fresh Variation</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="sendSocialToHub()">Send To Export Hub</button>
             </div>
           </div>
         </section>
@@ -3268,40 +3273,94 @@ document.addEventListener('click', function(e) {
     }
   };
 
+  window.updateSmModeHint = function() {
+    const mode = document.getElementById('smGenMode')?.value || '1';
+    const hints = {
+      '1': 'Generates 3 A/B-testable spoken + on-screen hooks under 10 words.',
+      '2': 'Generates a full teleprompter-ready Reel script with timestamps.',
+      '3': 'Generates a shot-by-shot B-roll list plus a ready-to-paste AI video prompt.',
+      '4': 'Generates a Fair Housing–compliant caption, CTA, and hashtags.',
+      '5': 'Generates the complete shoot pack combining 1, 2, 3, and 4.'
+    };
+    const el = document.getElementById('smModeHint');
+    if (el) el.textContent = hints[mode] || '';
+  };
+
+  window.clearSocialOut = function() {
+    const out = document.getElementById('smOutput');
+    if (out) out.value = '';
+    const b = document.getElementById('smStatusBadge');
+    if (b) { b.textContent = 'Ready'; b.className = 'badge'; }
+  };
+
+  window.copyAllSocial = async function() {
+    const out = document.getElementById('smOutput');
+    const val = (out && out.value || '').trim();
+    if (!val) { if (typeof toast === 'function') toast('Generate content first'); return; }
+    try { await navigator.clipboard.writeText(val); } catch (e) { out.select(); document.execCommand('copy'); }
+    if (typeof toast === 'function') toast('Content copied!');
+  };
+
+  window.sendSocialToHub = function() {
+    const val = (document.getElementById('smOutput')?.value || '').trim();
+    if (!val) { if (typeof toast === 'function') toast('Generate content first'); return; }
+    const box = document.getElementById('summaryBox');
+    if (box) box.value = val;
+    if (typeof go === 'function') go('exportHub');
+  };
+
   window.genSocialLive = async function() {
+    const mode = document.getElementById('smGenMode')?.value || '1';
     const pillar = document.getElementById('smType')?.value || 'just_listed';
     const plat = document.getElementById('smPlat')?.value || 'instagram';
     const hookStyle = document.getElementById('smHookStyle')?.value || 'insider';
     const len = document.getElementById('smLen')?.value || '30s';
     const area = (document.getElementById('smArea')?.value || 'Richmond, TX').trim();
     const detail = (document.getElementById('smDetail')?.value || '4 bed • $395,000').trim();
-    const scriptEl = document.getElementById('smScript');
-    if (scriptEl) scriptEl.value = 'Generating original Reel pack with Gemini...';
+    const notes = (document.getElementById('smNotes')?.value || '').trim();
+
+    const out = document.getElementById('smOutput');
+    const badge = document.getElementById('smStatusBadge');
+    const title = document.getElementById('smOutputTitle');
+
+    const modeLabels = {
+      '1': '1. Scroll-Stopping Hooks (A/B Test)',
+      '2': '2. Full Teleprompter Reel Script',
+      '3': '3. Visual B-Roll Direction & AI Video Prompt',
+      '4': '4. Caption, CTA & Hashtags',
+      '5': '5. Full All-in-One Shoot Pack'
+    };
+    const modeInstructions = {
+      '1': 'Generate 3 completely original, scroll-stopping hooks (A, B, and C) for A/B testing. Keep each on-screen text hook under 10 words, plus a crisp spoken opening line for each.',
+      '2': 'Generate a full, natural, teleprompter-ready spoken Reel script paced for ' + len + ' with clear timestamp cues ([0-3s], [3-15s], [15-25s], [CTA]).',
+      '3': 'Generate: (A) a shot-by-shot visual action & B-roll checklist for filming on iPhone, and (B) a detailed cinematic AI video prompt (for Google Flow / Kling / Runway) in vertical 9:16.',
+      '4': 'Generate a ready-to-post caption for ' + plat + ' with a clean hook line, concise value bullets, clear CTA, Dean & Co. Realty sign-off ("Real People. Real Moves. Real Results."), and 5-8 targeted hashtags.',
+      '5': 'Generate a complete all-in-one shoot pack with clearly labeled sections: HOOKS (A/B TEST), FULL TELEPROMPTER SCRIPT (' + len + '), VISUAL B-ROLL & AI VIDEO PROMPT, and CAPTION, CTA & HASHTAGS.'
+    };
+
+    if (title) title.textContent = modeLabels[mode] || 'Generated Output';
+    if (badge) { badge.textContent = 'Generating...'; badge.className = 'badge'; }
+    if (out) out.value = 'Generating ' + (modeLabels[mode] || 'content') + ' with Gemini via Cloudflare Worker...';
+
     try {
-      const prompt = 'Create an original ' + len + ' ' + plat + ' content pack for pillar "' + pillar + '", hook style "' + hookStyle + '", area "' + area + '", details "' + detail + '".\nFormat strictly with these exact headers on their own lines:\nHOOK:\nALT_HOOK:\nVISUALS:\nAI_PROMPT:\nSCRIPT:\nCAPTION:';
+      const prompt = 'Mode: ' + (modeLabels[mode] || '') +
+        '\nTask: ' + (modeInstructions[mode] || '') +
+        '\nContent Pillar: ' + pillar +
+        '\nPlatform: ' + plat +
+        '\nHook Style: ' + hookStyle +
+        '\nTarget Length: ' + len +
+        '\nArea / Neighborhood: ' + area +
+        '\nKey Details / Price / Numbers: ' + detail +
+        (notes ? ('\nAdditional Direction: ' + notes) : '');
+
       const txt = await askGemini(prompt, SYS_SOCIAL);
-      const grab = (label, nextLabels) => {
-        const re = new RegExp(label + ':\\s*([\\s\\S]*?)(?=(?:' + nextLabels.join('|') + '):|$)', 'i');
-        const m = txt.match(re);
-        return m ? m[1].trim() : '';
-      };
-      const hk = grab('HOOK', ['ALT_HOOK','VISUALS','AI_PROMPT','SCRIPT','CAPTION']);
-      const alt = grab('ALT_HOOK', ['VISUALS','AI_PROMPT','SCRIPT','CAPTION']);
-      const vis = grab('VISUALS', ['AI_PROMPT','SCRIPT','CAPTION']);
-      const aip = grab('AI_PROMPT', ['SCRIPT','CAPTION']);
-      const scr = grab('SCRIPT', ['CAPTION']);
-      const cap = grab('CAPTION', ['END_OF_OUTPUT']);
-      if (hk && document.getElementById('smHook')) document.getElementById('smHook').value = hk;
-      if (alt && document.getElementById('smHookAlt')) document.getElementById('smHookAlt').value = alt;
-      if (vis && document.getElementById('smVisual')) document.getElementById('smVisual').value = vis;
-      if (aip && document.getElementById('smAiPrompt')) document.getElementById('smAiPrompt').value = aip;
-      if (scr && document.getElementById('smScript')) document.getElementById('smScript').value = scr;
-      else if (scriptEl) scriptEl.value = txt;
-      if (cap && document.getElementById('smCaption')) document.getElementById('smCaption').value = cap;
-      if (typeof toast === 'function') toast('Original Gemini Reel pack ready!');
+      if (out) out.value = txt;
+      if (badge) { badge.textContent = 'Generated'; badge.className = 'badge badge-ok'; }
+      if (typeof toast === 'function') toast('Original Gemini content ready!');
     } catch (e) {
-      if (typeof genSocial === 'function') genSocial();
-      if (typeof toast === 'function') toast(e.message + ' (loaded template)');
+      if (out) out.value = 'Error generating content: ' + e.message + '\n\nCheck that your Cloudflare Worker URL and Sync PIN are saved in Cloudflare R2 Sync, and that GEMINI_API_KEY is set as a Secret in your Worker.';
+      if (badge) { badge.textContent = 'Error'; badge.className = 'badge badge-hot'; }
+      if (typeof toast === 'function') toast(e.message);
     }
   };
 })();
