@@ -1731,7 +1731,7 @@
               <div class="field"><label>Cloudflare Worker URL</label><input class="input" id="r2Url" placeholder="https://deanco-sync.yourname.workers.dev" /></div>
               <div class="field"><label>Sync PIN (X-Sync-Pin)</label><input class="input" type="password" id="r2Pin" placeholder="Your private Worker secret PIN" /></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-                <button type="button" class="btn btn-gold btn-sm" onclick="r2SaveConfig()">Save Connection</button>
+                <button type="button" id="r2SaveBtn" class="btn btn-gold btn-sm" onclick="window.r2SaveConfig()">Save Connection</button>
                 <button type="button" class="btn btn-ghost btn-sm" onclick="r2TestConnection()">Test Status</button>
               </div>
               <p style="font-size:11.5px;color:var(--text-dim);margin-top:10px;line-height:1.45;">
@@ -3388,6 +3388,60 @@ document.addEventListener('click', function(e) {
       if (typeof toast === 'function') toast(e.message + ' (loaded template)');
     }
   };
+})();
+</script>
+
+
+<script id="TIWJ_R2_FORCE_FIX_V8">
+(function() {
+  const KEY = 'tiwj_r2_cfg_v1';
+  function getCfg() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
+  }
+  function setBadge(text, ok) {
+    const b = document.getElementById('r2Badge');
+    if (b) {
+      b.textContent = text;
+      b.className = 'badge' + (ok ? ' badge-ok' : '');
+    }
+  }
+  window.r2SaveConfig = function() {
+    try {
+      const uEl = document.getElementById('r2Url');
+      const pEl = document.getElementById('r2Pin');
+      const url = (uEl && uEl.value ? uEl.value : '').trim().replace(/\/+$/, '');
+      const pin = (pEl && pEl.value ? pEl.value : '').trim();
+      if (!url || !pin) {
+        alert('Please enter both the Cloudflare Worker URL and Sync PIN.');
+        return;
+      }
+      const cfg = getCfg();
+      localStorage.setItem(KEY, JSON.stringify({ ...cfg, url: url, pin: pin }));
+      const check = localStorage.getItem(KEY);
+      if (!check || !check.includes(url)) {
+        alert('Browser storage is blocked (e.g., Safari Private Browsing). Switch to a regular non-private tab and try again.');
+        setBadge('Storage Blocked', false);
+        return;
+      }
+      setBadge('Configured', true);
+      if (typeof window.toast === 'function') {
+        window.toast('R2 connection saved!');
+      } else {
+        alert('R2 connection saved!');
+      }
+    } catch (err) {
+      alert('Could not save (likely Safari Private Browsing blocking localStorage): ' + (err && err.message ? err.message : err));
+      setBadge('Save Error', false);
+    }
+  };
+  document.addEventListener('DOMContentLoaded', function() {
+    const cfg = getCfg();
+    const uEl = document.getElementById('r2Url');
+    const pEl = document.getElementById('r2Pin');
+    if (uEl && cfg.url) uEl.value = cfg.url;
+    if (pEl && cfg.pin) pEl.value = cfg.pin;
+    if (cfg.url && cfg.pin) setBadge('Configured', true);
+  });
 })();
 </script>
 
