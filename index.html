@@ -3506,44 +3506,33 @@ document.addEventListener('click', function(e) {
 <div id="emailModal" style="display:none;position:fixed;inset:0;z-index:520;background:rgba(0,0,0,0.74);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;">
   <div class="card" style="max-width:520px;width:100%;margin:0;">
     <div class="card-title">
-      <span>✉ Send Client Email (Resend)</span>
+      <span>✉ Send Client Email</span>
       <button type="button" class="btn btn-ghost btn-sm" onclick="closeEmailModal()">✕</button>
     </div>
     <p style="font-size:12px;color:var(--text-2);margin-bottom:10px;line-height:1.45;">
-      Tap <strong>Open in Gmail</strong> to launch a pre-filled Gmail compose window immediately (works reliably on iPhone &amp; desktop without Worker/CORS errors), or use <strong>Try Worker (Resend)</strong> once your domain is verified.
+      Tap <strong>Apple Mail / Default</strong> or <strong>Open in Gmail</strong> to launch a pre-filled email right from your device. Your Cloudflare Worker handles only R2 Sync &amp; Gemini AI.
     </p>
     <div class="field"><label>To (Client Email)</label><input class="input" type="email" id="emTo" placeholder="client@example.com" /></div>
-    <div class="field"><label>From (Verified Sender in Resend)</label><input class="input" type="email" id="emFrom" placeholder="james@yourdomain.com or onboarding@resend.dev" /></div>
     <div class="field"><label>Subject</label><input class="input" id="emSubj" placeholder="Quick Update — Tap In With James" /></div>
     <div class="field"><label>Message</label><textarea class="input" id="emBody" rows="6" placeholder="Write your message here..."></textarea></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-      <button type="button" class="btn btn-gold" onclick="openGmailCompose()">✉ Open in Gmail</button>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="openMailtoCompose()">Apple Mail / Default</button>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="sendWorkerEmail()">Try Worker (Resend)</button>
+      <button type="button" class="btn btn-gold" onclick="openMailtoCompose()">✉ Apple Mail / Default</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="openGmailCompose()">Open in Gmail</button>
       <button type="button" class="btn btn-ghost btn-sm" onclick="closeEmailModal()">Cancel</button>
     </div>
     <div id="emStatus" style="font-size:12px;color:var(--text-2);margin-top:10px;"></div>
   </div>
 </div>
 
-<script id="TIWJ_EMAIL_WORKER_V11">
+<script id="TIWJ_EMAIL_CLIENT_V14">
 (function() {
-  const R2_CFG_KEY = 'tiwj_r2_cfg_v1';
-  const EM_FROM_KEY = 'tiwj_email_from';
-
-  function getCfg() {
-    try { return JSON.parse(localStorage.getItem(R2_CFG_KEY) || '{}'); } catch (e) { return {}; }
-  }
-
   window.openEmailModal = function(prefillTo, prefillSubj, prefillBody) {
     const m = document.getElementById('emailModal');
     const toEl = document.getElementById('emTo');
-    const frEl = document.getElementById('emFrom');
     const suEl = document.getElementById('emSubj');
     const boEl = document.getElementById('emBody');
     const stEl = document.getElementById('emStatus');
     if (toEl) toEl.value = prefillTo || '';
-    if (frEl) frEl.value = localStorage.getItem(EM_FROM_KEY) || 'onboarding@resend.dev';
     if (suEl) suEl.value = prefillSubj || '';
     if (boEl) boEl.value = prefillBody || '';
     if (stEl) stEl.textContent = '';
@@ -3600,46 +3589,6 @@ document.addEventListener('click', function(e) {
       + '&body=' + encodeURIComponent(body);
     window.location.href = mailto;
     if (st) st.textContent = 'Opened default mail app!';
-  };
-
-  window.sendWorkerEmail = async function() {
-    const cfg = getCfg();
-    const st = document.getElementById('emStatus');
-    if (!cfg.url || !cfg.pin) {
-      if (st) st.textContent = 'Save your Cloudflare Worker URL & PIN in Cloudflare R2 Sync first.';
-      return;
-    }
-    const to = (document.getElementById('emTo')?.value || '').trim();
-    const from = (document.getElementById('emFrom')?.value || '').trim();
-    const subject = (document.getElementById('emSubj')?.value || '').trim();
-    const text = (document.getElementById('emBody')?.value || '').trim();
-    if (!to || !subject || !text) {
-      if (st) st.textContent = 'Please fill in To, Subject, and Message.';
-      return;
-    }
-    localStorage.setItem(EM_FROM_KEY, from);
-    if (st) st.textContent = 'Sending via Cloudflare Worker...';
-    try {
-      const endpoint = cfg.url.replace(/\/+$/, '') + '/email';
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Sync-Pin': cfg.pin
-        },
-        body: JSON.stringify({ to, from, subject, text, message: text, html: text.replace(/\n/g, '<br>') })
-      });
-      if (!res.ok) {
-        const err = await res.text();
-        if (st) st.textContent = 'Error HTTP ' + res.status + ': ' + err.slice(0, 140);
-        return;
-      }
-      if (st) st.textContent = 'Email sent successfully!';
-      if (typeof toast === 'function') toast('Email sent to ' + to);
-      setTimeout(() => closeEmailModal(), 1200);
-    } catch (e) {
-      if (st) st.textContent = 'Network error: ' + e.message;
-    }
   };
 })();
 </script>

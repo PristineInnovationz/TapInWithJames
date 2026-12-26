@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tiwj-green-gold-v10-9-v13-gmail';
+const CACHE_NAME = 'tiwj-green-gold-v10-9-v14-final';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))));
