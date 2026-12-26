@@ -718,6 +718,37 @@
   </style>
 
 
+
+<style id="TIWJ_NAV_DROPDOWN_V12">
+  .nav-dd-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    max-width: 520px;
+  }
+  .nav-dd-select {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--gold);
+    background: var(--surface-2);
+    color: var(--gold-light);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .nav-dd-select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--gold-soft);
+  }
+  /* Hide the long horizontal pill list while keeping it in DOM if needed */
+  .sidebar .nav-scroll {
+    display: none !important;
+  }
+</style>
+
 </head>
 <body>
   <div class="backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
@@ -774,6 +805,53 @@
         <button type="button" class="nav-btn" data-view="exportHub" onclick="go('exportHub')"><span class="nav-ico">⟠</span><span>Export &amp; Import Hub</span></button>
         <button type="button" class="nav-btn" data-view="cloudR2" onclick="go('cloudR2')"><span class="nav-ico">☁</span><span>Cloudflare R2 Sync</span></button>
       </nav>
+
+      
+      <div class="nav-dd-wrap" id="tiwjNavDropdownWrap">
+        <label for="tiwjNavSelect" style="position:absolute;left:-9999px;">Module Menu</label>
+        <select id="tiwjNavSelect" class="nav-dd-select" onchange="go(this.value)">
+          <optgroup label="Command">
+            <option value="dashboard">◈ Dashboard</option>
+            <option value="crm">◎ CRM &amp; Leads</option>
+            <option value="pipeline">⬡ Deals Pipeline</option>
+            <option value="recruit">✦ Recruiting &amp; Cap</option>
+          </optgroup>
+          <optgroup label="MLS &amp; Deal Desk">
+            <option value="matrix">▤ Matrix Comps</option>
+            <option value="math">◇ Math &amp; CDA</option>
+            <option value="interview">▤ Client Interview</option>
+            <option value="guidance">⛨ TREC Guidance</option>
+            <option value="refresher">◈ Process Refresher</option>
+          </optgroup>
+          <optgroup label="Scripts &amp; AI Ops">
+            <option value="scripts">☎ Call &amp; Objection Lab</option>
+            <option value="social">✦ Social Media Gen</option>
+            <option value="mudPlaybook">⛨ Rates &amp; MUD Playbook</option>
+            <option value="ai-ops">⚡ AI Ops</option>
+            <option value="campaigns">⚑ Campaigns</option>
+            <option value="studio">▣ Media Studio</option>
+          </optgroup>
+          <optgroup label="Power Suite">
+            <option value="netSheet">⚖ Seller Net &amp; Offers</option>
+            <option value="pitiMud">⌂ PITI + MUD Simulator</option>
+            <option value="repairs">🛠 Repair Negotiator</option>
+            <option value="openHouse">⬒ Open House Sign-In</option>
+            <option value="equityRadar">◎ Equity &amp; Referral Radar</option>
+            <option value="aiAudit">✓ Compliance &amp; AI Audit</option>
+            <option value="watchlist">★ Submarket Watchlist</option>
+            <option value="dealRoom">⛨ Client Deal Room</option>
+            <option value="launchPacket">▣ Listing Launch Packet</option>
+          </optgroup>
+          <optgroup label="Market &amp; System">
+            <option value="market">◫ Market Data</option>
+            <option value="news">◉ News &amp; Alerts</option>
+            <option value="ops">⚙ Brokerage Ops</option>
+            <option value="concepts">❖ Concepts</option>
+            <option value="exportHub">⟠ Export &amp; Import Hub</option>
+            <option value="cloudR2">☁ Cloudflare R2 Sync</option>
+          </optgroup>
+        </select>
+      </div>
 
       <div class="sidebar-foot">
         <div class="agent-pill">
@@ -1989,6 +2067,8 @@
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + id));
       document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === id));
       document.getElementById('crumb').textContent = TITLES[id] || id;
+      const sel = document.getElementById('tiwjNavSelect');
+      if (sel && sel.value !== id) sel.value = id;
       toggleSidebar(false);
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -3519,7 +3599,7 @@ document.addEventListener('click', function(e) {
           'Content-Type': 'application/json',
           'X-Sync-Pin': cfg.pin
         },
-        body: JSON.stringify({ to, from, subject, text, html: text.replace(/\n/g, '<br>') })
+        body: JSON.stringify({ to, from, subject, text, message: text, html: text.replace(/\n/g, '<br>') })
       });
       if (!res.ok) {
         const err = await res.text();
