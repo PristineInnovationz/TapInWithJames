@@ -3448,56 +3448,143 @@ document.addEventListener('click', function(e) {
 </script>
 
 
-<script id="TIWJ_R2_FORCE_FIX_V8">
+<script id="TIWJ_R2_UNIFIED_V15">
 (function() {
   const KEY = 'tiwj_r2_cfg_v1';
-  function getCfg() {
-    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
-  }
-  function setBadge(text, ok) {
-    const b = document.getElementById('r2Badge');
-    if (b) {
-      b.textContent = text;
-      b.className = 'badge' + (ok ? ' badge-ok' : '');
-    }
-  }
-  window.r2SaveConfig = function() {
+  const LEGACY_KEYS = ['tiwj_r2_cfg', 'deanco_r2_cfg', 'tiwj_worker_cfg'];
+  let memCfg = null;
+
+  function readStore() {
     try {
-      const uEl = document.getElementById('r2Url');
-      const pEl = document.getElementById('r2Pin');
-      const url = (uEl && uEl.value ? uEl.value : '').trim().replace(/\/+$/, '');
-      const pin = (pEl && pEl.value ? pEl.value : '').trim();
-      if (!url || !pin) {
-        alert('Please enter both the Cloudflare Worker URL and Sync PIN.');
-        return;
-      }
-      const cfg = getCfg();
-      localStorage.setItem(KEY, JSON.stringify({ ...cfg, url: url, pin: pin }));
-      const check = localStorage.getItem(KEY);
-      if (!check || !check.includes(url)) {
-        alert('Browser storage is blocked (e.g., Safari Private Browsing). Switch to a regular non-private tab and try again.');
-        setBadge('Storage Blocked', false);
-        return;
-      }
-      setBadge('Configured', true);
-      if (typeof window.toast === 'function') {
-        window.toast('R2 connection saved!');
-      } else {
-        alert('R2 connection saved!');
-      }
-    } catch (err) {
-      alert('Could not save (likely Safari Private Browsing blocking localStorage): ' + (err && err.message ? err.message : err));
-      setBadge('Save Error', false);
+      const raw = localStorage.getItem(KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    if (memCfg) return { ...memCfg };
+    return {};
+  }
+
+  function writeStore(obj) {
+    memCfg = { ...obj };
+    const serialized = JSON.stringify(obj);
+    try {
+      localStorage.setItem(KEY, serialized);
+    } catch (e) {
+      return false;
     }
-  };
-  document.addEventListener('DOMContentLoaded', function() {
-    const cfg = getCfg();
+    try {
+      const verify = localStorage.getItem(KEY);
+      return !!(verify && verify.includes(obj.url || ''));
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function getInputs() {
     const uEl = document.getElementById('r2Url');
     const pEl = document.getElementById('r2Pin');
-    if (uEl && cfg.url) uEl.value = cfg.url;
-    if (pEl && cfg.pin) pEl.value = cfg.pin;
+    const urlVal = (uEl && typeof uEl.value === 'string' ? uEl.value : '').trim().replace(/\/+$/, '');
+    const pinVal = (pEl && typeof pEl.value === 'string' ? pEl.value : '').trim();
+    return { uEl, pEl, urlVal, pinVal };
+  }
+
+  function setBadge(text, ok) {
+    const b = document.getElementById('r2Badge');
+    if (!b) return;
+    b.textContent = text;
+    b.className = 'badge' + (ok ? ' badge-ok' : '');
+  }
+
+  function resolveCfg() {
+    const stored = readStore();
+    const { urlVal, pinVal } = getInputs();
+    const url = (urlVal || stored.url || '').trim().replace(/\/+$/, '');
+    const pin = (pinVal || stored.pin || '').trim();
+    return { ...stored, url, pin };
+  }
+
+  window.getR2Cfg = resolveCfg;
+
+  window.r2SaveConfig = function() {
+    const { uEl, pEl, urlVal, pinVal } = getInputs();
+    if (!urlVal || !pinVal) {
+      const msg = 'Please enter both the Cloudflare Worker URL and Sync PIN.';
+      if (typeof window.toast === 'function') window.toast(msg);
+      else alert(msg);
+      return false;
+    }
+    const prev = readStore();
+    const next = { ...prev, url: urlVal, pin: pinVal };
+    const persisted = writeStore(next);
+    if (uEl) uEl.value = urlVal;
+    if (pEl) pEl.value = pinVal;
+
+    if (!persisted) {
+      setBadge('Session Only', false);
+      const warn = 'Saved for this session, but browser storage blocked persistence (check Safari Private Browsing).';
+      if (typeof window.toast === 'function') window.toast(warn);
+      else alert(warn);
+      return true;
+    }
+
+    setBadge('Configured', true);
+    if (typeof window.toast === 'function') window.toast('R2 connection saved!');
+    return true;
+  };
+
+  window.r2TestConnection = async function() {
+    const cfg = resolveCfg();
+    if (!cfg.url || !cfg.pin) {
+      const msg = 'Save Worker URL & PIN first';
+      if (typeof window.toast === 'function') window.toast(msg);
+      else alert(msg);
+      return;
+    }
+    // Keep stored copy in sync with current input values
+    writeStore({ ...readStore(), url: cfg.url, pin: cfg.pin });
+    setBadge('Testing...', false);
+    try {
+      const res = await fetch(cfg.url + '?key=state.json', {
+        method: 'GET',
+        headers: { 'X-Sync-Pin': cfg.pin }
+      });
+      if (res.status === 401) {
+        setBadge('Unauthorized (Check PIN)', false);
+        if (typeof window.toast === 'function') window.toast('Invalid Sync PIN');
+        return;
+      }
+      if (res.status === 404) {
+        setBadge('Connected (Empty Bucket)', true);
+        if (typeof window.toast === 'function') window.toast('Connected! Ready for first Push.');
+        return;
+      }
+      if (res.ok) {
+        setBadge('Connected & Synced', true);
+        if (typeof window.toast === 'function') window.toast('R2 connection verified!');
+        return;
+      }
+      setBadge('HTTP ' + res.status, false);
+      if (typeof window.toast === 'function') window.toast('Worker responded with HTTP ' + res.status);
+    } catch (e) {
+      setBadge('Connection Error', false);
+      if (typeof window.toast === 'function') window.toast('Could not reach Worker URL (check CORS / URL)');
+    }
+  };
+
+  function hydrateInputs() {
+    const cfg = readStore();
+    const { uEl, pEl } = getInputs();
+    const ls = document.getElementById('r2LastSync');
+    if (uEl && cfg.url && !uEl.value) uEl.value = cfg.url;
+    if (pEl && cfg.pin && !pEl.value) pEl.value = cfg.pin;
+    if (ls && cfg.lastSync) ls.textContent = cfg.lastSync;
     if (cfg.url && cfg.pin) setBadge('Configured', true);
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hydrateInputs);
+  } else {
+    hydrateInputs();
+  }
 })();
 </script>
 
