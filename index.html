@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#04110c" />
-  <title>Tap In With James — Real People. Real Moves. Real Results. (v10.9)</title>
+  <title>Tap In With James — Real People. Real Moves. Real Results. (v11.0)</title>
   <link rel="icon" type="image/png" href="./tiwj-icon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -78,7 +79,6 @@
 
     .app-shell { display: flex; flex-direction: column; min-height: 100vh; width: 100%; }
 
-    /* Compact Dropdown Command Header (replaces horizontal nav ribbon) */
     .command-bar {
       position: sticky; top: 0; min-height: var(--topbar-h); z-index: 120;
       background: linear-gradient(90deg, rgba(4, 24, 15, 0.97) 0%, rgba(10, 38, 27, 0.97) 100%);
@@ -100,9 +100,7 @@
     }
     .brand-tag { font-size: 10px; color: var(--green); font-weight: 700; }
 
-    .nav-dropdown-wrap {
-      display: flex; align-items: center; gap: 8px; flex: 1; min-width: 240px; max-width: 460px;
-    }
+    .nav-dropdown-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 240px; max-width: 460px; }
     .nav-select {
       width: 100%; padding: 9px 12px; border-radius: 10px;
       border: 1.5px solid var(--gold); background: var(--surface-2);
@@ -202,8 +200,6 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 11px 13px; border-radius: 9px; border: 1px solid var(--border-subtle); background: var(--surface-2); margin-bottom: 8px;
     }
-    .row-card label { display: flex; align-items: center; gap: 9px; flex: 1; font-size: 13px; cursor: pointer; }
-    .row-card input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--gold); }
 
     .badge {
       display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 6px;
@@ -215,27 +211,11 @@
     .prog-track { width: 100%; height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
     .prog-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #f5c542); transition: width 0.25s ease; }
 
-    .modal-overlay {
-      display: none; position: fixed; inset: 0; z-index: 9000;
-      background: rgba(2, 12, 8, 0.84); backdrop-filter: blur(8px);
-      align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal-box {
-      width: 100%; max-width: 660px; max-height: 90vh; overflow-y: auto;
-      background: var(--surface); border: 1.5px solid var(--gold); border-radius: 18px; padding: 22px;
-    }
     .email-preview-body {
       white-space: pre-wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6;
       padding: 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-subtle);
-      max-height: 300px; overflow-y: auto; margin-top: 8px;
+      max-height: 280px; overflow-y: auto; margin-top: 8px;
     }
-    .spinner {
-      display: inline-block; width: 13px; height: 13px;
-      border: 2px solid rgba(3, 18, 12, 0.35); border-top-color: #03120c;
-      border-radius: 50%; animation: tiwjSpin 0.7s linear infinite;
-    }
-    @keyframes tiwjSpin { to { transform: rotate(360deg); } }
 
     .bottom-dock {
       display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
@@ -263,30 +243,6 @@
   </style>
 </head>
 <body>
-  <!-- EMAIL PREVIEW & CONFIRMATION MODAL -->
-  <div class="modal-overlay" id="emailConfirmModal" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="card-title" style="margin-bottom:14px;">
-        <span>Confirm &amp; Send Plain-Text Email</span>
-        <span class="badge">Gmail via Worker /email</span>
-      </div>
-      <div class="row-card" style="font-size:12.5px;"><span>To</span><strong id="emPrevTo"></strong></div>
-      <div class="row-card" style="font-size:12.5px;"><span>Subject</span><strong id="emPrevSubj"></strong></div>
-      <div class="row-card" style="font-size:12px;"><span>Linked CRM Contact</span><strong id="emPrevCrm">None (Manual)</strong></div>
-      <div class="field" style="margin-top:10px;">
-        <label>Final Plain-Text Message Preview</label>
-        <div class="email-preview-body" id="emPrevBody"></div>
-      </div>
-      <p style="font-size:11.5px;color:var(--text-dim);margin-top:8px;">
-        Individual plain-text emails only. No automatic retry is performed if a request is uncertain.
-      </p>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-ghost" id="emCancelBtn" onclick="closeEmailConfirm()">Cancel</button>
-        <button type="button" class="btn btn-gold" id="emConfirmSendBtn" onclick="executeConfirmedEmail()">Confirm &amp; Send Email</button>
-      </div>
-    </div>
-  </div>
-
   <div class="app-shell">
     <!-- DROPDOWN COMMAND HEADER -->
     <header class="command-bar">
@@ -303,7 +259,7 @@
           <optgroup label="Command">
             <option value="dashboard">◈ Dashboard</option>
             <option value="crm">◎ CRM &amp; Leads</option>
-            <option value="emailCenter">✉ Communication Center (Gmail)</option>
+            <option value="emailCenter">✉ Communication Center (BoldTrail-Style)</option>
             <option value="pipeline">⬡ Deals Pipeline</option>
             <option value="recruit">✦ Recruiting &amp; Cap</option>
           </optgroup>
@@ -345,9 +301,8 @@
       </div>
 
       <div class="topbar-right">
-        <span class="pill" id="workerTopStatus"><span class="dot-ok"></span><span>Worker Check</span></span>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="go('cloudR2')">☁ R2 / Worker</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="go('emailCenter')">✉ Email</button>
+        <span class="pill" id="workerTopStatus"><span class="dot-ok"></span><span>Local Ready</span></span>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="go('emailCenter')">✉ Comm Center</button>
         <button type="button" class="pill" onclick="toggleTheme()"><span id="themeIco">☀️</span><span id="themeTxt">Light</span></button>
         <button type="button" class="btn btn-gold btn-sm" onclick="go('pipeline')">+ Deal</button>
       </div>
@@ -365,8 +320,8 @@
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn btn-gold" onclick="go('emailCenter')">✉ Open Comm Center</button>
-              <button type="button" class="btn btn-ghost" onclick="go('cloudR2')">☁ Worker Diagnostics</button>
               <button type="button" class="btn btn-ghost" onclick="go('crm')">+ Add Lead</button>
+              <button type="button" class="btn btn-ghost" onclick="go('cloudR2')">☁ Worker / R2</button>
             </div>
           </div>
 
@@ -374,7 +329,7 @@
             <div class="card"><div class="kpi-label">Active Pipeline</div><div class="kpi-val" id="kpiVol">$0</div><div class="kpi-meta" id="kpiDeals">0 active deals</div></div>
             <div class="card"><div class="kpi-label">Est. Gross GCI (3%)</div><div class="kpi-val" id="kpiGci">$0</div><div class="kpi-meta">Pipeline projection</div></div>
             <div class="card"><div class="kpi-label">CRM Contacts</div><div class="kpi-val" id="kpiLeads">0</div><div class="kpi-meta" id="kpiHot">0 hot leads</div></div>
-            <div class="card"><div class="kpi-label">Emails Sent</div><div class="kpi-val" id="kpiEmails">0</div><div class="kpi-meta" id="kpiMilesMeta">0.0 mi logged</div></div>
+            <div class="card"><div class="kpi-label">Outreach Logged</div><div class="kpi-val" id="kpiEmails">0</div><div class="kpi-meta" id="kpiMilesMeta">0.0 mi logged</div></div>
           </div>
 
           <div class="grid grid-2">
@@ -404,40 +359,42 @@
             <button type="button" class="btn btn-gold" onclick="addLead()">Save Lead</button>
           </div>
           <div class="card">
-            <div class="card-title"><span>Directory</span><button type="button" class="btn btn-ghost btn-sm" onclick="quickExport('leads')">Copy Summary</button></div>
+            <div class="card-title"><span>Directory</span><button type="button" class="btn btn-ghost btn-sm" onclick="quickExport()">Copy JSON</button></div>
             <div class="table-wrap"><table><thead><tr><th>Name</th><th>Contact</th><th>Type</th><th>Tier</th><th>Source</th><th>Notes</th><th></th></tr></thead><tbody id="leadsBody"></tbody></table></div>
           </div>
         </section>
 
-        <!-- COMMUNICATION CENTER -->
+        <!-- BOLDTRAIL-STYLE COMMUNICATION CENTER -->
         <section class="view" id="view-emailCenter">
           <div class="page-head">
             <div>
-              <div class="eyebrow">Gmail via Cloudflare Worker /email &bull; Individual Plain-Text</div>
+              <div class="eyebrow">Link-Based Delivery &bull; BoldTrail-Style Workflow</div>
               <h1 class="page-title">Communication Center</h1>
+              <p class="page-sub">Share clickable listing &amp; form links instead of heavy attachments. Launch directly in Gmail/Mail, copy cleanly, or connect a server-side Email API later.</p>
             </div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <span class="badge" id="emConnBadge">Check Worker Settings</span>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="go('cloudR2')">⚙ Worker Settings</button>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span class="badge badge-ok" id="emModeBadge">Direct Mailto / Copy Mode</span>
+              <span class="badge" id="emConnBadge">Server API Optional</span>
             </div>
           </div>
 
           <div class="grid grid-2" style="margin-bottom:16px;">
+            <!-- COMPOSER -->
             <div class="card">
-              <div class="card-title"><span>1. Compose Email</span><span class="badge">Plain-Text Only</span></div>
+              <div class="card-title"><span>1. Recipient &amp; Composer</span><span class="badge">{property_link} &bull; {form_link}</span></div>
               <div class="grid grid-2">
                 <div class="field"><label>Select CRM Contact</label><select class="input" id="emCrmSelect" onchange="applyCrmRecipient()"><option value="">— Manual Entry —</option></select></div>
                 <div class="field"><label>Recipient Email (To)</label><input class="input" type="email" id="emTo" placeholder="client@example.com" /></div>
               </div>
               <div class="grid grid-2">
                 <div class="field">
-                  <label>Template Category</label>
+                  <label>Template Type</label>
                   <select class="input" id="emTemplate" onchange="applyEmailTemplate()">
                     <option value="custom">— Blank / Custom —</option>
-                    <option value="followup_new">Follow-Up: New Buyer / Lead</option>
-                    <option value="followup_oh">Follow-Up: Open House</option>
-                    <option value="prop_rec">Property Recommendation</option>
+                    <option value="listing_share">Send Listing(s) via {property_link}</option>
+                    <option value="form_sign">Send Form / Disclosure via {form_link}</option>
                     <option value="showing_confirm">Showing Confirmation</option>
+                    <option value="followup_new">New Buyer / Lead Follow-Up</option>
                     <option value="tx_update">Transaction Update</option>
                   </select>
                 </div>
@@ -450,106 +407,114 @@
                   </select>
                 </div>
               </div>
-              <div class="field"><label>Subject</label><input class="input" id="emSubject" placeholder="Subject line" /></div>
-              <div class="field"><label>Message Body (Plain Text)</label><textarea class="input" id="emMessage" rows="9"></textarea></div>
-              <div id="emStatusBanner" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:8px;font-size:12.5px;"></div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-gold" id="emPreviewBtn" onclick="openEmailConfirm()">Preview &amp; Send</button>
-                <button type="button" class="btn btn-ghost btn-sm" onclick="clearEmailComposer()">Clear</button>
+
+              <!-- MERGE LINK FIELDS (NO ATTACHMENTS) -->
+              <div class="grid grid-2">
+                <div class="field"><label>Listing / HAR URL ({property_link})</label><input class="input" type="url" id="emPropLink" placeholder="https://www.har.com/..." /></div>
+                <div class="field"><label>Form / Signing URL ({form_link})</label><input class="input" type="url" id="emFormLink" placeholder="https://drive.google.com/..." /></div>
               </div>
+
+              <div class="field"><label>Subject</label><input class="input" id="emSubject" placeholder="Subject line" /></div>
+              <div class="field"><label>Message Body (Plain Text)</label><textarea class="input" id="emMessage" rows="9" placeholder="Write your message or pick a template above..."></textarea></div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <button type="button" class="btn btn-gold" onclick="openInMailClient()">↗ Open in Gmail / Mail</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="copyEmailPart('full')">Copy Full Email</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="copyEmailPart('subject')">Copy Subject</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="logManualOutreach()">✓ Log Sent to CRM</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="sendViaServerApi()">Server API Send (Future)</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="clearEmailComposer()">Clear</button>
+              </div>
+              <div id="emStatusBanner" style="display:none;margin-top:10px;padding:10px 12px;border-radius:8px;font-size:12.5px;background:var(--surface-2);border:1px solid var(--border-subtle);"></div>
             </div>
 
+            <!-- LIVE PREVIEW + TEMPLATES + AI -->
             <div style="display:flex;flex-direction:column;gap:16px;">
               <div class="card">
-                <div class="card-title"><span>2. Gemini AI Email Assistant</span><span class="badge">POST /ai</span></div>
-                <div class="field"><label>Instruction / Context</label><textarea class="input" id="emAiPrompt" rows="3" placeholder="Draft a follow-up for Richmond homes under $400k..."></textarea></div>
-                <div class="grid grid-2">
-                  <div class="field"><label>Tone</label><select class="input" id="emAiTone"><option value="warm and consultative">Warm &amp; Consultative</option><option value="concise and direct">Concise &amp; Direct</option><option value="executive and polished">Executive &amp; Polished</option></select></div>
-                  <div class="field"><label>Action</label><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-gold btn-sm" id="emAiDraftBtn" onclick="aiDraftEmail('draft')">✨ Draft</button><button type="button" class="btn btn-ghost btn-sm" id="emAiRewriteBtn" onclick="aiDraftEmail('rewrite')">↻ Rewrite</button></div></div>
-                </div>
-              </div>
-              <div class="card">
-                <div class="card-title"><span>3. One-Tap Template Starters</span></div>
+                <div class="card-title"><span>2. Quick Template Buttons</span></div>
                 <div style="display:flex;flex-wrap:wrap;gap:7px;">
-                  <button type="button" class="btn btn-ghost btn-sm" onclick="quickEmailTpl('followup_new')">Follow-Up</button>
-                  <button type="button" class="btn btn-ghost btn-sm" onclick="quickEmailTpl('followup_oh')">Open House</button>
-                  <button type="button" class="btn btn-ghost btn-sm" onclick="quickEmailTpl('prop_rec')">Property Rec</button>
+                  <button type="button" class="btn btn-gold btn-sm" onclick="quickEmailTpl('listing_share')">🏡 Listing Link</button>
+                  <button type="button" class="btn btn-gold btn-sm" onclick="quickEmailTpl('form_sign')">📄 Form / Signing Link</button>
                   <button type="button" class="btn btn-ghost btn-sm" onclick="quickEmailTpl('showing_confirm')">Showing Confirm</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="quickEmailTpl('followup_new')">Buyer Follow-Up</button>
                   <button type="button" class="btn btn-ghost btn-sm" onclick="quickEmailTpl('tx_update')">Transaction Update</button>
                 </div>
+                <p style="font-size:11.5px;color:var(--text-dim);margin-top:10px;">
+                  Tip: Paste a HAR listing link into <code>{property_link}</code> or a Drive/R2/e-signature link into <code>{form_link}</code>—it merges automatically when you preview, copy, or launch Mail.
+                </p>
+              </div>
+
+              <div class="card">
+                <div class="card-title"><span>3. Live Merged Preview</span><button type="button" class="btn btn-ghost btn-sm" onclick="refreshEmailPreview()">Refresh Preview</button></div>
+                <div class="email-preview-body" id="emLivePreview">Select a template or start typing to preview merged links and signature.</div>
+              </div>
+
+              <div class="card">
+                <div class="card-title"><span>4. Gemini AI Draft Assistant</span><span class="badge">Optional /ai</span></div>
+                <div class="field"><label>Instruction</label><input class="input" id="emAiPrompt" placeholder="Write a warm follow-up with {property_link}..." /></div>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="aiDraftEmail('draft')">✨ Ask Gemini (if Worker configured)</button>
               </div>
             </div>
           </div>
 
           <div class="card">
-            <div class="card-title"><span>Email History (CRM Linked &amp; R2 Synced)</span><span class="badge" id="emHistoryCount">0 sent</span></div>
-            <div class="table-wrap"><table><thead><tr><th>Date</th><th>To</th><th>CRM Link</th><th>Subject</th><th>Status</th><th></th></tr></thead><tbody id="emHistoryBody"></tbody></table></div>
+            <div class="card-title"><span>Outreach &amp; Email Timeline (CRM Linked)</span><span class="badge" id="emHistoryCount">0 logged</span></div>
+            <div class="table-wrap"><table><thead><tr><th>Date</th><th>To</th><th>CRM Link</th><th>Subject</th><th>Method / Status</th><th></th></tr></thead><tbody id="emHistoryBody"></tbody></table></div>
           </div>
         </section>
 
-        <!-- CLOUDFLARE R2 & WORKER DIAGNOSTICS -->
+        <!-- CLOUDFLARE R2 & SERVER API SETTINGS -->
         <section class="view" id="view-cloudR2">
           <div class="page-head">
-            <div><div class="eyebrow">Worker Diagnostics &bull; R2 + AI + Email</div><h1 class="page-title">Cloudflare R2 &amp; Worker Sync</h1></div>
-            <span class="badge" id="r2Badge">Not Configured</span>
+            <div><div class="eyebrow">Optional Backend &bull; Ready For Resend / Postmark / Brevo</div><h1 class="page-title">Cloudflare R2 &amp; Server API</h1></div>
+            <span class="badge" id="r2Badge">Optional / Not Required</span>
           </div>
-
-          <div class="grid grid-2" style="margin-bottom:16px;">
+          <div class="grid grid-2">
             <div class="card">
-              <div class="card-title"><span>1. Worker Connection</span></div>
-              <div class="field"><label>Cloudflare Worker Root URL</label><input class="input" id="r2Url" placeholder="https://your-worker.workers.dev" /></div>
-              <div class="field"><label>Sync PIN (X-Sync-Pin)</label><input class="input" type="password" id="r2Pin" placeholder="Your private Worker PIN" /></div>
+              <div class="card-title"><span>1. Backend URL &amp; Key</span></div>
+              <div class="field"><label>Worker / Server API Root URL</label><input class="input" id="r2Url" placeholder="https://your-api-domain.com" /></div>
+              <div class="field"><label>Sync PIN (X-Sync-Pin)</label><input class="input" type="password" id="r2Pin" placeholder="Private PIN" /></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-gold btn-sm" onclick="r2SaveConfig()">Save Connection</button>
                 <button type="button" class="btn btn-ghost btn-sm" onclick="r2TestConnection()">Test Status</button>
-                <button type="button" class="btn btn-ghost btn-sm" onclick="copyWorkerDebug()">Copy Debug Info</button>
               </div>
-              <div id="r2DiagBox" class="email-preview-body" style="max-height:140px;margin-top:12px;">No diagnostic run yet.</div>
+              <div id="r2DiagBox" class="email-preview-body" style="max-height:130px;margin-top:10px;">No diagnostic run yet.</div>
             </div>
-
             <div class="card">
-              <div class="card-title"><span>2. Workspace Sync (?key=state.json)</span></div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <div class="card-title"><span>2. R2 Workspace Sync (?key=state.json)</span></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
                 <button type="button" class="btn btn-gold" onclick="r2PushState()">↑ Push To R2</button>
                 <button type="button" class="btn btn-ghost" onclick="r2PullState()">↓ Pull From R2</button>
               </div>
               <div class="row-card" style="font-size:12px;"><span>Last Sync</span><strong id="r2LastSync">Never</strong></div>
-              <div class="field" style="margin-top:10px;"><label>Upload File to R2</label><input class="input" type="file" id="r2File" /></div>
-              <div class="field"><label>Key Prefix</label><input class="input" id="r2Prefix" value="deals/" /></div>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="r2UploadFile()">Upload File To R2</button>
-              <div id="r2UploadOut" style="margin-top:8px;font-size:12px;"></div>
+              <p style="font-size:11.5px;color:var(--text-dim);margin-top:10px;">
+                When you connect a server-side Email API (Resend, Postmark, or Brevo) on a same-origin endpoint, this page drives <strong>Server API Send</strong> without browser CORS preflight blocks.
+              </p>
             </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title"><span>3. Test Gmail Delivery (POST /email)</span></div>
-            <div class="grid grid-3">
-              <div class="field" style="grid-column:span 2;"><label>Test Recipient Email</label><input class="input" type="email" id="r2TestEmailTo" placeholder="your-email@example.com" /></div>
-              <div class="field" style="justify-content:flex-end;"><button type="button" class="btn btn-gold" id="r2TestEmailBtn" onclick="sendTestEmail()">Send Test Email</button></div>
-            </div>
-            <div id="r2TestEmailOut" style="margin-top:8px;font-size:12.5px;"></div>
           </div>
         </section>
 
-        <!-- REMAINING EXISTING MODULES (compactly wired to same go() router) -->
+        <!-- REMAINING MODULES -->
         <section class="view" id="view-pipeline"><div class="page-head"><div><h1 class="page-title">Deals Pipeline</h1></div></div><div class="card" style="margin-bottom:16px;"><div class="grid grid-4"><div class="field"><label>Property</label><input class="input" id="dealName" /></div><div class="field"><label>Price ($)</label><input class="input" type="number" id="dealPrice" /></div><div class="field"><label>Stage</label><select class="input" id="dealStage"><option>Prospect</option><option>Under Contract</option><option>Closed</option></select></div><div class="field"><label>Date</label><input class="input" type="date" id="dealDate" /></div></div><button type="button" class="btn btn-gold" onclick="addDeal()">Add Deal</button></div><div class="card"><div class="table-wrap"><table><thead><tr><th>Property</th><th>Price</th><th>Est. GCI</th><th>Stage</th><th>Date</th><th></th></tr></thead><tbody id="dealsBody"></tbody></table></div></div></section>
         <section class="view" id="view-recruit"><div class="page-head"><div><h1 class="page-title">Recruiting &amp; Cap</h1></div></div><div class="card"><div class="grid grid-2"><div class="field"><label>Cap ($)</label><input class="input" type="number" id="capGoal" value="18000" oninput="saveCap()" /></div><div class="field"><label>Paid ($)</label><input class="input" type="number" id="capPaid" value="0" oninput="saveCap()" /></div></div><div class="prog-track"><div class="prog-fill" id="capBar" style="width:0%"></div></div><div id="capStats" style="margin-top:8px;"></div></div></section>
         <section class="view" id="view-matrix"><div class="page-head"><div><h1 class="page-title">Matrix Comps</h1></div></div><div class="card"><textarea class="input" id="mxInput" rows="4"></textarea><button type="button" class="btn btn-gold btn-sm" style="margin-top:8px;" onclick="parseComps()">Analyze</button><span class="badge" id="mxAvg" style="margin-left:8px;">$0 / SqFt</span><div class="table-wrap" style="margin-top:10px;"><table><thead><tr><th>Address</th><th>Status</th><th>Price</th><th>SqFt</th><th>$/SqFt</th></tr></thead><tbody id="mxBody"></tbody></table></div></div></section>
         <section class="view" id="view-math"><div class="page-head"><div><h1 class="page-title">Math &amp; CDA</h1></div></div><div class="card"><div class="grid grid-3"><div class="field"><label>Price</label><input class="input" type="number" id="cdaPrice" value="400000" oninput="calcCda()" /></div><div class="field"><label>Rate %</label><input class="input" type="number" id="cdaRate" value="3.0" oninput="calcCda()" /></div><div class="field"><label>Split %</label><input class="input" type="number" id="cdaSplit" value="80" oninput="calcCda()" /></div></div><div class="row-card"><span>GCI</span><strong id="cdaGci">$12,000.00</strong></div><div class="row-card"><span>Net</span><strong id="cdaNet">$9,600.00</strong></div></div></section>
-        <section class="view" id="view-interview"><div class="page-head"><div><h1 class="page-title">Client Interview</h1></div></div><div class="card"><div class="field"><label>Notes</label><textarea class="input iv" data-key="notes" data-lbl="Notes" rows="6" oninput="saveIv()"></textarea></div></div></section>
-        <section class="view" id="view-guidance"><div class="page-head"><div><h1 class="page-title">TREC Guidance</h1></div></div><div class="card"><div id="compList"></div></div></section>
-        <section class="view" id="view-refresher"><div class="page-head"><div><h1 class="page-title">Process Refresher</h1></div></div><div class="card"><p>Verify Texas MUD Notices before contract execution, model un-exempted tax resets, and confirm wire instructions by phone.</p></div></section>
-        <section class="view" id="view-scripts"><div class="page-head"><div><h1 class="page-title">Call Lab</h1></div></div><div class="card"><textarea class="input" id="csOutput" rows="6">Hey [Name], James Wilson with Dean & Co. Realty — checking in on your Houston/Richmond home goals.</textarea></div></section>
-        <section class="view" id="view-social"><div class="page-head"><div><h1 class="page-title">Social Studio</h1></div></div><div class="card"><textarea class="input" id="smScript" rows="6">HOOK: What $400k gets you in Richmond, TX with full MUD/tax transparency.</textarea></div></section>
-        <section class="view" id="view-mudPlaybook"><div class="page-head"><div><h1 class="page-title">Rates &amp; MUD Playbook</h1></div></div><div class="card"><p>Compare seller-paid 2-1 buydowns against price cuts and disclose full PITI + MUD + HOA.</p></div></section>
-        <section class="view" id="view-ai-ops"><div class="page-head"><div><h1 class="page-title">AI Ops</h1></div></div><div class="card"><input class="input" id="aiTopic" placeholder="Topic..." style="margin-bottom:8px;" /><button type="button" class="btn btn-gold btn-sm" onclick="genAiDraftLive()">✨ Ask Live Gemini</button><textarea class="input" id="aiOut" rows="6" style="margin-top:8px;"></textarea></div></section>
-        <section class="view" id="view-campaigns"><div class="page-head"><div><h1 class="page-title">Campaigns</h1></div></div><div class="card" id="campList">Active campaigns sync via state.json.</div></section>
-        <section class="view" id="view-studio"><div class="page-head"><div><h1 class="page-title">Media Studio</h1></div></div><div class="card" id="studioList">Shot list ready.</div></section>
+        <section class="view" id="view-interview"><div class="page-head"><div><h1 class="page-title">Client Interview</h1></div></div><div class="card"><div class="field"><label>Notes</label><textarea class="input iv" data-key="notes" rows="6" oninput="saveIv()"></textarea></div></div></section>
+        <section class="view" id="view-guidance"><div class="page-head"><div><h1 class="page-title">TREC Guidance</h1></div></div><div class="card">Verify Texas MUD Notices prior to contract execution and model un-exempted tax resets.</div></section>
+        <section class="view" id="view-refresher"><div class="page-head"><div><h1 class="page-title">Process Refresher</h1></div></div><div class="card">Confirm wire instructions by phone using a verified number.</div></section>
+        <section class="view" id="view-scripts"><div class="page-head"><div><h1 class="page-title">Call Lab</h1></div></div><div class="card"><textarea class="input" rows="5">Hey [Name], James Wilson with Dean &amp; Co. Realty — checking in on your Houston/Richmond home goals.</textarea></div></section>
+        <section class="view" id="view-social"><div class="page-head"><div><h1 class="page-title">Social Studio</h1></div></div><div class="card"><textarea class="input" rows="5">HOOK: What $400k gets you in Richmond, TX with full MUD/tax transparency.</textarea></div></section>
+        <section class="view" id="view-mudPlaybook"><div class="page-head"><div><h1 class="page-title">Rates &amp; MUD Playbook</h1></div></div><div class="card">Compare seller-paid 2-1 buydowns against price cuts and disclose full PITI + MUD + HOA.</div></section>
+        <section class="view" id="view-ai-ops"><div class="page-head"><div><h1 class="page-title">AI Ops</h1></div></div><div class="card">Use Communication Center templates for fast client-ready outreach.</div></section>
+        <section class="view" id="view-campaigns"><div class="page-head"><div><h1 class="page-title">Campaigns</h1></div></div><div class="card">Active campaigns save in local storage / Export Hub JSON.</div></section>
+        <section class="view" id="view-studio"><div class="page-head"><div><h1 class="page-title">Media Studio</h1></div></div><div class="card">Shot list ready.</div></section>
         <section class="view" id="view-market"><div class="page-head"><div><h1 class="page-title">Market Data</h1></div></div><div class="card">HAR SFH Median: $312,500 &bull; 30-Yr Fixed: 7.21%</div></section>
-        <section class="view" id="view-news"><div class="page-head"><div><h1 class="page-title">News &amp; Alerts</h1></div></div><div class="card" id="newsList">No alerts yet.</div></section>
+        <section class="view" id="view-news"><div class="page-head"><div><h1 class="page-title">News &amp; Alerts</h1></div></div><div class="card">No alerts yet.</div></section>
         <section class="view" id="view-ops"><div class="page-head"><div><h1 class="page-title">Brokerage Ops</h1></div></div><div class="card"><div style="display:flex;gap:8px;margin-bottom:10px;"><input class="input" id="taskTxt" placeholder="New task..." /><button type="button" class="btn btn-gold btn-sm" onclick="addTask()">Add</button></div><div id="tasksList"></div><div class="grid grid-3" style="margin-top:14px;"><input class="input" type="date" id="mileDate" /><input class="input" id="milePurp" placeholder="Showing" /><input class="input" type="number" step="0.1" id="mileAmt" placeholder="12.0" /></div><button type="button" class="btn btn-ghost btn-sm" onclick="addMile()">Log Miles</button><div id="mileList" style="margin-top:8px;"></div></div></section>
         <section class="view" id="view-concepts"><div class="page-head"><div><h1 class="page-title">Concepts</h1></div></div><div class="card">Real People. Real Moves. Real Results.</div></section>
-        <section class="view" id="view-netSheet"><div class="page-head"><div><h1 class="page-title">Seller Net Sheet</h1></div></div><div class="card">Use Math &amp; CDA or Deal Room for live deal notes.</div></section>
+        <section class="view" id="view-netSheet"><div class="page-head"><div><h1 class="page-title">Seller Net Sheet</h1></div></div><div class="card">Use Math &amp; CDA for quick estimates.</div></section>
         <section class="view" id="view-pitiMud"><div class="page-head"><div><h1 class="page-title">PITI + MUD</h1></div></div><div class="card">Model principal, interest, taxes, MUD, insurance, and HOA.</div></section>
         <section class="view" id="view-repairs"><div class="page-head"><div><h1 class="page-title">Repair Negotiator</h1></div></div><div class="card">Track option-period repair requests and credits.</div></section>
         <section class="view" id="view-openHouse"><div class="page-head"><div><h1 class="page-title">Open House Sign-In</h1></div></div><div class="card">Add visitors directly into CRM &amp; Leads.</div></section>
@@ -557,8 +522,8 @@
         <section class="view" id="view-aiAudit"><div class="page-head"><div><h1 class="page-title">Compliance Audit</h1></div></div><div class="card">Verify Dean &amp; Co. Realty branding and Fair Housing compliance.</div></section>
         <section class="view" id="view-watchlist"><div class="page-head"><div><h1 class="page-title">Watchlist</h1></div></div><div class="card">Pin target Houston/Richmond ZIP codes.</div></section>
         <section class="view" id="view-dealRoom"><div class="page-head"><div><h1 class="page-title">Client Deal Room</h1></div></div><div class="card"><input class="input" id="drAddr" placeholder="Property address" oninput="saveDealRoom()" /></div></section>
-        <section class="view" id="view-launchPacket"><div class="page-head"><div><h1 class="page-title">Listing Launch Packet</h1></div></div><div class="card"><textarea class="input" id="lpPreview" rows="6" readonly></textarea></div></section>
-        <section class="view" id="view-exportHub"><div class="page-head"><div><h1 class="page-title">Export &amp; Import Hub</h1></div></div><div class="card"><button type="button" class="btn btn-gold btn-sm" onclick="loadBackup()">Load JSON</button><textarea class="input" id="jsonBox" rows="10" style="margin-top:8px;"></textarea></div></section>
+        <section class="view" id="view-launchPacket"><div class="page-head"><div><h1 class="page-title">Listing Launch Packet</h1></div></div><div class="card">Paste your hosted packet link into the Communication Center <code>{form_link}</code> field.</div></section>
+        <section class="view" id="view-exportHub"><div class="page-head"><div><h1 class="page-title">Export &amp; Import Hub</h1></div></div><div class="card"><button type="button" class="btn btn-gold btn-sm" onclick="loadBackup()">Load JSON</button><button type="button" class="btn btn-ghost btn-sm" onclick="restoreBackup()">Restore JSON</button><textarea class="input" id="jsonBox" rows="10" style="margin-top:8px;"></textarea></div></section>
       </main>
 
       <footer class="footer">Dean &amp; Co. Realty &bull; Real People. Real Moves. Real Results. &bull; James Wilson</footer>
@@ -568,8 +533,8 @@
   <nav class="bottom-dock">
     <button type="button" class="dock-btn active" data-view="dashboard" onclick="go('dashboard')"><span>◈</span><span>Home</span></button>
     <button type="button" class="dock-btn" data-view="crm" onclick="go('crm')"><span>◎</span><span>CRM</span></button>
-    <button type="button" class="dock-btn" data-view="emailCenter" onclick="go('emailCenter')"><span>✉</span><span>Email</span></button>
-    <button type="button" class="dock-btn" data-view="cloudR2" onclick="go('cloudR2')"><span>☁</span><span>R2</span></button>
+    <button type="button" class="dock-btn" data-view="emailCenter" onclick="go('emailCenter')"><span>✉</span><span>Comm</span></button>
+    <button type="button" class="dock-btn" data-view="exportHub" onclick="go('exportHub')"><span>⟠</span><span>Backup</span></button>
   </nav>
 
   <div id="toast"></div>
@@ -587,32 +552,24 @@
       market: 'Market Data', news: 'News & Alerts', ops: 'Brokerage Ops', concepts: 'Concepts',
       netSheet: 'Seller Net Sheet', pitiMud: 'PITI + MUD', repairs: 'Repair Negotiator', openHouse: 'Open House',
       equityRadar: 'Equity Radar', aiAudit: 'Compliance Audit', watchlist: 'Watchlist', dealRoom: 'Client Deal Room',
-      launchPacket: 'Listing Launch Packet', exportHub: 'Export & Import Hub', cloudR2: 'Cloudflare R2 & Worker Sync'
+      launchPacket: 'Listing Launch Packet', exportHub: 'Export & Import Hub', cloudR2: 'Cloudflare R2 & Server API'
     };
-
-    function defaultState() {
-      return {
-        leads: [], deals: [], tasks: [], mileage: [], emailHistory: [],
-        capGoal: 18000, capPaid: 0, comps: [], interview: {},
-        dealRoom: { addr: '' }
-      };
-    }
-
-    let state = defaultState();
-    try {
-      const saved = localStorage.getItem(KEY);
-      if (saved) state = Object.assign(defaultState(), JSON.parse(saved));
-    } catch (e) {}
-    if (!Array.isArray(state.emailHistory)) state.emailHistory = [];
-
-    let emailSending = false;
-    let pendingPayload = null;
 
     const EMAIL_SIGNATURES = {
       full: '\n\n--\nJames Wilson\nLicensed Texas Real Estate Agent | Dean & Co. Realty\nTap In With James — Real People. Real Moves. Real Results.\nGreater Houston & Richmond, TX',
       compact: '\n\n— James Wilson | Dean & Co. Realty (Tap In With James)',
       none: ''
     };
+
+    function defaultState() {
+      return { leads: [], deals: [], tasks: [], mileage: [], emailHistory: [], capGoal: 18000, capPaid: 0, comps: [], interview: {}, dealRoom: { addr: '' } };
+    }
+    let state = defaultState();
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved) state = Object.assign(defaultState(), JSON.parse(saved));
+    } catch (e) {}
+    if (!Array.isArray(state.emailHistory)) state.emailHistory = [];
 
     function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
@@ -624,7 +581,7 @@
       if (!el) return;
       el.textContent = msg; el.classList.add('show');
       clearTimeout(window.__t);
-      window.__t = setTimeout(() => el.classList.remove('show'), 2800);
+      window.__t = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
     function applyTheme(m) {
@@ -646,221 +603,38 @@
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
-    // Single source of truth for Worker config
-    function getWorkerCfg() {
-      try { return JSON.parse(localStorage.getItem(R2_CFG_KEY) || '{}'); } catch (e) { return {}; }
-    }
-    function setDiag(text) {
-      const el = document.getElementById('r2DiagBox');
-      if (el) el.textContent = text;
-    }
-    function updateWorkerBadges(label, ok) {
-      const b = document.getElementById('r2Badge');
-      if (b) { b.textContent = label; b.className = 'badge' + (ok ? ' badge-ok' : ' badge-hot'); }
-      const top = document.getElementById('workerTopStatus');
-      if (top) top.innerHTML = `<span class="dot-ok" style="background:${ok ? 'var(--success)' : 'var(--danger)'};box-shadow:none;"></span><span>${esc(label)}</span>`;
-      const emB = document.getElementById('emConnBadge');
-      if (emB) { emB.textContent = ok ? 'Worker Ready' : label; emB.className = 'badge' + (ok ? ' badge-ok' : ' badge-hot'); }
-    }
-    function loadR2UI() {
-      const cfg = getWorkerCfg();
-      const u = document.getElementById('r2Url');
-      const p = document.getElementById('r2Pin');
-      const ls = document.getElementById('r2LastSync');
-      if (u && cfg.url) u.value = cfg.url;
-      if (p && cfg.pin) p.value = cfg.pin;
-      if (ls && cfg.lastSync) ls.textContent = cfg.lastSync;
-      if (cfg.url && cfg.pin) updateWorkerBadges('Configured', true);
-      else updateWorkerBadges('Not Configured', false);
-    }
-    function r2SaveConfig() {
-      const url = (document.getElementById('r2Url')?.value || '').trim().replace(/\/+$/, '');
-      const pin = (document.getElementById('r2Pin')?.value || '').trim();
-      if (!url || !pin) {
-        setDiag('Missing Worker URL or Sync PIN.');
-        return toast('Enter Worker URL and PIN');
-      }
-      const prev = getWorkerCfg();
-      localStorage.setItem(R2_CFG_KEY, JSON.stringify({ ...prev, url, pin }));
-      updateWorkerBadges('Configured', true);
-      setDiag(`Saved URL: ${url}\nPIN length: ${pin.length} chars`);
-      renderEmailCenter();
-      toast('Worker settings saved');
-    }
-    function copyWorkerDebug() {
-      const cfg = getWorkerCfg();
-      const txt = `URL: ${cfg.url || '(none)'}\nPIN set: ${cfg.pin ? 'yes' : 'no'}\nEndpoints: GET/PUT ?key=state.json, POST /ai, POST /email`;
-      navigator.clipboard?.writeText(txt).catch(() => {});
-      setDiag(txt);
-      toast('Debug info copied');
-    }
-
-    async function workerFetch(pathWithQuery, options = {}) {
-      const cfg = getWorkerCfg();
-      if (!cfg.url || !cfg.pin) {
-        throw new Error('Worker URL and Sync PIN are not configured in Cloudflare R2 & Worker Sync.');
-      }
-      const base = cfg.url.replace(/\/+$/, '');
-      const url = base + (pathWithQuery.startsWith('?') || pathWithQuery.startsWith('/') ? pathWithQuery : '/' + pathWithQuery);
-      const headers = Object.assign(
-        { 'X-Sync-Pin': cfg.pin },
-        options.headers || {}
-      );
-      const res = await fetch(url, { ...options, mode: 'cors', headers });
-      const rawText = await res.text();
-      let json = null;
-      try { json = JSON.parse(rawText); } catch (e) {}
-      return { res, rawText, json, url };
-    }
-
-    async function r2TestConnection() {
-      try {
-        const { res, rawText, url } = await workerFetch('?key=state.json', { method: 'GET' });
-        setDiag(`GET ${url}\nHTTP ${res.status}\n${rawText.slice(0, 220)}`);
-        if (res.status === 401) { updateWorkerBadges('HTTP 401 PIN', false); return toast('Invalid X-Sync-Pin'); }
-        if (res.status === 404) { updateWorkerBadges('Connected (Empty)', true); return toast('Connected — ready for Push'); }
-        if (res.ok) { updateWorkerBadges('Connected', true); return toast('Worker connected'); }
-        updateWorkerBadges('HTTP ' + res.status, false);
-        toast('Worker returned HTTP ' + res.status);
-      } catch (err) {
-        updateWorkerBadges('Network Error', false);
-        setDiag(`GET failed: ${err.message}\nCheck Worker CORS (OPTIONS/headers) and URL.`);
-        toast('Worker unreachable');
-      }
-    }
-
-    async function r2PushState() {
-      try {
-        const { res, rawText, url } = await workerFetch('?key=state.json', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(state)
-        });
-        setDiag(`PUT ${url}\nHTTP ${res.status}\n${rawText.slice(0, 220)}`);
-        if (!res.ok) return toast('Push failed (HTTP ' + res.status + ')');
-        const stamp = new Date().toLocaleString();
-        const cfg = getWorkerCfg();
-        localStorage.setItem(R2_CFG_KEY, JSON.stringify({ ...cfg, lastSync: 'Pushed ' + stamp }));
-        document.getElementById('r2LastSync').textContent = 'Pushed ' + stamp;
-        updateWorkerBadges('Synced', true);
-        toast('Pushed to R2');
-      } catch (err) {
-        setDiag(`PUT failed: ${err.message}`);
-        toast('Push error: ' + err.message);
-      }
-    }
-
-    async function r2PullState() {
-      try {
-        const { res, json, rawText, url } = await workerFetch('?key=state.json', { method: 'GET' });
-        setDiag(`GET ${url}\nHTTP ${res.status}\n${rawText.slice(0, 220)}`);
-        if (res.status === 404) return toast('No state.json in R2 yet');
-        if (!res.ok || !json) return toast('Pull failed (HTTP ' + res.status + ')');
-        state = Object.assign(defaultState(), json);
-        if (!Array.isArray(state.emailHistory)) state.emailHistory = [];
-        save(); renderAll();
-        const stamp = new Date().toLocaleString();
-        const cfg = getWorkerCfg();
-        localStorage.setItem(R2_CFG_KEY, JSON.stringify({ ...cfg, lastSync: 'Pulled ' + stamp }));
-        document.getElementById('r2LastSync').textContent = 'Pulled ' + stamp;
-        updateWorkerBadges('Synced', true);
-        toast('Pulled from R2');
-      } catch (err) {
-        setDiag(`GET failed: ${err.message}`);
-        toast('Pull error: ' + err.message);
-      }
-    }
-
-    async function r2UploadFile() {
-      const input = document.getElementById('r2File');
-      const file = input?.files?.[0];
-      if (!file) return toast('Choose a file first');
-      const prefix = (document.getElementById('r2Prefix')?.value || '').trim();
-      const key = encodeURIComponent(prefix + Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_'));
-      try {
-        const { res } = await workerFetch('?key=' + key, {
-          method: 'PUT',
-          headers: { 'Content-Type': file.type || 'application/octet-stream' },
-          body: file
-        });
-        document.getElementById('r2UploadOut').textContent = res.ok ? `Uploaded ${decodeURIComponent(key)}` : `Upload failed (HTTP ${res.status})`;
-        if (res.ok) { input.value = ''; toast('Uploaded to R2'); }
-      } catch (err) {
-        document.getElementById('r2UploadOut').textContent = 'Upload error: ' + err.message;
-      }
-    }
-
-    // Gemini AI via POST /ai
-    async function askGemini(prompt, systemInstruction) {
-      const { res, json, rawText } = await workerFetch('/ai', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt, systemInstruction, model: 'gemini-4-hydrogen' })
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}: ${rawText.slice(0, 140)}`);
-      const text = json?.candidates?.[0]?.content?.parts?.[0]?.text || json?.text || '';
-      if (!text) throw new Error('Empty Gemini response');
-      return text;
-    }
-    window.askGemini = askGemini;
-
-    async function genAiDraftLive() {
-      const topic = (document.getElementById('aiTopic')?.value || '').trim() || 'Greater Houston real estate';
-      const out = document.getElementById('aiOut');
-      out.value = 'Drafting with Gemini...';
-      try {
-        out.value = await askGemini(topic, 'You are advising James Wilson (Dean & Co. Realty, Tap In With James).');
-      } catch (err) {
-        out.value = 'Error: ' + err.message;
-      }
-    }
-
-    // Gmail via POST /email (strict success: true check, no auto-retry)
-    async function sendWorkerEmail(to, subject, message) {
-      const { res, json, rawText, url } = await workerFetch('/email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ to, subject, message })
-      });
-      setDiag(`POST ${url}\nHTTP ${res.status}\n${rawText.slice(0, 240)}`);
-      if (!res.ok) {
-        return { ok: false, uncertain: res.status >= 500, detail: `HTTP ${res.status}: ${(json?.error || json?.message || rawText).slice(0, 160)}` };
-      }
-      if (json && json.success === true) {
-        return { ok: true, uncertain: false, detail: json.message || 'Sent via Gmail Worker' };
-      }
-      return { ok: false, uncertain: true, detail: json?.error || 'Worker did not return success: true (no auto-retry).' };
-    }
-
     function extractEmail(str) {
       const m = String(str || '').match(/[^\s,;<>()]+@[^\s,;<>()]+\.[^\s,;<>()]{2,}/);
       return m ? m[0] : '';
     }
 
-    function renderEmailCenter() {
-      const cfg = getWorkerCfg();
-      updateWorkerBadges(cfg.url && cfg.pin ? 'Worker Ready' : 'Configure Worker', Boolean(cfg.url && cfg.pin));
-      const sel = document.getElementById('emCrmSelect');
-      if (sel) {
-        const prev = sel.value;
-        sel.innerHTML = '<option value="">— Manual Entry —</option>' +
-          state.leads.map((l, i) => `<option value="${i}">${esc(l.name)} (${esc(extractEmail(l.contact) || l.contact || 'no email')})</option>`).join('');
-        if (prev && state.leads[Number(prev)]) sel.value = prev;
-      }
-      const hist = state.emailHistory;
-      document.getElementById('emHistoryCount').textContent = `${hist.filter(e => e.status === 'Sent').length} sent / ${hist.length} total`;
-      document.getElementById('emHistoryBody').innerHTML = hist.length ? hist.map((h, i) =>
-        `<tr><td>${esc(h.date)}</td><td>${esc(h.to)}</td><td>${esc(h.leadName || 'Manual')}</td><td><strong>${esc(h.subject)}</strong></td><td><span class="badge ${h.status === 'Sent' ? 'badge-ok' : 'badge-hot'}" title="${esc(h.detail || '')}">${esc(h.status)}</span></td><td><button type="button" class="btn btn-danger btn-sm" onclick="delEmailHistory(${i})">×</button></td></tr>`
-      ).join('') : '<tr><td colspan="6" style="color:var(--text-2);">No email history yet.</td></tr>';
+    function getMergedBody() {
+      const raw = (document.getElementById('emMessage')?.value || '').trim();
+      const propLink = (document.getElementById('emPropLink')?.value || '').trim();
+      const formLink = (document.getElementById('emFormLink')?.value || '').trim();
+      let merged = raw
+        .replace(/\{property_link\}/gi, propLink || '[Insert Listing Link]')
+        .replace(/\{form_link\}/gi, formLink || '[Insert Form / Signing Link]');
+      const sig = EMAIL_SIGNATURES[document.getElementById('emSignature')?.value || 'full'] || '';
+      if (sig && !merged.includes('Dean & Co. Realty')) merged += sig;
+      return merged;
+    }
+
+    function refreshEmailPreview() {
+      const el = document.getElementById('emLivePreview');
+      if (!el) return;
+      const to = (document.getElementById('emTo')?.value || '').trim() || '[recipient@example.com]';
+      const subj = (document.getElementById('emSubject')?.value || '').trim() || '[Subject]';
+      el.textContent = `TO: ${to}\nSUBJECT: ${subj}\n\n${getMergedBody()}`;
     }
 
     function applyCrmRecipient() {
-      const idx = Number(document.getElementById('emCrmSelect')?.value);
-      const lead = state.leads[idx];
-      if (!lead) return;
-      const em = extractEmail(lead.contact);
+      const idx = document.getElementById('emCrmSelect').value;
+      if (idx === '' || !state.leads[Number(idx)]) return;
+      const em = extractEmail(state.leads[Number(idx)].contact);
       if (em) document.getElementById('emTo').value = em;
-      else toast('No email found on that CRM contact');
+      else toast('No email on that CRM record — enter manually');
+      refreshEmailPreview();
     }
 
     function composeEmailForLead(idx) {
@@ -870,122 +644,191 @@
     }
 
     function applyEmailTemplate() {
-      const k = document.getElementById('emTemplate')?.value;
-      const idx = Number(document.getElementById('emCrmSelect')?.value);
-      const name = state.leads[idx]?.name?.split(/\s+/)[0] || 'there';
+      const k = document.getElementById('emTemplate').value;
+      const idx = document.getElementById('emCrmSelect').value;
+      const name = idx !== '' && state.leads[Number(idx)] ? state.leads[Number(idx)].name.split(/\s+/)[0] : 'there';
       const tpls = {
-        followup_new: { s: 'Checking in on your Houston / Richmond home search', b: `Hi ${name},\n\nWanted to check in on your home search and share current PITI + MUD payment breakdowns or 2-1 buydown options.` },
-        followup_oh: { s: 'Great meeting you at the open house', b: `Hi ${name},\n\nThanks for stopping by! Reply if you would like similar homes in the area.` },
-        prop_rec: { s: 'Property recommendations for you', b: `Hi ${name},\n\nHere are 3 homes matching your criteria:\n1. [Address] — [Price]\n2. [Address] — [Price]\n3. [Address] — [Price]` },
-        showing_confirm: { s: 'Showing confirmation', b: `Hi ${name},\n\nConfirming your showing at [Address] on [Date] at [Time] CST.` },
-        tx_update: { s: `Transaction update: ${state.dealRoom?.addr || '[Property Address]'}`, b: `Hi ${name},\n\nQuick update on ${state.dealRoom?.addr || 'your contract'}. Call title using a verified number before wiring funds.` }
+        listing_share: {
+          s: 'Property recommendation for you — Tap In With James',
+          b: `Hi ${name},\n\nHere is a property I pulled that matches what we discussed:\n{property_link}\n\nTake a look at the photos and layout, and let me know if you want the full PITI + MUD monthly payment breakdown or a private showing!`
+        },
+        form_sign: {
+          s: 'Action needed: real estate form & disclosure link',
+          b: `Hi ${name},\n\nPlease review and complete the form/document using the secure link below:\n{form_link}\n\nReply here or text me once you've had a chance to look it over so I can answer any questions.`
+        },
+        showing_confirm: {
+          s: 'Showing confirmation',
+          b: `Hi ${name},\n\nConfirming our private showing at:\n{property_link}\n\nDate: [Day, Month Date]\nTime: [Time] CST\nMeeting Point: Front driveway\n\nReply anytime if your schedule shifts.`
+        },
+        followup_new: {
+          s: 'Checking in on your Houston / Richmond home search',
+          b: `Hi ${name},\n\nChecking back in on your home search! Whenever you're ready, I can send curated listings plus full PITI + MUD + HOA numbers and seller-credit / 2-1 buydown comparisons.`
+        },
+        tx_update: {
+          s: `Transaction update: ${state.dealRoom?.addr || '[Property Address]'}`,
+          b: `Hi ${name},\n\nQuick update on ${state.dealRoom?.addr || 'your transaction'}. Everything is tracking toward our next milestone.\n\nDocument / Status Link: {form_link}\n\nPlease call the title officer at a verified phone number before sending any wire transfers.`
+        }
       };
       if (tpls[k]) {
         document.getElementById('emSubject').value = tpls[k].s;
         document.getElementById('emMessage').value = tpls[k].b;
       }
+      refreshEmailPreview();
     }
-    function quickEmailTpl(k) { document.getElementById('emTemplate').value = k; applyEmailTemplate(); }
-    function clearEmailComposer() { ['emCrmSelect','emTo','emSubject','emMessage'].forEach(id => document.getElementById(id).value = ''); }
+
+    function quickEmailTpl(k) {
+      document.getElementById('emTemplate').value = k;
+      applyEmailTemplate();
+      toast('Template loaded');
+    }
+
+    function clearEmailComposer() {
+      ['emCrmSelect','emTo','emPropLink','emFormLink','emSubject','emMessage'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('emTemplate').value = 'custom';
+      refreshEmailPreview();
+    }
+
+    function setEmBanner(txt) {
+      const b = document.getElementById('emStatusBanner');
+      if (!b) return;
+      b.style.display = 'block';
+      b.textContent = txt;
+    }
+
+    function openInMailClient() {
+      const to = (document.getElementById('emTo').value || '').trim();
+      const subj = (document.getElementById('emSubject').value || '').trim();
+      const body = getMergedBody();
+      if (!EMAIL_RE.test(to)) return toast('Enter a valid recipient email');
+      if (!subj) return toast('Enter a subject line');
+      const mailto = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+      addHistoryRecord(to, subj, 'Opened in Mail');
+      setEmBanner('Launched your mail app with merged links and signature.');
+    }
+
+    async function copyEmailPart(which) {
+      const subj = (document.getElementById('emSubject').value || '').trim();
+      const body = getMergedBody();
+      const text = which === 'subject' ? subj : (which === 'full' ? `Subject: ${subj}\n\n${body}` : body);
+      if (!text.trim()) return toast('Nothing to copy');
+      try { await navigator.clipboard.writeText(text); } catch (e) {}
+      toast(which === 'subject' ? 'Subject copied!' : 'Email copied — paste into Gmail!');
+    }
+
+    function addHistoryRecord(to, subject, status) {
+      const idx = document.getElementById('emCrmSelect').value;
+      const leadName = idx !== '' && state.leads[Number(idx)] ? state.leads[Number(idx)].name : 'Manual';
+      state.emailHistory.unshift({ date: new Date().toLocaleString(), to, leadName, subject, status });
+      save(); renderAll();
+    }
+
+    function logManualOutreach() {
+      const to = (document.getElementById('emTo').value || '').trim();
+      const subj = (document.getElementById('emSubject').value || '').trim() || '(No subject)';
+      if (!to) return toast('Enter recipient email first');
+      addHistoryRecord(to, subj, 'Logged Sent');
+      toast('Logged to CRM timeline');
+    }
+
     function delEmailHistory(i) { state.emailHistory.splice(i, 1); save(); renderAll(); }
 
-    function buildFinalMessage(raw) {
-      const sig = EMAIL_SIGNATURES[document.getElementById('emSignature')?.value || 'full'] || '';
-      const clean = String(raw || '').trim();
-      return sig && !clean.includes('Dean & Co. Realty') ? clean + sig : clean;
+    function renderEmailCenter() {
+      const sel = document.getElementById('emCrmSelect');
+      if (sel) {
+        const prev = sel.value;
+        sel.innerHTML = '<option value="">— Manual Entry —</option>' +
+          state.leads.map((l, i) => `<option value="${i}">${esc(l.name)} (${esc(extractEmail(l.contact) || l.contact || 'no email')})</option>`).join('');
+        if (prev && state.leads[Number(prev)]) sel.value = prev;
+      }
+      const list = state.emailHistory;
+      document.getElementById('emHistoryCount').textContent = `${list.length} logged`;
+      document.getElementById('emHistoryBody').innerHTML = list.length ? list.map((h, i) =>
+        `<tr><td>${esc(h.date)}</td><td>${esc(h.to)}</td><td>${esc(h.leadName)}</td><td><strong>${esc(h.subject)}</strong></td><td><span class="badge ${h.status.includes('Sent') ? 'badge-ok' : ''}">${esc(h.status)}</span></td><td><button type="button" class="btn btn-danger btn-sm" onclick="delEmailHistory(${i})">×</button></td></tr>`
+      ).join('') : '<tr><td colspan="6" style="color:var(--text-2);">No outreach logged yet.</td></tr>';
+      refreshEmailPreview();
     }
 
-    function openEmailConfirm() {
-      if (emailSending) return;
+    // Optional future server-side API hook (Resend / Postmark / Brevo)
+    function getWorkerCfg() { try { return JSON.parse(localStorage.getItem(R2_CFG_KEY) || '{}'); } catch (e) { return {}; } }
+    function loadR2UI() {
+      const cfg = getWorkerCfg();
+      if (cfg.url) document.getElementById('r2Url').value = cfg.url;
+      if (cfg.pin) document.getElementById('r2Pin').value = cfg.pin;
+      if (cfg.lastSync) document.getElementById('r2LastSync').textContent = cfg.lastSync;
+    }
+    function r2SaveConfig() {
+      const url = (document.getElementById('r2Url').value || '').trim().replace(/\/+$/, '');
+      const pin = (document.getElementById('r2Pin').value || '').trim();
+      if (!url || !pin) return toast('Enter URL and PIN');
+      localStorage.setItem(R2_CFG_KEY, JSON.stringify({ ...getWorkerCfg(), url, pin }));
+      document.getElementById('r2DiagBox').textContent = `Saved: ${url}`;
+      toast('Saved server settings');
+    }
+    async function workerFetch(path, opts = {}) {
+      const cfg = getWorkerCfg();
+      if (!cfg.url || !cfg.pin) throw new Error('Configure Server URL & PIN first in Cloudflare R2 & Server API.');
+      const res = await fetch(cfg.url + path, { ...opts, mode: 'cors', headers: Object.assign({ 'X-Sync-Pin': cfg.pin }, opts.headers || {}) });
+      const raw = await res.text();
+      let json = null; try { json = JSON.parse(raw); } catch (e) {}
+      return { res, raw, json };
+    }
+    async function r2TestConnection() {
+      try {
+        const { res, raw } = await workerFetch('?key=state.json', { method: 'GET' });
+        document.getElementById('r2DiagBox').textContent = `HTTP ${res.status}\n${raw.slice(0, 180)}`;
+      } catch (e) {
+        document.getElementById('r2DiagBox').textContent = `Error: ${e.message}`;
+      }
+    }
+    async function r2PushState() {
+      try {
+        const { res } = await workerFetch('?key=state.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(state) });
+        if (!res.ok) return toast('Push HTTP ' + res.status);
+        const s = 'Pushed ' + new Date().toLocaleString();
+        localStorage.setItem(R2_CFG_KEY, JSON.stringify({ ...getWorkerCfg(), lastSync: s }));
+        document.getElementById('r2LastSync').textContent = s;
+        toast('Pushed to R2');
+      } catch (e) { toast(e.message); }
+    }
+    async function r2PullState() {
+      try {
+        const { res, json } = await workerFetch('?key=state.json', { method: 'GET' });
+        if (!res.ok || !json) return toast('Pull HTTP ' + res.status);
+        state = Object.assign(defaultState(), json);
+        save(); renderAll(); toast('Pulled from R2');
+      } catch (e) { toast(e.message); }
+    }
+    async function sendViaServerApi() {
       const to = (document.getElementById('emTo').value || '').trim();
       const subject = (document.getElementById('emSubject').value || '').trim();
-      const raw = (document.getElementById('emMessage').value || '').trim();
-      if (!EMAIL_RE.test(to)) return toast('Enter a valid recipient email');
-      if (!subject || !raw) return toast('Subject and message are required');
-      const idx = document.getElementById('emCrmSelect').value;
-      const lead = idx !== '' ? state.leads[Number(idx)] : null;
-      pendingPayload = { to, subject, message: buildFinalMessage(raw), leadName: lead ? lead.name : '' };
-      document.getElementById('emPrevTo').textContent = pendingPayload.to;
-      document.getElementById('emPrevSubj').textContent = pendingPayload.subject;
-      document.getElementById('emPrevCrm').textContent = pendingPayload.leadName || 'None (Manual)';
-      document.getElementById('emPrevBody').textContent = pendingPayload.message;
-      document.getElementById('emailConfirmModal').classList.add('open');
-    }
-    function closeEmailConfirm() { if (!emailSending) document.getElementById('emailConfirmModal').classList.remove('open'); }
-
-    async function executeConfirmedEmail() {
-      if (emailSending || !pendingPayload) return;
-      emailSending = true;
-      const btn = document.getElementById('emConfirmSendBtn');
-      const banner = document.getElementById('emStatusBanner');
-      btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Sending...';
-      banner.style.display = 'block'; banner.textContent = 'Sending via POST /email...';
-      const p = { ...pendingPayload };
-      let status = 'Failed', detail = '';
+      const message = getMergedBody();
+      if (!EMAIL_RE.test(to) || !subject) return toast('Valid email & subject required');
       try {
-        const res = await sendWorkerEmail(p.to, p.subject, p.message);
-        status = res.ok ? 'Sent' : (res.uncertain ? 'Uncertain' : 'Failed');
-        detail = res.detail;
-        banner.textContent = res.ok ? `Sent to ${p.to} (success: true).` : `Not confirmed: ${detail}`;
-        toast(res.ok ? 'Email sent!' : 'Email not confirmed');
-      } catch (err) {
-        status = 'Uncertain';
-        detail = err.message;
-        banner.textContent = `Uncertain error (no auto-retry): ${detail}`;
-        toast('Uncertain send');
-      } finally {
-        state.emailHistory.unshift({ date: new Date().toLocaleString(), to: p.to, subject: p.subject, leadName: p.leadName, status, detail });
-        save(); renderAll();
-        emailSending = false; pendingPayload = null;
-        btn.disabled = false; btn.textContent = 'Confirm & Send Email';
-        document.getElementById('emailConfirmModal').classList.remove('open');
+        const { res, json, raw } = await workerFetch('/email', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ to, subject, message }) });
+        if (res.ok && json && json.success === true) {
+          addHistoryRecord(to, subject, 'Sent (Server API)');
+          setEmBanner('Sent via Server API (success: true).');
+        } else {
+          setEmBanner(`Server API not ready (HTTP ${res.status}): ${json?.error || raw.slice(0, 120)} — use Open in Gmail / Mail above.`);
+        }
+      } catch (e) {
+        setEmBanner(`Server API unavailable (${e.message}) — use Open in Gmail / Mail above.`);
       }
     }
-
-    async function aiDraftEmail(mode) {
-      const prompt = (document.getElementById('emAiPrompt').value || '').trim();
-      const tone = document.getElementById('emAiTone').value;
-      const curSubj = document.getElementById('emSubject').value;
-      const curMsg = document.getElementById('emMessage').value;
-      const banner = document.getElementById('emStatusBanner');
-      banner.style.display = 'block'; banner.textContent = 'Calling Gemini via POST /ai...';
+    async function aiDraftEmail() {
+      const prompt = (document.getElementById('emAiPrompt').value || '').trim() || 'Write a short follow-up email with {property_link}.';
       try {
-        const txt = await askGemini(
-          mode === 'rewrite' ? `Rewrite (${tone}): ${prompt}\nSubject: ${curSubj}\nBody:\n${curMsg}` : `Draft real estate email (${tone}): ${prompt}`,
-          'Return SUBJECT: ... then BODY: ... in plain text without signature.'
-        );
-        const sm = txt.match(/SUBJECT:\s*(.+)/i);
-        const bm = txt.match(/BODY:\s*([\s\S]+)/i);
-        if (sm) document.getElementById('emSubject').value = sm[1].trim();
-        document.getElementById('emMessage').value = bm ? bm[1].trim() : txt.trim();
-        banner.textContent = 'Gemini draft ready — review before sending.';
-      } catch (err) {
-        banner.textContent = 'Gemini error: ' + err.message;
-      }
+        const { res, json } = await workerFetch('/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt }) });
+        const txt = json?.candidates?.[0]?.content?.parts?.[0]?.text || json?.text || '';
+        if (res.ok && txt) { document.getElementById('emMessage').value = txt; refreshEmailPreview(); }
+        else setEmBanner('AI endpoint not ready — use the Quick Template Buttons above.');
+      } catch (e) { setEmBanner('AI endpoint unavailable — use the Quick Template Buttons above.'); }
     }
 
-    async function sendTestEmail() {
-      if (emailSending) return;
-      const to = (document.getElementById('r2TestEmailTo').value || '').trim();
-      const out = document.getElementById('r2TestEmailOut');
-      if (!EMAIL_RE.test(to)) return toast('Enter a valid test email');
-      emailSending = true;
-      out.textContent = 'Sending test email via POST /email...';
-      try {
-        const res = await sendWorkerEmail(to, 'Tap In With James — Worker Email Test', 'Plain-text test email from Tap In With James.' + EMAIL_SIGNATURES.compact);
-        out.textContent = res.ok ? `SUCCESS (success: true) — ${res.detail}` : `NOT CONFIRMED — ${res.detail}`;
-        toast(res.ok ? 'Test email sent!' : 'Test not confirmed');
-      } catch (err) {
-        out.textContent = 'Error: ' + err.message;
-      } finally {
-        emailSending = false;
-      }
-    }
-
-    // Core CRM / Pipeline / Ops helpers
+    // Core CRM / Deals / Ops
     function addLead() {
-      const name = document.getElementById('leadName').value.trim();
-      if (!name) return toast('Enter a name');
+      const name = document.getElementById('leadName').value.trim(); if (!name) return toast('Enter name');
       state.leads.unshift({ name, contact: document.getElementById('leadContact').value.trim(), type: document.getElementById('leadType').value, tier: document.getElementById('leadTier').value, source: document.getElementById('leadSource').value, note: document.getElementById('leadNote').value.trim() });
       ['leadName','leadContact','leadNote'].forEach(id => document.getElementById(id).value = '');
       save(); renderAll(); toast('Lead saved');
@@ -998,8 +841,7 @@
         .map(({ l, i }) => `<tr><td><strong>${esc(l.name)}</strong></td><td>${esc(l.contact || '—')}</td><td>${esc(l.type)}</td><td><span class="badge">${esc(l.tier)}</span></td><td>${esc(l.source || '—')}</td><td>${esc(l.note || '—')}</td><td style="white-space:nowrap;"><button type="button" class="btn btn-ghost btn-sm" onclick="composeEmailForLead(${i})">✉</button> <button type="button" class="btn btn-danger btn-sm" onclick="delLead(${i})">×</button></td></tr>`).join('');
     }
     function addDeal() {
-      const name = document.getElementById('dealName').value.trim();
-      if (!name) return toast('Enter property');
+      const name = document.getElementById('dealName').value.trim(); if (!name) return toast('Enter property');
       state.deals.unshift({ name, price: Number(document.getElementById('dealPrice').value || 0), stage: document.getElementById('dealStage').value, date: document.getElementById('dealDate').value });
       save(); renderAll(); toast('Deal added');
     }
@@ -1018,37 +860,33 @@
     function renderComps() {
       let sum = 0, cnt = 0;
       document.getElementById('mxBody').innerHTML = state.comps.map(c => {
-        const psf = c.sqft > 0 ? c.price / c.sqft : 0;
-        if (psf > 0) { sum += psf; cnt++; }
+        const psf = c.sqft > 0 ? c.price / c.sqft : 0; if (psf > 0) { sum += psf; cnt++; }
         return `<tr><td>${esc(c.addr)}</td><td>${esc(c.status)}</td><td>${fmt(c.price)}</td><td>${c.sqft}</td><td>${fmt2(psf)}</td></tr>`;
       }).join('');
       document.getElementById('mxAvg').textContent = (cnt ? fmt2(sum / cnt) : '$0') + ' / SqFt';
     }
     function calcCda() {
-      const p = Number(document.getElementById('cdaPrice')?.value || 0);
-      const r = Number(document.getElementById('cdaRate')?.value || 0) / 100;
-      const s = Number(document.getElementById('cdaSplit')?.value || 0) / 100;
-      const gci = p * r;
-      document.getElementById('cdaGci').textContent = fmt2(gci);
-      document.getElementById('cdaNet').textContent = fmt2(gci * s);
+      const p = Number(document.getElementById('cdaPrice')?.value || 0), r = Number(document.getElementById('cdaRate')?.value || 0) / 100, s = Number(document.getElementById('cdaSplit')?.value || 0) / 100;
+      document.getElementById('cdaGci').textContent = fmt2(p * r);
+      document.getElementById('cdaNet').textContent = fmt2(p * r * s);
     }
     function saveIv() { state.interview.notes = document.querySelector('.iv')?.value || ''; save(); }
     function addTask() { const t = document.getElementById('taskTxt').value.trim(); if (!t) return; state.tasks.unshift({ text: t, done: false }); document.getElementById('taskTxt').value = ''; save(); renderAll(); }
     function addMile() { const m = Number(document.getElementById('mileAmt').value || 0); if (!m) return; state.mileage.unshift({ date: document.getElementById('mileDate').value, purpose: document.getElementById('milePurp').value || 'Showing', miles: m }); save(); renderAll(); }
     function saveDealRoom() { state.dealRoom.addr = document.getElementById('drAddr')?.value || ''; save(); }
     function loadBackup() { document.getElementById('jsonBox').value = JSON.stringify(state, null, 2); }
+    function restoreBackup() { try { state = Object.assign(defaultState(), JSON.parse(document.getElementById('jsonBox').value)); save(); renderAll(); toast('Restored!'); } catch (e) { toast('Invalid JSON'); } }
     function quickExport() { go('exportHub'); loadBackup(); }
 
     function renderAll() {
       const vol = state.deals.reduce((s, d) => s + Number(d.price || 0), 0);
       const miles = state.mileage.reduce((s, m) => s + Number(m.miles || 0), 0);
-      const sent = state.emailHistory.filter(e => e.status === 'Sent').length;
       document.getElementById('kpiVol').textContent = fmt(vol);
       document.getElementById('kpiDeals').textContent = `${state.deals.length} active deals`;
       document.getElementById('kpiGci').textContent = fmt(vol * 0.03);
       document.getElementById('kpiLeads').textContent = state.leads.length;
       document.getElementById('kpiHot').textContent = `${state.leads.filter(l => l.tier === 'Hot').length} hot leads`;
-      document.getElementById('kpiEmails').textContent = sent;
+      document.getElementById('kpiEmails').textContent = state.emailHistory.length;
       document.getElementById('kpiMilesMeta').textContent = `${miles.toFixed(1)} mi • ${fmt2(miles * MILE_RATE)} est.`;
       document.getElementById('dashTasks').innerHTML = state.tasks.slice(0, 4).map(t => `<div class="row-card"><span>${esc(t.text)}</span></div>`).join('') || 'No tasks yet.';
       document.getElementById('dashDeals').innerHTML = state.deals.slice(0, 4).map(d => `<div class="row-card"><span>${esc(d.name)}</span><span class="badge">${fmt(d.price)}</span></div>`).join('') || 'No deals yet.';
@@ -1057,6 +895,11 @@
       document.getElementById('mileList').innerHTML = state.mileage.map(m => `<div class="row-card"><span>${esc(m.date)} — ${esc(m.purpose)}</span><span class="badge">${m.miles} mi</span></div>`).join('');
       renderLeads(); renderCap(); renderComps(); renderEmailCenter();
     }
+
+    ['emTo','emPropLink','emFormLink','emSubject','emMessage','emSignature'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', refreshEmailPreview);
+    });
 
     applyTheme(localStorage.getItem('tiwj_theme') || 'dark');
     document.getElementById('mileDate').value = new Date().toISOString().slice(0, 10);
