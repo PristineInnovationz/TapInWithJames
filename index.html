@@ -3510,14 +3510,16 @@ document.addEventListener('click', function(e) {
       <button type="button" class="btn btn-ghost btn-sm" onclick="closeEmailModal()">✕</button>
     </div>
     <p style="font-size:12px;color:var(--text-2);margin-bottom:10px;line-height:1.45;">
-      Sends through your Cloudflare Worker (<code>POST /email</code>) using your saved <code>X-Sync-Pin</code> and Worker secret <code>RESEND_API_KEY</code>.
+      Tap <strong>Open in Gmail</strong> to launch a pre-filled Gmail compose window immediately (works reliably on iPhone &amp; desktop without Worker/CORS errors), or use <strong>Try Worker (Resend)</strong> once your domain is verified.
     </p>
     <div class="field"><label>To (Client Email)</label><input class="input" type="email" id="emTo" placeholder="client@example.com" /></div>
     <div class="field"><label>From (Verified Sender in Resend)</label><input class="input" type="email" id="emFrom" placeholder="james@yourdomain.com or onboarding@resend.dev" /></div>
     <div class="field"><label>Subject</label><input class="input" id="emSubj" placeholder="Quick Update — Tap In With James" /></div>
     <div class="field"><label>Message</label><textarea class="input" id="emBody" rows="6" placeholder="Write your message here..."></textarea></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-      <button type="button" class="btn btn-gold" onclick="sendWorkerEmail()">Send Email</button>
+      <button type="button" class="btn btn-gold" onclick="openGmailCompose()">✉ Open in Gmail</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="openMailtoCompose()">Apple Mail / Default</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="sendWorkerEmail()">Try Worker (Resend)</button>
       <button type="button" class="btn btn-ghost btn-sm" onclick="closeEmailModal()">Cancel</button>
     </div>
     <div id="emStatus" style="font-size:12px;color:var(--text-2);margin-top:10px;"></div>
@@ -3572,6 +3574,32 @@ document.addEventListener('click', function(e) {
       'James Wilson | Dean & Co. Realty'
     ].join('\n');
     window.openEmailModal('', subj, body);
+  };
+
+  window.openGmailCompose = function() {
+    const to = (document.getElementById('emTo')?.value || '').trim();
+    const subject = (document.getElementById('emSubj')?.value || '').trim();
+    const body = (document.getElementById('emBody')?.value || '').trim();
+    const st = document.getElementById('emStatus');
+    const url = 'https://mail.google.com/mail/?view=cm&fs=1'
+      + (to ? '&to=' + encodeURIComponent(to) : '')
+      + (subject ? '&su=' + encodeURIComponent(subject) : '')
+      + (body ? '&body=' + encodeURIComponent(body) : '');
+    window.open(url, '_blank', 'noopener');
+    if (st) st.textContent = 'Opened pre-filled draft in Gmail!';
+    if (typeof toast === 'function') toast('Opening Gmail compose...');
+  };
+
+  window.openMailtoCompose = function() {
+    const to = (document.getElementById('emTo')?.value || '').trim();
+    const subject = (document.getElementById('emSubj')?.value || '').trim();
+    const body = (document.getElementById('emBody')?.value || '').trim();
+    const st = document.getElementById('emStatus');
+    const mailto = 'mailto:' + encodeURIComponent(to)
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+    window.location.href = mailto;
+    if (st) st.textContent = 'Opened default mail app!';
   };
 
   window.sendWorkerEmail = async function() {
