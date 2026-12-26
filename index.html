@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#04110c" />
-  <title>Tap In With James — Real People. Real Moves. Real Results. (v11.0)</title>
+  <title>Tap In With James — Real People. Real Moves. Real Results. (v11.1)</title>
   <link rel="icon" type="image/png" href="./tiwj-icon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -370,16 +370,15 @@
             <div>
               <div class="eyebrow">Link-Based Delivery &bull; BoldTrail-Style Workflow</div>
               <h1 class="page-title">Communication Center</h1>
-              <p class="page-sub">Share clickable listing &amp; form links instead of heavy attachments. Launch directly in Gmail/Mail, copy cleanly, or connect a server-side Email API later.</p>
+              <p class="page-sub">Share clickable listing &amp; form links instead of heavy attachments. Launch directly in Gmail/Mail, copy cleanly, or send via Resend Worker API.</p>
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <span class="badge badge-ok" id="emModeBadge">Direct Mailto / Copy Mode</span>
-              <span class="badge" id="emConnBadge">Server API Optional</span>
+              <span class="badge" id="emConnBadge">Resend API Ready</span>
             </div>
           </div>
 
           <div class="grid grid-2" style="margin-bottom:16px;">
-            <!-- COMPOSER -->
             <div class="card">
               <div class="card-title"><span>1. Recipient &amp; Composer</span><span class="badge">{property_link} &bull; {form_link}</span></div>
               <div class="grid grid-2">
@@ -408,7 +407,6 @@
                 </div>
               </div>
 
-              <!-- MERGE LINK FIELDS (NO ATTACHMENTS) -->
               <div class="grid grid-2">
                 <div class="field"><label>Listing / HAR URL ({property_link})</label><input class="input" type="url" id="emPropLink" placeholder="https://www.har.com/..." /></div>
                 <div class="field"><label>Form / Signing URL ({form_link})</label><input class="input" type="url" id="emFormLink" placeholder="https://drive.google.com/..." /></div>
@@ -424,13 +422,12 @@
                 <button type="button" class="btn btn-ghost btn-sm" onclick="logManualOutreach()">✓ Log Sent to CRM</button>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-ghost btn-sm" onclick="sendViaServerApi()">Server API Send (Future)</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="sendViaServerApi()">Send via Resend API</button>
                 <button type="button" class="btn btn-danger btn-sm" onclick="clearEmailComposer()">Clear</button>
               </div>
               <div id="emStatusBanner" style="display:none;margin-top:10px;padding:10px 12px;border-radius:8px;font-size:12.5px;background:var(--surface-2);border:1px solid var(--border-subtle);"></div>
             </div>
 
-            <!-- LIVE PREVIEW + TEMPLATES + AI -->
             <div style="display:flex;flex-direction:column;gap:16px;">
               <div class="card">
                 <div class="card-title"><span>2. Quick Template Buttons</span></div>
@@ -454,7 +451,7 @@
               <div class="card">
                 <div class="card-title"><span>4. Gemini AI Draft Assistant</span><span class="badge">Optional /ai</span></div>
                 <div class="field"><label>Instruction</label><input class="input" id="emAiPrompt" placeholder="Write a warm follow-up with {property_link}..." /></div>
-                <button type="button" class="btn btn-ghost btn-sm" onclick="aiDraftEmail('draft')">✨ Ask Gemini (if Worker configured)</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="aiDraftEmail()">✨ Ask Gemini (if Worker configured)</button>
               </div>
             </div>
           </div>
@@ -468,14 +465,14 @@
         <!-- CLOUDFLARE R2 & SERVER API SETTINGS -->
         <section class="view" id="view-cloudR2">
           <div class="page-head">
-            <div><div class="eyebrow">Optional Backend &bull; Ready For Resend / Postmark / Brevo</div><h1 class="page-title">Cloudflare R2 &amp; Server API</h1></div>
-            <span class="badge" id="r2Badge">Optional / Not Required</span>
+            <div><div class="eyebrow">Simple-Request Mode (?pin= &amp; text/plain)</div><h1 class="page-title">Cloudflare R2 &amp; Server API</h1></div>
+            <span class="badge badge-ok" id="r2Badge">Preflight-Bypass Patch</span>
           </div>
           <div class="grid grid-2">
             <div class="card">
               <div class="card-title"><span>1. Backend URL &amp; Key</span></div>
-              <div class="field"><label>Worker / Server API Root URL</label><input class="input" id="r2Url" placeholder="https://your-api-domain.com" /></div>
-              <div class="field"><label>Sync PIN (X-Sync-Pin)</label><input class="input" type="password" id="r2Pin" placeholder="Private PIN" /></div>
+              <div class="field"><label>Worker / Server API Root URL</label><input class="input" id="r2Url" placeholder="https://pristineinnovationz.undisputedgent.workers.dev" /></div>
+              <div class="field"><label>Sync PIN (passed via ?pin=)</label><input class="input" type="password" id="r2Pin" placeholder="32-character PIN" /></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-gold btn-sm" onclick="r2SaveConfig()">Save Connection</button>
                 <button type="button" class="btn btn-ghost btn-sm" onclick="r2TestConnection()">Test Status</button>
@@ -490,7 +487,7 @@
               </div>
               <div class="row-card" style="font-size:12px;"><span>Last Sync</span><strong id="r2LastSync">Never</strong></div>
               <p style="font-size:11.5px;color:var(--text-dim);margin-top:10px;">
-                When you connect a server-side Email API (Resend, Postmark, or Brevo) on a same-origin endpoint, this page drives <strong>Server API Send</strong> without browser CORS preflight blocks.
+                Requests omit the custom <code>X-Sync-Pin</code> header and use <code>?pin=</code> + <code>text/plain</code> to bypass CORS preflight on GitHub Pages.
               </p>
             </div>
           </div>
@@ -512,7 +509,7 @@
         <section class="view" id="view-studio"><div class="page-head"><div><h1 class="page-title">Media Studio</h1></div></div><div class="card">Shot list ready.</div></section>
         <section class="view" id="view-market"><div class="page-head"><div><h1 class="page-title">Market Data</h1></div></div><div class="card">HAR SFH Median: $312,500 &bull; 30-Yr Fixed: 7.21%</div></section>
         <section class="view" id="view-news"><div class="page-head"><div><h1 class="page-title">News &amp; Alerts</h1></div></div><div class="card">No alerts yet.</div></section>
-        <section class="view" id="view-ops"><div class="page-head"><div><h1 class="page-title">Brokerage Ops</h1></div></div><div class="card"><div style="display:flex;gap:8px;margin-bottom:10px;"><input class="input" id="taskTxt" placeholder="New task..." /><button type="button" class="btn btn-gold btn-sm" onclick="addTask()">Add</button></div><div id="tasksList"></div><div class="grid grid-3" style="margin-top:14px;"><input class="input" type="date" id="mileDate" /><input class="input" id="milePurp" placeholder="Showing" /><input class="input" type="number" step="0.1" id="mileAmt" placeholder="12.0" /></div><button type="button" class="btn btn-ghost btn-sm" onclick="addMile()">Log Miles</button><div id="mileList" style="margin-top:8px;"></div></div></section>
+        <section class="view" id="view-ops"><div class="page-head"><div><h1 class="page-title">Brokerage Ops</h1></div></div><div class="card"><div style="display:flex;gap:8px;margin-bottom:10px;"><input class="input" id="taskTxt" placeholder="New task..." /><button type="button" class="btn btn-gold btn-sm" onclick="addTask()">Add</button></div><div id="tasksList"></div><div class="grid grid-3" style="margin-top:14px;"><input class="input" type="date" id="mileDate" /><input class="input" type="text" id="milePurp" placeholder="Showing" /><input class="input" type="number" step="0.1" id="mileAmt" placeholder="12.0" /></div><button type="button" class="btn btn-ghost btn-sm" onclick="addMile()">Log Miles</button><div id="mileList" style="margin-top:8px;"></div></div></section>
         <section class="view" id="view-concepts"><div class="page-head"><div><h1 class="page-title">Concepts</h1></div></div><div class="card">Real People. Real Moves. Real Results.</div></section>
         <section class="view" id="view-netSheet"><div class="page-head"><div><h1 class="page-title">Seller Net Sheet</h1></div></div><div class="card">Use Math &amp; CDA for quick estimates.</div></section>
         <section class="view" id="view-pitiMud"><div class="page-head"><div><h1 class="page-title">PITI + MUD</h1></div></div><div class="card">Model principal, interest, taxes, MUD, insurance, and HOA.</div></section>
@@ -749,7 +746,7 @@
       refreshEmailPreview();
     }
 
-    // Optional future server-side API hook (Resend / Postmark / Brevo)
+    // Option 2 Preflight-Bypass Cloudflare Worker Client (?pin= & text/plain)
     function getWorkerCfg() { try { return JSON.parse(localStorage.getItem(R2_CFG_KEY) || '{}'); } catch (e) { return {}; } }
     function loadR2UI() {
       const cfg = getWorkerCfg();
@@ -765,14 +762,28 @@
       document.getElementById('r2DiagBox').textContent = `Saved: ${url}`;
       toast('Saved server settings');
     }
-    async function workerFetch(path, opts = {}) {
+
+    function buildWorkerUrl(pathWithQuery, pin) {
+      const sep = pathWithQuery.includes('?') ? '&' : '?';
+      return `${pathWithQuery}${sep}pin=${encodeURIComponent(pin)}`;
+    }
+
+    async function workerFetch(pathWithQuery, opts = {}) {
       const cfg = getWorkerCfg();
       if (!cfg.url || !cfg.pin) throw new Error('Configure Server URL & PIN first in Cloudflare R2 & Server API.');
-      const res = await fetch(cfg.url + path, { ...opts, mode: 'cors', headers: Object.assign({ 'X-Sync-Pin': cfg.pin }, opts.headers || {}) });
+      const target = cfg.url + buildWorkerUrl(pathWithQuery, cfg.pin);
+      const res = await fetch(target, {
+        method: opts.method || 'GET',
+        mode: 'cors',
+        body: opts.body,
+        headers: opts.headers || {}
+      });
       const raw = await res.text();
-      let json = null; try { json = JSON.parse(raw); } catch (e) {}
+      let json = null;
+      try { json = JSON.parse(raw); } catch (e) {}
       return { res, raw, json };
     }
+
     async function r2TestConnection() {
       try {
         const { res, raw } = await workerFetch('?key=state.json', { method: 'GET' });
@@ -781,9 +792,14 @@
         document.getElementById('r2DiagBox').textContent = `Error: ${e.message}`;
       }
     }
+
     async function r2PushState() {
       try {
-        const { res } = await workerFetch('?key=state.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(state) });
+        const { res } = await workerFetch('?key=state.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify(state)
+        });
         if (!res.ok) return toast('Push HTTP ' + res.status);
         const s = 'Pushed ' + new Date().toLocaleString();
         localStorage.setItem(R2_CFG_KEY, JSON.stringify({ ...getWorkerCfg(), lastSync: s }));
@@ -791,6 +807,7 @@
         toast('Pushed to R2');
       } catch (e) { toast(e.message); }
     }
+
     async function r2PullState() {
       try {
         const { res, json } = await workerFetch('?key=state.json', { method: 'GET' });
@@ -799,27 +816,37 @@
         save(); renderAll(); toast('Pulled from R2');
       } catch (e) { toast(e.message); }
     }
+
     async function sendViaServerApi() {
       const to = (document.getElementById('emTo').value || '').trim();
       const subject = (document.getElementById('emSubject').value || '').trim();
       const message = getMergedBody();
       if (!EMAIL_RE.test(to) || !subject) return toast('Valid email & subject required');
       try {
-        const { res, json, raw } = await workerFetch('/email', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ to, subject, message }) });
+        const { res, json, raw } = await workerFetch('/email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify({ to, subject, message })
+        });
         if (res.ok && json && json.success === true) {
-          addHistoryRecord(to, subject, 'Sent (Server API)');
-          setEmBanner('Sent via Server API (success: true).');
+          addHistoryRecord(to, subject, 'Sent (Resend API)');
+          setEmBanner('Sent via Resend API (success: true).');
         } else {
-          setEmBanner(`Server API not ready (HTTP ${res.status}): ${json?.error || raw.slice(0, 120)} — use Open in Gmail / Mail above.`);
+          setEmBanner(`Server API error (HTTP ${res.status}): ${json?.error || raw.slice(0, 120)} — use Open in Gmail / Mail above.`);
         }
       } catch (e) {
         setEmBanner(`Server API unavailable (${e.message}) — use Open in Gmail / Mail above.`);
       }
     }
+
     async function aiDraftEmail() {
       const prompt = (document.getElementById('emAiPrompt').value || '').trim() || 'Write a short follow-up email with {property_link}.';
       try {
-        const { res, json } = await workerFetch('/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt }) });
+        const { res, json } = await workerFetch('/ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify({ prompt })
+        });
         const txt = json?.candidates?.[0]?.content?.parts?.[0]?.text || json?.text || '';
         if (res.ok && txt) { document.getElementById('emMessage').value = txt; refreshEmailPreview(); }
         else setEmBanner('AI endpoint not ready — use the Quick Template Buttons above.');
