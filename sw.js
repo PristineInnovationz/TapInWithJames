@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tiwj-green-gold-v10-9-v10-social-gen';
+const CACHE_NAME = 'tiwj-green-gold-v10-9-v18-vercel';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))));

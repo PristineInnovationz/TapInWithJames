@@ -1,14 +1,11 @@
-# Tap In With James — Emerald Command OS v10.9 (GitHub Pages Bundle)
+# Tap In With James — Vercel Ready (v10.9-v18)
 
-Complete GitHub Pages-ready Progressive Web App using the custom **TIWJ** emerald-and-gold icon with a distinct **Top Horizontal Command Ribbon** layout (deep forest emerald & metallic gold theme), while keeping full **v10.9** feature parity with Dean & Co. Realty.
+Zero-CORS deployment for Vercel using a same-origin serverless function (`/api/gemini`).
 
-## Files Included
-- `index.html` — Full 28-module TIWJ v10.9 back office with isolated `localStorage` (`tiwj_v10_state`, `tiwj_r2_cfg_v1`, `tiwj_theme`).
-- `tiwj-icon.png`, `icon-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon-32x32.png` — Your uploaded TIWJ emerald & gold logo in all PWA and browser sizes.
-- `manifest.json`, `sw.js`, `.nojekyll` — PWA manifest, network-first Service Worker (`tiwj-emerald-v10-9`), and GitHub Pages Jekyll bypass.
-
-## Deploy to GitHub Pages
-1. Extract all files from this ZIP.
-2. Upload them to the **root** of your GitHub repository (`main` branch).
-3. In **Settings → Pages**, deploy from **`main`** / **`/ (root)`**.
-4. Hard-refresh once (`Ctrl+Shift+R` / `Cmd+Shift+R`) if upgrading from an older build.
+## Deploy to Vercel
+1. Upload/push all files from this ZIP (including `api/gemini.js` and `vercel.json`) to your GitHub repo.
+2. Go to Vercel → Add New Project → Import your repo (leave Framework Preset as **Other**).
+3. In Vercel → **Settings → Environment Variables**, add:
+   - Key: `GEMINI_API_KEY`
+   - Value: *(your Google AI Studio Gemini API key)*
+4. Deploy. Open your `.vercel.app` URL and test **Social Media & Reels Studio → Generate Content With Gemini** or **AI Ops → Ask Live Gemini**.
