@@ -718,37 +718,6 @@
   </style>
 
 
-
-<style id="TIWJ_NAV_DROPDOWN_V12">
-  .nav-dd-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    flex: 1;
-    max-width: 520px;
-  }
-  .nav-dd-select {
-    width: 100%;
-    padding: 9px 12px;
-    border-radius: 10px;
-    border: 1.5px solid var(--gold);
-    background: var(--surface-2);
-    color: var(--gold-light);
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .nav-dd-select:focus {
-    outline: none;
-    box-shadow: 0 0 0 3px var(--gold-soft);
-  }
-  /* Hide the long horizontal pill list while keeping it in DOM if needed */
-  .sidebar .nav-scroll {
-    display: none !important;
-  }
-</style>
-
 </head>
 <body>
   <div class="backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
@@ -805,53 +774,6 @@
         <button type="button" class="nav-btn" data-view="exportHub" onclick="go('exportHub')"><span class="nav-ico">⟠</span><span>Export &amp; Import Hub</span></button>
         <button type="button" class="nav-btn" data-view="cloudR2" onclick="go('cloudR2')"><span class="nav-ico">☁</span><span>Cloudflare R2 Sync</span></button>
       </nav>
-
-      
-      <div class="nav-dd-wrap" id="tiwjNavDropdownWrap">
-        <label for="tiwjNavSelect" style="position:absolute;left:-9999px;">Module Menu</label>
-        <select id="tiwjNavSelect" class="nav-dd-select" onchange="go(this.value)">
-          <optgroup label="Command">
-            <option value="dashboard">◈ Dashboard</option>
-            <option value="crm">◎ CRM &amp; Leads</option>
-            <option value="pipeline">⬡ Deals Pipeline</option>
-            <option value="recruit">✦ Recruiting &amp; Cap</option>
-          </optgroup>
-          <optgroup label="MLS &amp; Deal Desk">
-            <option value="matrix">▤ Matrix Comps</option>
-            <option value="math">◇ Math &amp; CDA</option>
-            <option value="interview">▤ Client Interview</option>
-            <option value="guidance">⛨ TREC Guidance</option>
-            <option value="refresher">◈ Process Refresher</option>
-          </optgroup>
-          <optgroup label="Scripts &amp; AI Ops">
-            <option value="scripts">☎ Call &amp; Objection Lab</option>
-            <option value="social">✦ Social Media Gen</option>
-            <option value="mudPlaybook">⛨ Rates &amp; MUD Playbook</option>
-            <option value="ai-ops">⚡ AI Ops</option>
-            <option value="campaigns">⚑ Campaigns</option>
-            <option value="studio">▣ Media Studio</option>
-          </optgroup>
-          <optgroup label="Power Suite">
-            <option value="netSheet">⚖ Seller Net &amp; Offers</option>
-            <option value="pitiMud">⌂ PITI + MUD Simulator</option>
-            <option value="repairs">🛠 Repair Negotiator</option>
-            <option value="openHouse">⬒ Open House Sign-In</option>
-            <option value="equityRadar">◎ Equity &amp; Referral Radar</option>
-            <option value="aiAudit">✓ Compliance &amp; AI Audit</option>
-            <option value="watchlist">★ Submarket Watchlist</option>
-            <option value="dealRoom">⛨ Client Deal Room</option>
-            <option value="launchPacket">▣ Listing Launch Packet</option>
-          </optgroup>
-          <optgroup label="Market &amp; System">
-            <option value="market">◫ Market Data</option>
-            <option value="news">◉ News &amp; Alerts</option>
-            <option value="ops">⚙ Brokerage Ops</option>
-            <option value="concepts">❖ Concepts</option>
-            <option value="exportHub">⟠ Export &amp; Import Hub</option>
-            <option value="cloudR2">☁ Cloudflare R2 Sync</option>
-          </optgroup>
-        </select>
-      </div>
 
       <div class="sidebar-foot">
         <div class="agent-pill">
@@ -931,7 +853,7 @@
             <button type="button" class="btn btn-gold" onclick="addLead()">Save Lead</button>
           </div>
           <div class="card">
-            <div class="card-title"><span>Directory</span><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-gold btn-sm" onclick="openEmailModal()">✉ Send Email</button><button type="button" class="btn btn-ghost btn-sm" onclick="quickExport('leads')">Copy Summary</button></div></div>
+            <div class="card-title"><span>Directory</span><button type="button" class="btn btn-ghost btn-sm" onclick="quickExport('leads')">Copy Summary</button></div>
             <div class="table-wrap"><table><thead><tr><th>Name</th><th>Contact</th><th>Type</th><th>Tier</th><th>Source</th><th>Notes</th><th></th></tr></thead><tbody id="leadsBody"></tbody></table></div>
           </div>
         </section>
@@ -1723,8 +1645,7 @@
               <p class="page-sub">Track milestones, lender/title contacts, and copy a clean status update for buyers, sellers, or TC partners.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-gold btn-sm" onclick="emailDealRoom()">✉ Email Status</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="copyDealRoom()">Copy Status Snapshot</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyDealRoom()">Copy Status Snapshot</button>
               <button type="button" class="btn btn-ghost btn-sm" onclick="printDealRoom()">Print / Save PDF</button>
             </div>
           </div>
@@ -1809,25 +1730,9 @@
             <span class="badge" id="r2Badge">Not Configured</span>
           </div>
 
-          <div class="card" style="margin-bottom:16px;border-color:var(--gold);">
-            <div class="card-title"><span>0. Direct Gemini API Key (No Cloudflare Needed)</span><span class="badge badge-ok" id="gemDirectBadge">Direct Mode</span></div>
-            <p style="font-size:12.5px;color:var(--text-2);margin-bottom:10px;line-height:1.45;">
-              Paste your Gemini API key below to call Google&rsquo;s Gemini API directly from your browser. It is stored only in memory (or optional <code>sessionStorage</code> for this tab) so you don&rsquo;t need Cloudflare at all.
-            </p>
-            <div class="grid grid-2">
-              <div class="field"><label>Gemini API Key</label><input class="input" type="password" id="directGemKey" placeholder="AIza..." /></div>
-              <div class="field"><label>Model</label><select class="input" id="directGemModel"><option value="gemini-2.5-flash">gemini-2.5-flash (Fast)</option><option value="gemini-2.5-pro">gemini-2.5-pro (Smartest)</option></select></div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
-              <button type="button" class="btn btn-gold btn-sm" onclick="saveDirectGemKey()">Use This Key</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="testDirectGemKey()">Test Key</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="clearDirectGemKey()">Clear Key</button>
-            </div>
-          </div>
-
           <div class="grid grid-2" style="margin-bottom:16px;">
             <div class="card">
-              <div class="card-title"><span>1. Worker Connection (Optional)</span><span class="badge">Zero Exposed Keys</span></div>
+              <div class="card-title"><span>1. Worker Connection</span><span class="badge">Zero Exposed Keys</span></div>
               <div class="field"><label>Cloudflare Worker URL</label><input class="input" id="r2Url" placeholder="https://deanco-sync.yourname.workers.dev" /></div>
               <div class="field"><label>Sync PIN (X-Sync-Pin)</label><input class="input" type="password" id="r2Pin" placeholder="Your private Worker secret PIN" /></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
@@ -2083,8 +1988,6 @@
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + id));
       document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === id));
       document.getElementById('crumb').textContent = TITLES[id] || id;
-      const sel = document.getElementById('tiwjNavSelect');
-      if (sel && sel.value !== id) sel.value = id;
       toggleSidebar(false);
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -3293,95 +3196,22 @@ document.addEventListener('click', function(e) {
     try { return JSON.parse(localStorage.getItem(R2_CFG_KEY) || '{}'); } catch (e) { return {}; }
   }
 
-  let directGemKeyMem = '';
-
-  window.getDirectGemKey = function() {
-    const el = document.getElementById('directGemKey');
-    const typed = (el && el.value ? el.value : '').trim();
-    if (typed) return typed;
-    if (directGemKeyMem) return directGemKeyMem;
-    try { return (sessionStorage.getItem('tiwj_direct_gem_key') || '').trim(); } catch (e) { return ''; }
-  };
-
-  window.saveDirectGemKey = function() {
-    const el = document.getElementById('directGemKey');
-    const key = (el && el.value ? el.value : '').trim();
-    const badge = document.getElementById('gemDirectBadge');
-    if (!key) {
-      if (typeof toast === 'function') toast('Paste a Gemini API key first');
-      return;
-    }
-    directGemKeyMem = key;
-    try { sessionStorage.setItem('tiwj_direct_gem_key', key); } catch (e) {}
-    if (badge) { badge.textContent = 'Key Active'; badge.className = 'badge badge-ok'; }
-    if (typeof toast === 'function') toast('Direct Gemini key ready for this session!');
-  };
-
-  window.clearDirectGemKey = function() {
-    directGemKeyMem = '';
-    const el = document.getElementById('directGemKey');
-    if (el) el.value = '';
-    try { sessionStorage.removeItem('tiwj_direct_gem_key'); } catch (e) {}
-    const badge = document.getElementById('gemDirectBadge');
-    if (badge) { badge.textContent = 'Direct Mode'; badge.className = 'badge'; }
-    if (typeof toast === 'function') toast('Direct Gemini key cleared');
-  };
-
-  window.testDirectGemKey = async function() {
-    const badge = document.getElementById('gemDirectBadge');
-    if (badge) { badge.textContent = 'Testing...'; badge.className = 'badge'; }
-    try {
-      const reply = await askGemini('Reply with just: Gemini connected!', 'Be extremely concise.');
-      if (badge) { badge.textContent = 'Connected'; badge.className = 'badge badge-ok'; }
-      if (typeof toast === 'function') toast('Success: ' + reply.slice(0, 60));
-    } catch (e) {
-      if (badge) { badge.textContent = 'Error'; badge.className = 'badge badge-hot'; }
-      if (typeof toast === 'function') toast(e.message);
-    }
-  };
-
   async function askGemini(prompt, systemInstruction, modelOverride) {
-    const directKey = window.getDirectGemKey();
-    const directModelEl = document.getElementById('directGemModel');
-    const chosenModel = modelOverride || (directModelEl && directModelEl.value) || localStorage.getItem(GEMINI_MODEL_STORE) || 'gemini-2.5-flash';
-
-    // 1. Direct browser call to Gemini API (no Cloudflare needed)
-    if (directKey) {
-      const payload = {
-        contents: [{ role: 'user', parts: [{ text: prompt }] }]
-      };
-      if (systemInstruction) {
-        payload.systemInstruction = { parts: [{ text: String(systemInstruction) }] };
-      }
-      const directUrl = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(chosenModel) + ':generateContent?key=' + encodeURIComponent(directKey);
-      const res = await fetch(directUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error('Gemini API HTTP ' + res.status + ': ' + errText.slice(0, 160));
-      }
-      const data = await res.json();
-      const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-      return text || 'No response returned.';
-    }
-
-    // 2. Fallback: Cloudflare Worker proxy if configured
     const cfg = getWorkerCfg();
     if (!cfg.url || !cfg.pin) {
       if (typeof go === 'function') go('cloudR2');
-      throw new Error('Enter your Gemini API key in AI / R2 Sync first.');
+      throw new Error('Save your Cloudflare Worker URL & PIN in Cloudflare R2 Sync first.');
     }
-    const endpoint = cfg.url.replace(/\/+$/, '') + '/ai?pin=' + encodeURIComponent(cfg.pin);
+    const model = modelOverride || localStorage.getItem(GEMINI_MODEL_STORE) || 'gemini-4-hydrogen';
+    const endpoint = cfg.url.replace(/\/+$/, '') + '/ai';
 
     const res = await fetch(endpoint, {
       method: 'POST',
       headers: {
-        'Content-Type': 'text/plain;charset=UTF-8'
+        'Content-Type': 'application/json',
+        'X-Sync-Pin': cfg.pin
       },
-      body: JSON.stringify({ prompt, systemInstruction, model: chosenModel })
+      body: JSON.stringify({ prompt, systemInstruction, model })
     });
 
     if (!res.ok) {
@@ -3537,235 +3367,56 @@ document.addEventListener('click', function(e) {
 </script>
 
 
-<script id="TIWJ_R2_UNIFIED_V15">
+<script id="TIWJ_R2_FORCE_FIX_V8">
 (function() {
   const KEY = 'tiwj_r2_cfg_v1';
-  const LEGACY_KEYS = ['tiwj_r2_cfg', 'deanco_r2_cfg', 'tiwj_worker_cfg'];
-  let memCfg = null;
-
-  function readStore() {
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) return JSON.parse(raw);
-    } catch (e) {}
-    if (memCfg) return { ...memCfg };
-    return {};
+  function getCfg() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
   }
-
-  function writeStore(obj) {
-    memCfg = { ...obj };
-    const serialized = JSON.stringify(obj);
-    try {
-      localStorage.setItem(KEY, serialized);
-    } catch (e) {
-      return false;
-    }
-    try {
-      const verify = localStorage.getItem(KEY);
-      return !!(verify && verify.includes(obj.url || ''));
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function getInputs() {
-    const uEl = document.getElementById('r2Url');
-    const pEl = document.getElementById('r2Pin');
-    const urlVal = (uEl && typeof uEl.value === 'string' ? uEl.value : '').trim().replace(/\/+$/, '');
-    const pinVal = (pEl && typeof pEl.value === 'string' ? pEl.value : '').trim();
-    return { uEl, pEl, urlVal, pinVal };
-  }
-
   function setBadge(text, ok) {
     const b = document.getElementById('r2Badge');
-    if (!b) return;
-    b.textContent = text;
-    b.className = 'badge' + (ok ? ' badge-ok' : '');
+    if (b) {
+      b.textContent = text;
+      b.className = 'badge' + (ok ? ' badge-ok' : '');
+    }
   }
-
-  function resolveCfg() {
-    const stored = readStore();
-    const { urlVal, pinVal } = getInputs();
-    const url = (urlVal || stored.url || '').trim().replace(/\/+$/, '');
-    const pin = (pinVal || stored.pin || '').trim();
-    return { ...stored, url, pin };
-  }
-
-  window.getR2Cfg = resolveCfg;
-
   window.r2SaveConfig = function() {
-    const { uEl, pEl, urlVal, pinVal } = getInputs();
-    if (!urlVal || !pinVal) {
-      const msg = 'Please enter both the Cloudflare Worker URL and Sync PIN.';
-      if (typeof window.toast === 'function') window.toast(msg);
-      else alert(msg);
-      return false;
-    }
-    const prev = readStore();
-    const next = { ...prev, url: urlVal, pin: pinVal };
-    const persisted = writeStore(next);
-    if (uEl) uEl.value = urlVal;
-    if (pEl) pEl.value = pinVal;
-
-    if (!persisted) {
-      setBadge('Session Only', false);
-      const warn = 'Saved for this session, but browser storage blocked persistence (check Safari Private Browsing).';
-      if (typeof window.toast === 'function') window.toast(warn);
-      else alert(warn);
-      return true;
-    }
-
-    setBadge('Configured', true);
-    if (typeof window.toast === 'function') window.toast('R2 connection saved!');
-    return true;
-  };
-
-  window.r2TestConnection = async function() {
-    const cfg = resolveCfg();
-    if (!cfg.url || !cfg.pin) {
-      const msg = 'Save Worker URL & PIN first';
-      if (typeof window.toast === 'function') window.toast(msg);
-      else alert(msg);
-      return;
-    }
-    // Keep stored copy in sync with current input values
-    writeStore({ ...readStore(), url: cfg.url, pin: cfg.pin });
-    setBadge('Testing...', false);
     try {
-      const res = await fetch(cfg.url + '?key=state.json', {
-        method: 'GET',
-        headers: { 'X-Sync-Pin': cfg.pin }
-      });
-      if (res.status === 401) {
-        setBadge('Unauthorized (Check PIN)', false);
-        if (typeof window.toast === 'function') window.toast('Invalid Sync PIN');
+      const uEl = document.getElementById('r2Url');
+      const pEl = document.getElementById('r2Pin');
+      const url = (uEl && uEl.value ? uEl.value : '').trim().replace(/\/+$/, '');
+      const pin = (pEl && pEl.value ? pEl.value : '').trim();
+      if (!url || !pin) {
+        alert('Please enter both the Cloudflare Worker URL and Sync PIN.');
         return;
       }
-      if (res.status === 404) {
-        setBadge('Connected (Empty Bucket)', true);
-        if (typeof window.toast === 'function') window.toast('Connected! Ready for first Push.');
+      const cfg = getCfg();
+      localStorage.setItem(KEY, JSON.stringify({ ...cfg, url: url, pin: pin }));
+      const check = localStorage.getItem(KEY);
+      if (!check || !check.includes(url)) {
+        alert('Browser storage is blocked (e.g., Safari Private Browsing). Switch to a regular non-private tab and try again.');
+        setBadge('Storage Blocked', false);
         return;
       }
-      if (res.ok) {
-        setBadge('Connected & Synced', true);
-        if (typeof window.toast === 'function') window.toast('R2 connection verified!');
-        return;
+      setBadge('Configured', true);
+      if (typeof window.toast === 'function') {
+        window.toast('R2 connection saved!');
+      } else {
+        alert('R2 connection saved!');
       }
-      setBadge('HTTP ' + res.status, false);
-      if (typeof window.toast === 'function') window.toast('Worker responded with HTTP ' + res.status);
-    } catch (e) {
-      setBadge('Connection Error', false);
-      if (typeof window.toast === 'function') window.toast('Could not reach Worker URL (check CORS / URL)');
+    } catch (err) {
+      alert('Could not save (likely Safari Private Browsing blocking localStorage): ' + (err && err.message ? err.message : err));
+      setBadge('Save Error', false);
     }
   };
-
-  function hydrateInputs() {
-    const cfg = readStore();
-    const { uEl, pEl } = getInputs();
-    const ls = document.getElementById('r2LastSync');
-    if (uEl && cfg.url && !uEl.value) uEl.value = cfg.url;
-    if (pEl && cfg.pin && !pEl.value) pEl.value = cfg.pin;
-    if (ls && cfg.lastSync) ls.textContent = cfg.lastSync;
+  document.addEventListener('DOMContentLoaded', function() {
+    const cfg = getCfg();
+    const uEl = document.getElementById('r2Url');
+    const pEl = document.getElementById('r2Pin');
+    if (uEl && cfg.url) uEl.value = cfg.url;
+    if (pEl && cfg.pin) pEl.value = cfg.pin;
     if (cfg.url && cfg.pin) setBadge('Configured', true);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', hydrateInputs);
-  } else {
-    hydrateInputs();
-  }
-})();
-</script>
-
-
-<!-- CLIENT EMAIL MODAL (RESEND VIA CLOUDFLARE WORKER) -->
-<div id="emailModal" style="display:none;position:fixed;inset:0;z-index:520;background:rgba(0,0,0,0.74);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;">
-  <div class="card" style="max-width:520px;width:100%;margin:0;">
-    <div class="card-title">
-      <span>✉ Send Client Email</span>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="closeEmailModal()">✕</button>
-    </div>
-    <p style="font-size:12px;color:var(--text-2);margin-bottom:10px;line-height:1.45;">
-      Tap <strong>Apple Mail / Default</strong> or <strong>Open in Gmail</strong> to launch a pre-filled email right from your device. Your Cloudflare Worker handles only R2 Sync &amp; Gemini AI.
-    </p>
-    <div class="field"><label>To (Client Email)</label><input class="input" type="email" id="emTo" placeholder="client@example.com" /></div>
-    <div class="field"><label>Subject</label><input class="input" id="emSubj" placeholder="Quick Update — Tap In With James" /></div>
-    <div class="field"><label>Message</label><textarea class="input" id="emBody" rows="6" placeholder="Write your message here..."></textarea></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-      <button type="button" class="btn btn-gold" onclick="openMailtoCompose()">✉ Apple Mail / Default</button>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="openGmailCompose()">Open in Gmail</button>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="closeEmailModal()">Cancel</button>
-    </div>
-    <div id="emStatus" style="font-size:12px;color:var(--text-2);margin-top:10px;"></div>
-  </div>
-</div>
-
-<script id="TIWJ_EMAIL_CLIENT_V14">
-(function() {
-  window.openEmailModal = function(prefillTo, prefillSubj, prefillBody) {
-    const m = document.getElementById('emailModal');
-    const toEl = document.getElementById('emTo');
-    const suEl = document.getElementById('emSubj');
-    const boEl = document.getElementById('emBody');
-    const stEl = document.getElementById('emStatus');
-    if (toEl) toEl.value = prefillTo || '';
-    if (suEl) suEl.value = prefillSubj || '';
-    if (boEl) boEl.value = prefillBody || '';
-    if (stEl) stEl.textContent = '';
-    if (m) m.style.display = 'flex';
-  };
-
-  window.closeEmailModal = function() {
-    const m = document.getElementById('emailModal');
-    if (m) m.style.display = 'none';
-  };
-
-  window.emailDealRoom = function() {
-    if (typeof saveDealRoom === 'function') saveDealRoom();
-    const dr = (typeof state !== 'undefined' && state.dealRoom) ? state.dealRoom : {};
-    const subj = 'Deal Status Update: ' + (dr.addr || 'Your Transaction');
-    const body = [
-      'Hi ' + (dr.client || 'there') + ',',
-      '',
-      'Here is your latest status snapshot from Tap In With James (Dean & Co. Realty):',
-      'Property: ' + (dr.addr || 'TBD'),
-      'Status: ' + (dr.status || 'Active'),
-      'Contract Price: ' + (dr.price ? '$' + Number(dr.price).toLocaleString() : '—'),
-      'Target Closing: ' + (dr.close || '—'),
-      '',
-      'Update: ' + (dr.note || 'Everything is on track.'),
-      '',
-      'Real People. Real Moves. Real Results.',
-      'James Wilson | Dean & Co. Realty'
-    ].join('\n');
-    window.openEmailModal('', subj, body);
-  };
-
-  window.openGmailCompose = function() {
-    const to = (document.getElementById('emTo')?.value || '').trim();
-    const subject = (document.getElementById('emSubj')?.value || '').trim();
-    const body = (document.getElementById('emBody')?.value || '').trim();
-    const st = document.getElementById('emStatus');
-    const url = 'https://mail.google.com/mail/?view=cm&fs=1'
-      + (to ? '&to=' + encodeURIComponent(to) : '')
-      + (subject ? '&su=' + encodeURIComponent(subject) : '')
-      + (body ? '&body=' + encodeURIComponent(body) : '');
-    window.open(url, '_blank', 'noopener');
-    if (st) st.textContent = 'Opened pre-filled draft in Gmail!';
-    if (typeof toast === 'function') toast('Opening Gmail compose...');
-  };
-
-  window.openMailtoCompose = function() {
-    const to = (document.getElementById('emTo')?.value || '').trim();
-    const subject = (document.getElementById('emSubj')?.value || '').trim();
-    const body = (document.getElementById('emBody')?.value || '').trim();
-    const st = document.getElementById('emStatus');
-    const mailto = 'mailto:' + encodeURIComponent(to)
-      + '?subject=' + encodeURIComponent(subject)
-      + '&body=' + encodeURIComponent(body);
-    window.location.href = mailto;
-    if (st) st.textContent = 'Opened default mail app!';
-  };
+  });
 })();
 </script>
 
