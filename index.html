@@ -3284,13 +3284,12 @@ document.addEventListener('click', function(e) {
       throw new Error('Save your Cloudflare Worker URL & PIN in Cloudflare R2 Sync first.');
     }
     const model = modelOverride || localStorage.getItem(GEMINI_MODEL_STORE) || 'gemini-4-hydrogen';
-    const endpoint = cfg.url.replace(/\/+$/, '') + '/ai';
+    const endpoint = cfg.url.replace(/\/+$/, '') + '/ai?pin=' + encodeURIComponent(cfg.pin);
 
     const res = await fetch(endpoint, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'X-Sync-Pin': cfg.pin
+        'Content-Type': 'text/plain;charset=UTF-8'
       },
       body: JSON.stringify({ prompt, systemInstruction, model })
     });

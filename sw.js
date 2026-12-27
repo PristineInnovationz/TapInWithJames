@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tiwj-green-gold-v10-9-v15-r2sync';
+const CACHE_NAME = 'tiwj-green-gold-v10-9-v16-preflight-bypass';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))));
