@@ -1812,11 +1812,11 @@
           <div class="card" style="margin-bottom:16px;border-color:var(--gold);">
             <div class="card-title"><span>0. Direct Gemini API Key (No Cloudflare Needed)</span><span class="badge badge-ok" id="gemDirectBadge">Direct Mode</span></div>
             <p style="font-size:12.5px;color:var(--text-2);margin-bottom:10px;line-height:1.45;">
-              Paste your Gemini API key below to call Google&rsquo;s Gemini API directly from your browser. It is stored only in memory (or optional <code>sessionStorage</code> for this tab) so you don&rsquo;t need Cloudflare at all.
+              Paste your Gemini API key below <strong>once</strong> to save it permanently in this browser&rsquo;s <code>localStorage</code> and call Google&rsquo;s Gemini API directly&mdash;no Cloudflare, no Vercel, and no CORS preflight issues.
             </p>
             <div class="grid grid-2">
               <div class="field"><label>Gemini API Key</label><input class="input" type="password" id="directGemKey" placeholder="AIza..." /></div>
-              <div class="field"><label>Model</label><select class="input" id="directGemModel"><option value="gemini-2.5-flash">gemini-2.5-flash (Fast)</option><option value="gemini-2.5-pro">gemini-2.5-pro (Smartest)</option></select></div>
+              <div class="field"><label>Model</label><select class="input" id="directGemModel"><option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fast / Default)</option><option value="gemini-3.6-flash">gemini-3.6-flash (Stronger)</option></select></div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
               <button type="button" class="btn btn-gold btn-sm" onclick="saveDirectGemKey()">Use This Key</button>
@@ -3300,7 +3300,7 @@ document.addEventListener('click', function(e) {
     const typed = (el && el.value ? el.value : '').trim();
     if (typed) return typed;
     if (directGemKeyMem) return directGemKeyMem;
-    try { return (sessionStorage.getItem('tiwj_direct_gem_key') || '').trim(); } catch (e) { return ''; }
+    try { return (localStorage.getItem('tiwj_direct_gem_key') || '').trim(); } catch (e) { return ''; }
   };
 
   window.saveDirectGemKey = function() {
@@ -3312,20 +3312,30 @@ document.addEventListener('click', function(e) {
       return;
     }
     directGemKeyMem = key;
-    try { sessionStorage.setItem('tiwj_direct_gem_key', key); } catch (e) {}
+    try { localStorage.setItem('tiwj_direct_gem_key', key); } catch (e) {}
     if (badge) { badge.textContent = 'Key Active'; badge.className = 'badge badge-ok'; }
-    if (typeof toast === 'function') toast('Direct Gemini key ready for this session!');
+    if (typeof toast === 'function') toast('Gemini API key saved permanently on this device!');
   };
 
   window.clearDirectGemKey = function() {
     directGemKeyMem = '';
     const el = document.getElementById('directGemKey');
     if (el) el.value = '';
-    try { sessionStorage.removeItem('tiwj_direct_gem_key'); } catch (e) {}
+    try { localStorage.removeItem('tiwj_direct_gem_key'); } catch (e) {}
     const badge = document.getElementById('gemDirectBadge');
     if (badge) { badge.textContent = 'Direct Mode'; badge.className = 'badge'; }
     if (typeof toast === 'function') toast('Direct Gemini key cleared');
   };
+
+  window.addEventListener('DOMContentLoaded', function() {
+    const savedKey = window.getDirectGemKey();
+    const el = document.getElementById('directGemKey');
+    const badge = document.getElementById('gemDirectBadge');
+    if (savedKey) {
+      if (el && !el.value) el.value = savedKey;
+      if (badge) { badge.textContent = 'Key Saved'; badge.className = 'badge badge-ok'; }
+    }
+  });
 
   window.testDirectGemKey = async function() {
     const badge = document.getElementById('gemDirectBadge');
@@ -3343,7 +3353,7 @@ document.addEventListener('click', function(e) {
   async function askGemini(prompt, systemInstruction, modelOverride) {
     const directKey = window.getDirectGemKey();
     const directModelEl = document.getElementById('directGemModel');
-    const chosenModel = modelOverride || (directModelEl && directModelEl.value) || localStorage.getItem(GEMINI_MODEL_STORE) || 'gemini-2.5-flash';
+    const chosenModel = modelOverride || (directModelEl && directModelEl.value) || localStorage.getItem(GEMINI_MODEL_STORE) || 'gemini-3.5-flash-lite';
 
     // 1. Direct browser call to Gemini API (no Cloudflare needed)
     if (directKey) {
@@ -3368,45 +3378,9 @@ document.addEventListener('click', function(e) {
       return text || 'No response returned.';
     }
 
-    // 2. Same-origin Vercel Serverless Function (/api/gemini) — zero CORS
-    if (window.location.hostname !== 'pristineinnovationz.github.io') {
-      const vRes = await fetch('/api/gemini', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt, systemInstruction, model: chosenModel })
-      });
-      if (!vRes.ok) {
-        const errText = await vRes.text();
-        throw new Error('Vercel /api/gemini HTTP ' + vRes.status + ': ' + errText.slice(0, 160));
-      }
-      const vData = await vRes.json();
-      const vText = vData && vData.candidates && vData.candidates[0] && vData.candidates[0].content && vData.candidates[0].content.parts && vData.candidates[0].content.parts[0] && vData.candidates[0].content.parts[0].text;
-      return vText || 'No response returned.';
-    }
-
-    // 3. Fallback: Cloudflare Worker proxy if configured
-    const cfg = getWorkerCfg();
-    if (!cfg.url || !cfg.pin) {
-      if (typeof go === 'function') go('cloudR2');
-      throw new Error('Enter your Gemini API key in AI / R2 Sync first.');
-    }
-    const endpoint = cfg.url.replace(/\/+$/, '') + '/ai?pin=' + encodeURIComponent(cfg.pin);
-
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'text/plain;charset=UTF-8'
-      },
-      body: JSON.stringify({ prompt, systemInstruction, model: chosenModel })
-    });
-
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error('Worker AI HTTP ' + res.status + ': ' + errText.slice(0, 140));
-    }
-    const data = await res.json();
-    const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-    return text || 'No response returned.';
+    // 2. No key entered yet -> take user straight to the Direct Gemini Key box
+    if (typeof go === 'function') go('cloudR2');
+    throw new Error('Paste your Gemini API key once under 0. Direct Gemini API Key and click Use This Key.');
   }
   window.askGemini = askGemini;
 
@@ -3414,7 +3388,7 @@ document.addEventListener('click', function(e) {
     const out = document.getElementById('aiOut');
     const type = document.getElementById('aiType')?.value || 'followup';
     const topic = (document.getElementById('aiTopic')?.value || '').trim() || 'Greater Houston real estate';
-    if (out) out.value = 'Thinking with Gemini via Cloudflare Worker...';
+    if (out) out.value = 'Thinking with Gemini...';
     try {
       const txt = await askGemini('Draft Type: ' + type + '\nTopic / Context: ' + topic + '\nWrite a crisp, original, ready-to-send response.', SYS_REALTOR);
       if (out) out.value = txt;
@@ -3526,7 +3500,7 @@ document.addEventListener('click', function(e) {
 
     if (title) title.textContent = modeLabels[mode] || 'Generated Output';
     if (badge) { badge.textContent = 'Generating...'; badge.className = 'badge'; }
-    if (out) out.value = 'Generating ' + (modeLabels[mode] || 'content') + ' with Gemini via Cloudflare Worker...';
+    if (out) out.value = 'Generating ' + (modeLabels[mode] || 'content') + ' with Gemini...';
 
     try {
       const prompt = 'Mode: ' + (modeLabels[mode] || '') +
@@ -3544,7 +3518,7 @@ document.addEventListener('click', function(e) {
       if (badge) { badge.textContent = 'Generated'; badge.className = 'badge badge-ok'; }
       if (typeof toast === 'function') toast('Original Gemini content ready!');
     } catch (e) {
-      if (out) out.value = 'Error generating content: ' + e.message + '\n\nCheck that your Cloudflare Worker URL and Sync PIN are saved in Cloudflare R2 Sync, and that GEMINI_API_KEY is set as a Secret in your Worker.';
+      if (out) out.value = 'Error generating content: ' + e.message + '\n\nMake sure your Gemini API key is saved under AI / R2 Sync → 0. Direct Gemini API Key (and restricted to the Gemini API in Google AI Studio).';
       if (badge) { badge.textContent = 'Error'; badge.className = 'badge badge-hot'; }
       if (typeof toast === 'function') toast(e.message);
     }

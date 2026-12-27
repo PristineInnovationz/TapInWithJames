@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tiwj-green-gold-v10-9-v18-vercel';
+const CACHE_NAME = 'tiwj-green-gold-v10-9-v21-github-permanent';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))));
